@@ -1,0 +1,3 @@
+pipeline.env
+*.local.md
+.playwright-cli/

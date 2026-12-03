@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Tests install.sh in a throwaway HOME.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
+export HOME="$T" CLAUDE_HOME="$T/.claude" PIPELINE_CONFIG_DIR="$T/cfg"
+fails=0
+check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
+
+mkdir -p "$T/.claude/skills/mine"; echo keep > "$T/.claude/skills/mine/SKILL.md"
+bash "$ROOT/install.sh" --dry-run > "$T/dry.out"
+check "dry run changes nothing" '[ ! -e "$T/.claude/skills/qa-core" ] && [ ! -e "$T/cfg" ]'
+
+bash "$ROOT/install.sh" --rules > "$T/out"
+check "links a skill" '[ "$(readlink "$T/.claude/skills/qa-core")" = "$ROOT/skills/qa-core" ]'
+check "links an agent" '[ -L "$T/.claude/agents/backend.md" ]'
+check "keeps a foreign skill" '[ -f "$T/.claude/skills/mine/SKILL.md" ] && [ ! -L "$T/.claude/skills/mine" ]'
+check "creates pipeline.env 600" '[ "$(stat -c %a "$T/cfg/pipeline.env")" = 600 ]'
+check "imports CLAUDE.md once" '[ "$(grep -cxF "@$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md")" = 1 ]'
+
+echo "MY=1" > "$T/cfg/pipeline.env"
+ln -s "$ROOT/skills/gone" "$T/.claude/skills/gone"
+bash "$ROOT/install.sh" --rules > "$T/out2"
+check "second run keeps the import single" '[ "$(grep -cxF "@$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md")" = 1 ]'
+check "second run keeps pipeline.env" 'grep -qx "MY=1" "$T/cfg/pipeline.env"'
+check "prunes a dangling link of ours" '[ ! -L "$T/.claude/skills/gone" ]'
+
+bash "$ROOT/install.sh" --uninstall > "$T/out3"
+check "uninstall removes our links" '[ ! -e "$T/.claude/skills/qa-core" ] && [ ! -e "$T/.claude/agents/backend.md" ]'
+check "uninstall keeps foreign skill" '[ -f "$T/.claude/skills/mine/SKILL.md" ]'
+check "uninstall removes the import" '! grep -qF "$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md"'
+check "uninstall keeps pipeline.env" '[ -f "$T/cfg/pipeline.env" ]'
+
+[ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

@@ -1,0 +1,130 @@
+# agentic-dev-pipeline
+
+A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code):
+one skill per station, from the Jira ticket to the merged release, with the
+decisions that need no judgment moved into small, tested shell scripts.
+
+Say "work on PROJ-123" in Claude Code. `dev-ticket` reads the ticket's state
+and calls the right station: spec, plan, implement, self-review, peer review,
+QA or ship. Each station has a gate, an evidence rule and an exit criterion,
+so the agent builds what the ticket asks for, proves it, and stops where a
+person has to decide.
+
+```mermaid
+flowchart LR
+  T([Jira ticket]) --> D{dev-ticket}
+  D --> S[1 spec-ticket] -->|developer approves| P[2 plan-ticket]
+  P --> I[3 implement-ticket<br/>or team-ticket]
+  I -->|stuck| P
+  I --> SR[4 self-review<br/>PRs + DevReport]
+  SR --> PR[5 peer-review<br/>human merge to QA]
+  PR --> Q[6 qa-ticket + qa-core]
+  Q -->|rejected| P
+  Q -->|approved| SH[7 ship-ticket<br/>release + bump]
+```
+
+## Why
+
+Coding agents tend to drift from the ticket, every developer drives them
+differently, generated code accumulates debt, and tokens go into rework.
+The pipeline applies spec-driven, agentic-engineering practices to that:
+
+- **Spec before code, with a gate.** Acceptance criteria say how each one is
+  proven; nothing is built outside the approved spec.
+- **The generator is not the verifier.** A separate verifier checks the work
+  against the spec; peer review uses one shared rubric.
+- **A PR contract.** The DevReport (intent, proof, risk, reviewer focus, QA
+  script) is what peer review and QA consume.
+- **Deterministic where possible.** Gates, version checks, credential scans
+  and report publishing are scripts with one-line outputs and exit codes,
+  tested with no network.
+- **Short always-loaded rules.** `CLAUDE.md` stays near 60 lines; a line is
+  added only after a real failure.
+
+More in [docs/design.md](docs/design.md).
+
+## What is inside
+
+| Station | Skill | What it does |
+|---|---|---|
+| Entry | [`dev-ticket`](skills/dev-ticket/SKILL.md) | Reads status, comments and the local handoff; routes to the station. |
+| 1 | [`spec-ticket`](skills/spec-ticket/SKILL.md) | Root cause for bugs, researched options for complex work, testable acceptance criteria. |
+| 2 | [`plan-ticket`](skills/plan-ticket/SKILL.md) | Tasks of about one commit, each with a test and a "done when" command; riskiest assumption first. |
+| 3 | [`implement-ticket`](skills/implement-ticket/SKILL.md) | Baseline, TDD, evidence only from seen output, commit and push per task, credential scan. |
+| 3 | [`team-ticket`](skills/team-ticket/SKILL.md) | The same with Claude Code agent teams: one teammate per repository ([`agents/`](agents)). |
+| 4 | [`self-review`](skills/self-review/SKILL.md) | Separate verifier against spec and plan; opens the PRs and posts the DevReport. |
+| 5 | [`peer-review`](skills/peer-review/SKILL.md) | Reviews PRs, impact and quality; merges into the QA branch. |
+| 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | What counts as a finding, with which facts, and what blocks. |
+| 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) on [`qa-core`](skills/qa-core/SKILL.md) | Gate, test script from the DevReport, deployed-version check, test data, execution, verdict, Jira report with screenshots. Per-team knowledge lives in a [profile](skills/qa-ticket/profiles/example.md). |
+| 7 | [`ship-ticket`](skills/ship-ticket/SKILL.md) | Merges, library releases, dependency bumps, done status. |
+| — | [`git-conventions`](skills/git-conventions/SKILL.md) | Branches, Conventional Commits with the ticket key, BREAKING CHANGE / DOWNTIME / RECREATE footers, release-footer commit. |
+| — | [`ste-writing`](skills/ste-writing/SKILL.md) | Simplified Technical English for reports and comments people read. |
+
+QA runs in three modes: manual (asks before writing to Jira), automatic
+(`--auto`, for a chat agent or a CI queue) and dry run (`DRY_RUN=1`, no
+writes at all).
+
+## Scripts
+
+| Script | Output |
+|---|---|
+| `qa-core/scripts/preflight.sh` | `OK` / `MISSING` / `SKIP` per tool and access |
+| `qa-core/scripts/gate.sh <KEY> [--auto]` | `GO` · `STOP <reason>` · `SEND_BACK <gaps>` · `LOCAL_ONLY <reason>` · `ERROR` |
+| `qa-core/scripts/deployed-version.sh` | `DEPLOYED` · `OUT` · `NOT_CHECKED` for the ticket's commit in the QA cluster |
+| `qa-core/scripts/send-back.sh` | comments the gaps and moves the ticket back to development |
+| `qa-core/scripts/publish-report.sh` | attaches screenshots, posts the QA report, fixes image widths, moves the ticket |
+| `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
+| `peer-review/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
+| `peer-review/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
+| `peer-review/scripts/check-devreport-qa.sh` | missing fields of the DevReport QA section |
+| `peer-review/scripts/cleanup-worktrees.sh` | removes review worktrees whose branches are gone |
+| `qa-ticket/scripts/profile.sh <KEY>` | the team QA profile of a Jira project |
+| `qa-ticket/hooks/block-production-hosts.py` | `PreToolUse` hook: browser tools never open production |
+| `git-conventions/scripts/release-footer.sh` | the release-footer commit, last on a service branch |
+
+## Quick start
+
+Requirements: Claude Code, `bash`, `git`, `jq`, `curl`; `gh` for GitHub,
+`kubectl`, `psql` and `playwright-cli`
+for QA. Recommended plugins: `superpowers`, `ponytail`; optional:
+`mattpocock-skills`.
+
+```bash
+git clone https://github.com/yanlobianchi/agentic-dev-pipeline.git
+cd agentic-dev-pipeline
+./install.sh --rules        # links skills and agents into ~/.claude, imports CLAUDE.md
+```
+
+Then fill in `~/.config/agentic-dev-pipeline/pipeline.env` (Jira site,
+status names, git host, QA environment) and put your Jira token in
+`~/.config/jira/credentials.env`. Every setting is described in
+[docs/configuration.md](docs/configuration.md).
+
+`install.sh` links instead of copying, so `git pull` updates the install. It
+is idempotent and never replaces a skill it did not create. `--uninstall`
+removes only its own links.
+
+## Tests
+
+```bash
+test/run-all.sh
+```
+
+Runs every `*.test.sh` (fake `curl`, `kubectl`, `gh` and throwaway git
+repositories, no network) and static checks on the skills.
+
+## Layout
+
+```
+skills/<name>/SKILL.md     one skill per folder, scripts next to it
+agents/                    teammates for team-ticket
+CLAUDE.md                  pipeline rules, imported into ~/.claude/CLAUDE.md
+pipeline.env.example       machine settings template
+install.sh                 links into ~/.claude
+docs/                      design and configuration
+test/                      test runner and install test
+```
+
+## License
+
+[MIT](LICENSE)

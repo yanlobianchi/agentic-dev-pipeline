@@ -1,0 +1,112 @@
+# Design
+
+Why the pipeline is shaped the way it is.
+
+## The problems it attacks
+
+1. The agent delivers something that does not match the ticket.
+2. Every developer drives the agent differently; a team needs one flow.
+3. Quality drops and technical debt grows in generated code.
+4. Tokens are wasted: no complete refinement before implementing, and an
+   implementation that drifts from the design.
+
+## Principles
+
+Taken from agentic-engineering practice (spec-driven development, separated
+generator and verifier, small always-loaded rules):
+
+- **Spec before code, with a gate.** Specify → plan → tasks → implement. The
+  developer approves the spec; nothing is implemented outside it. When the
+  implementation diverges, it stops, the spec is updated (with a decision log
+  line), and only then does it go on.
+- **Verifiable acceptance criteria and a stop condition.** Each criterion says
+  how it is proven; each task has a "done when" command.
+- **Always / Ask first / Never limits**, in a short `CLAUDE.md` that loads in
+  every session. Short is a requirement, not a preference: the file costs
+  tokens in every turn. New lines only after a real failure (the ratchet
+  rule).
+- **The generator is not the verifier.** `self-review` runs a separate
+  verifier against the spec; `peer-review` is another person (or another
+  agent with the same rubric).
+- **A PR contract**: the DevReport states intent, proof, risk, the reviewer's
+  focus and the QA script. Peer review and QA consume it mechanically.
+- **Review sized by criticality, merge by a human.** One rubric
+  (`review-rubric`) decides what is a finding and what blocks, for people and
+  for automated review alike.
+- **Few tools, no overlap.** Each station has one skill; shared behavior lives
+  in scripts, not in prose repeated across skills.
+
+## Stations
+
+```
+dev-ticket ─┬─ 1 spec-ticket      spec approved by the developer (gate)
+            ├─ 2 plan-ticket      riskiest assumption first; tasks of ~1 commit
+            ├─ 3 implement-ticket TDD, the plan to the letter; stuck → back to plan
+            │    team-ticket      same, with one teammate per repository
+            ├─ 4 self-review      separate verifier; PRs + DevReport
+            ├─ 5 peer-review      rubric; human merge into the QA branch
+            ├─ 6 qa-ticket        team profile on top of qa-core
+            └─ 7 ship-ticket      merges, releases, bumps, done
+```
+
+`dev-ticket` is the only entry a person needs: it reads the ticket status,
+the comments and the local handoff file (`.claude.local.md`) and calls the
+right station. A ticket sent back by peer review or QA returns to
+`plan-ticket` in fix mode; two returns for the same reason send it back to
+the spec.
+
+## Where the agent stops
+
+- **Spec**: interviews only on the gaps; the developer approves.
+- **Plan**: stops only on a technology or architecture choice, or an "Ask
+  first" item the spec does not cover.
+- **Implement**: never asks. A stuck task is marked ⛔ and goes back to the
+  plan with the next rung proposed. Missing infrastructure (Docker, database,
+  VPN) stops and tells the developer.
+- **Self-review**: asks each PR's destination and whether manual QA is needed.
+
+## Deterministic scripts around the LLM
+
+Every decision that does not need judgment is a script with no LLM, a fixed
+one-line output and documented exit codes:
+
+| Decision | Script |
+|---|---|
+| Does QA run, stop, or send back? | `qa-core/scripts/gate.sh` → `GO` / `STOP` / `SEND_BACK` / `LOCAL_ONLY` / `ERROR` |
+| Is the ticket's commit deployed in QA? | `qa-core/scripts/deployed-version.sh` → `DEPLOYED` / `OUT` / `NOT_CHECKED` |
+| Is the DevReport QA section complete? | `peer-review/scripts/check-devreport-qa.sh` |
+| Any credential in the diff or the branch history? | `peer-review/scripts/scan-credentials.sh` |
+| Which QA profile owns this project? | `qa-ticket/scripts/profile.sh` |
+| Publish the QA report and move the ticket | `qa-core/scripts/publish-report.sh` |
+
+Why: the same input always gives the same answer, the scripts are tested
+with fake binaries and no network, an automatic queue can call them without a
+model, and the skill text only says what to do with each output.
+
+Writes are guarded the same way: `DRY_RUN=1` turns every Jira write into a
+`[dry-run]` line; a script that fails half-way says exactly what it already
+wrote, so it is never blindly re-run (no duplicated comments or
+attachments).
+
+## Workflow rules encoded once
+
+- Leaving Ready for QA always goes through QA (Ready for QA → QA → target):
+  `jira.sh` does both moves, so no skill has to remember it.
+- Status names differ between Jira sites, so they are regexes in
+  `pipeline.env`, not strings in skills.
+- The git host (GitHub or Bitbucket) is behind one interface,
+  `githost.sh`.
+- QA knowledge that differs per product (login, test data, external systems
+  never to touch) lives in one profile per team; the QA skills do not change
+  when a team joins.
+
+## Safety
+
+- Production is read-only; QA is shared, so test data is marked
+  `qa-<TICKET>` and removed at the end.
+- The QA browser is always a separate headless session, never the person's
+  own browser (often logged in to production). A `PreToolUse` hook blocks
+  production hosts for browser tools.
+- Personal data is masked before it reaches the model context or a report.
+- Tokens reach `curl` through `-K` from a process substitution, never on the
+  command line or in output.
