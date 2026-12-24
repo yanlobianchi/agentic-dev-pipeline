@@ -1,7 +1,7 @@
 # Agentic development pipeline
 
 Rules for any repository worked on through this pipeline. `install.sh --rules`
-imports this file into `~/.claude/CLAUDE.md`. Stack conventions and commands
+imports this file into the user's global rules. Stack conventions and commands
 live in each project's own `CLAUDE.md`: read it before assuming.
 
 ## A ticket's flow (never skip a station)

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Test of block-production-hosts.py: feeds PreToolUse events and checks the exit code (2 = blocked).
+# Test of block-production-hosts.py: feeds tool-call events and checks the exit code (2 = blocked).
 set -uo pipefail
 HOOK="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/block-production-hosts.py"
 export PIPELINE_CONFIG=/dev/null PROD_DOMAIN=example.com QA_HOST_PREFIXES="qa staging"

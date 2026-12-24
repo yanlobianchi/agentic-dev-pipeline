@@ -38,6 +38,7 @@ generator and verifier, small always-loaded rules):
 - **A neutral core, thin adapters.** `skills/` names actions ("ask the
   developer"), not the tools of one agent. What only one provider has lives in
   `adapters/<provider>/`: today, the agent teams of Claude Code.
+  `test/coupling.sh` enforces it.
 
 ## Stations
 
