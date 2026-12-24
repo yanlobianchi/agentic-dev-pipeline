@@ -5,11 +5,14 @@ description: Use when a ticket QA skill (`qa-ticket`, with the team profile) say
 
 # QA core
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 The flow and rules for every ticket QA, from the gate to publishing, also
 with no person (in a pod with QA access). The product profile says **how** to
 test in that product: login, test data, mocks, screens and what never to
 touch in the customer's systems. The scripts live in
-`~/.claude/skills/qa-core/scripts/` and run with no LLM; call each one with
+`<skills>/qa-core/scripts/` and run with no LLM; call each one with
 `bash`. Settings come from `~/.config/agentic-dev-pipeline/pipeline.env`.
 
 ## Modes
@@ -79,7 +82,7 @@ of the observability tool.
 
 ## Before testing
 
-`bash ~/.claude/skills/qa-core/scripts/preflight.sh` prints `OK <item>`,
+`bash <skills>/qa-core/scripts/preflight.sh` prints `OK <item>`,
 `MISSING <item>: <reason>` or `SKIP <item>: <reason>` per tool and access.
 Exit 1: an essential item is missing (`jq`, `curl`, Jira credential, the QA
 environment); say why and stop. `MISSING` with exit 0: go on, and the TC that
@@ -87,7 +90,7 @@ depends on the item is "not validated", with the reason.
 
 ## 1. Gate
 
-`bash ~/.claude/skills/qa-core/scripts/gate.sh <TICKET>` prints one line. In
+`bash <skills>/qa-core/scripts/gate.sh <TICKET>` prints one line. In
 automatic mode, add `--auto`: the gate only accepts Ready for QA and stops
 when the QA field holds another person or an open ticket blocks this one.
 
@@ -95,11 +98,11 @@ when the QA field holds another person or an open ticket blocks this one.
 |---|---|
 | `GO` | take the QA and go to step 2 |
 | `STOP <reason>` | say the reason and stop, without writing to Jira. `STOP qa-not-needed` in manual mode: say the reason and ask whether the person wants to go on. `STOP local-only` in manual mode: if the person wants, go on with the profile's local QA |
-| `SEND_BACK <gaps>` | `bash ~/.claude/skills/qa-core/scripts/send-back.sh <TICKET> devreport "<gaps>"` and stop. The gaps are the text after `SEND_BACK`, as printed |
-| `LOCAL_ONLY <reason>` | `bash ~/.claude/skills/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`. Automatic: stop. Manual: if the person wants, go on with the profile's local QA |
+| `SEND_BACK <gaps>` | `bash <skills>/qa-core/scripts/send-back.sh <TICKET> devreport "<gaps>"` and stop. The gaps are the text after `SEND_BACK`, as printed |
+| `LOCAL_ONLY <reason>` | `bash <skills>/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`. Automatic: stop. Manual: if the person wants, go on with the profile's local QA |
 | `ERROR <reason>` (exit 3) | Jira or the DevReport checker failed: say why and stop, without writing. Never treat it as `SEND_BACK` |
 
-Taking the QA: `bash -c '. ~/.claude/skills/qa-core/scripts/jira.sh && jira_take_qa <TICKET> [accountId]'`.
+Taking the QA: `bash -c '. <skills>/qa-core/scripts/jira.sh && jira_take_qa <TICKET> [accountId]'`.
 It moves the ticket to QA and, when `JIRA_QA_FIELD` is set, puts the person
 in it. In manual mode, the `accountId` is the requester's
 (`atlassianUserInfo`); in automatic mode, the one the request brings. With
@@ -178,7 +181,7 @@ stop.
 ## 3. Deployed version
 
 For each service of the `Services` line:
-`bash ~/.claude/skills/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit or ticket branch>`.
+`bash <skills>/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit or ticket branch>`.
 The context and namespace come from the profile. Also check the pod is
 `Running`, with no recent restart.
 
@@ -218,7 +221,7 @@ version was not checked.
 5. Before asking or sending back, look for the data through another screen,
    the database or the profile's tool. If you cannot (a scenario QA does not
    have, a failing recipe, a script that does not say the data):
-   `bash ~/.claude/skills/qa-core/scripts/send-back.sh <TICKET> test-data "<what was missing>"`
+   `bash <skills>/qa-core/scripts/send-back.sh <TICKET> test-data "<what was missing>"`
    and stop.
 
 ## 5. Execution
@@ -248,7 +251,7 @@ Environment of each TC:
   data and ask, with your recommendation. Automatic: QA; a TC that only runs
   locally is INCONCLUSIVE, with the reason.
 - If no central TC runs in QA (the ticket can only be tested on the developer
-  machine): `bash ~/.claude/skills/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`.
+  machine): `bash <skills>/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`.
   The label takes the ticket out of the automatic queue. Automatic: stop.
   Manual: if the person wants, go on with local QA.
 
@@ -365,7 +368,7 @@ QA is shared: what you change, every team sees.
    200 px card).
 3. Manual: show the report and ask "Publish and move", "Adjust the report" or
    "Do not touch Jira". Automatic: publish.
-4. `bash ~/.claude/skills/qa-core/scripts/publish-report.sh <TICKET> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.
+4. `bash <skills>/qa-core/scripts/publish-report.sh <TICKET> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.
    It attaches the screenshots, comments, fixes the image widths and moves:
    approved → Ready for Release; rejected → Ready for Dev; inconclusive stays
    in QA. Exits: 1, nothing written (an image that is not `.png`, a missing

@@ -12,6 +12,9 @@ description: >
 
 # Self-review (the author's check)
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 The author of the implementation runs it when development ends, **before**
 the ticket enters the peer review queue (`peer-review`, done by another
 person). The goal: when the peer review happens, there is no obvious gap in
@@ -76,7 +79,7 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash ~/.claude/skills/peer-review/scripts/scan-credentials.sh <base>`
+   `bash <skills>/peer-review/scripts/scan-credentials.sh <base>`
    lists candidates in the added lines of the diff and of the branch history
    (a secret added and then removed is still published by the push). Read
    each one. A `restricted <file>` line is a changed `.aiignore` file: the
@@ -184,14 +187,14 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 
   Last, with the DevReport posted, the implementation is over: remove the
   ticket worktrees with
-  `bash ~/.claude/skills/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
 ### Opening the PRs
 
 Only with no blockers. For each repository and branch of the ticket, with
-`~/.claude/skills/peer-review/scripts/githost.sh` (GitHub through `gh`, or
+`<skills>/peer-review/scripts/githost.sh` (GitHub through `gh`, or
 Bitbucket through its REST API; see "Setup" in `peer-review`):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
@@ -300,7 +303,7 @@ Keep the `**Manual QA:**` (`needed` / `not needed`) and `**Human review:**`
 (`needed` / `not needed`) lines exactly in this format — `peer-review` looks
 for them. The required labels of the QA section are in the contract
 `references/devreport-qa.fields`: `peer-review` checks the section with
-`~/.claude/skills/peer-review/scripts/check-devreport-qa.sh` and sends a
+`<skills>/peer-review/scripts/check-devreport-qa.sh` and sends a
 ticket with QA and an incomplete section back to **Ready for Dev**.
 
 ### DevReport QA section
@@ -332,4 +335,4 @@ lines.
 
 - Peer review (the next step, done by another person): `peer-review`.
 - Commit convention: `git-conventions`.
-- Opening PRs: `~/.claude/skills/peer-review/scripts/githost.sh`.
+- Opening PRs: `<skills>/peer-review/scripts/githost.sh`.

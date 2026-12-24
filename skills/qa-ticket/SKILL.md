@@ -5,6 +5,9 @@ description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any 
 
 # Ticket QA
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 **REQUIRED SUB-SKILL:** `qa-core`. It gives the flow: gate, test script,
 deployed version, test data, execution, verdict and publishing. This skill
 finds the profile of the ticket's team and says what holds for every team.
@@ -19,7 +22,7 @@ for it and stop. An optional `lean` after the key asks for a lean retest
 ## Profile
 
 Before "Before testing" of `qa-core`, run
-`bash ~/.claude/skills/qa-ticket/scripts/profile.sh <TICKET>`.
+`bash <skills>/qa-ticket/scripts/profile.sh <TICKET>`.
 
 | Output | Do |
 |---|---|

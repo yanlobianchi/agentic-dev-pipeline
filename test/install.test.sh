@@ -20,6 +20,12 @@ installed=$(cd "$T/.claude" && find skills agents -mindepth 1 -maxdepth 1 -type 
 check "installs exactly the expected names" '[ "$installed" = "$(xargs <<<"$expected")" ]'
 check "every link opens a file" 'for l in $installed; do [ -f "$T/.claude/$l" ] || [ -f "$T/.claude/$l/SKILL.md" ] || exit 1; done'
 check "the hook path users register exists" '[ -f "$T/.claude/skills/qa-ticket/hooks/block-production-hosts.py" ]'
+refs=$(grep -rhoE '<skills>/[a-z-]+/[A-Za-z0-9._/-]*' "$ROOT"/skills/*/SKILL.md | sort -u)
+check "every path cited as <skills>/... is installed" '
+  [ -n "$refs" ] && for r in $refs; do [ -e "$T/.claude/skills/${r#<skills>/}" ] || { echo "     $r"; exit 1; }; done'
+check "a skill that cites <skills> says what it is" '
+  for s in $(grep -lF "<skills>/" "$ROOT"/skills/*/SKILL.md); do
+    grep -q "^\`<skills>\` is the folder" "$s" || { echo "     $s"; exit 1; }; done'
 check "links an agent" '[ -L "$T/.claude/agents/backend.md" ]'
 check "keeps a foreign skill" '[ -f "$T/.claude/skills/mine/SKILL.md" ] && [ ! -L "$T/.claude/skills/mine" ]'
 check "creates pipeline.env 600" '[ "$(stat -c %a "$T/cfg/pipeline.env")" = 600 ]'

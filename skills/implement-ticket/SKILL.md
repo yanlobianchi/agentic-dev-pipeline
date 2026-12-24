@@ -8,6 +8,9 @@ description: >
 
 # Ticket implementation
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 Station 3 of the pipeline (`CLAUDE.md`): `plan-ticket` → **implement** →
 `self-review`. Input: the `## Plan` of `.claude.local.md` in the ticket's
 main repository (not the worktree one, which may disappear); task status is
@@ -45,7 +48,7 @@ developer nothing**: what the plan does not decide goes back to `plan-ticket`
 5. **Commit**: tests and linters first; `git add <task paths>`, never `-A`;
    check `git diff --cached`; message per `git-conventions`; no `--no-verify`.
 6. **Push** the ticket branch, after
-   `bash ~/.claude/skills/peer-review/scripts/scan-credentials.sh origin/<plan base>`
+   `bash <skills>/peer-review/scripts/scan-credentials.sh origin/<plan base>`
    with no finding (exit 0, or each candidate read and accepted as a safe
    form). A green test means commit and push: the worktree may disappear,
    and the release-footer commit needs an upstream.

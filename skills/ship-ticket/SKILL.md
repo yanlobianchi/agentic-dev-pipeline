@@ -5,16 +5,19 @@ description: Use when a Jira ticket is in Ready for Release (ready to merge) and
 
 # Ship a ticket
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 The last station of the pipeline, after peer review and QA: the ticket's pull
 requests go into their bases (library → `main`, service → `develop`, hotfix →
 `main`), every dependency on a ticket SNAPSHOT becomes a release version, and
 the ticket moves to its done status. The developer's request to ship already
 authorizes the merges, the bump and the transition.
 
-PRs: `bash ~/.claude/skills/peer-review/scripts/githost.sh`
+PRs: `bash <skills>/peer-review/scripts/githost.sh`
 (`find-pr`, `get-pr`, `merge-pr`, `ci`; setup in `peer-review`).
 Jira: the Atlassian MCP or, when it is down, the REST API
-(`~/.claude/skills/qa-core/scripts/jira.sh`).
+(`<skills>/qa-core/scripts/jira.sh`).
 
 Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
 `git-conventions`.
