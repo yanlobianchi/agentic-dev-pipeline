@@ -13,6 +13,11 @@ PIPE_STATUS_READY_FOR_QA="${PIPE_STATUS_READY_FOR_QA:-^(ready ?(4|for|to) ?qa)$}
 PIPE_STATUS_QA="${PIPE_STATUS_QA:-^(qa|in qa|testing)$}"
 PIPE_TO_DEV="${PIPE_TO_DEV:-ready ?(4|for|to) ?dev|to ?do|reopened}"
 PIPE_TO_SHIP="${PIPE_TO_SHIP:-ready ?(4|for|to) ?(ship|showcase|release|merge)}"
+PIPE_TO_DONE="${PIPE_TO_DONE:-done|shipped|showcase}"
+PIPE_STATUS_BACKLOG="${PIPE_STATUS_BACKLOG:-^(backlog|open|new)$}"
+PIPE_STATUS_IN_PROGRESS="${PIPE_STATUS_IN_PROGRESS:-^(in progress|in development|doing)$}"
+PIPE_STATUS_PEER_REVIEW="${PIPE_STATUS_PEER_REVIEW:-^(peer review|code review|in review|devcheck)$}"
+PIPE_STATUS_CLOSED="${PIPE_STATUS_CLOSED:-^(released|closed|invalid|cancell?ed|won.?t (do|fix))$}"
 PIPE_LABEL_QA_LOCAL_ONLY="${PIPE_LABEL_QA_LOCAL_ONLY:-qa-local-only}"
 
 _jira_cred() {
@@ -43,6 +48,43 @@ jira_ticket() { _jira GET "/rest/api/2/issue/$1?fields=$(_fields)"; }
 jira_comment() {
   if _dry "would comment on $1:"; then sed 's/^/[dry-run] | /' "$2" >&2; return 0; fi
   jq -cRs '{body: .}' "$2" | _jira POST "/rest/api/2/issue/$1/comment" -H 'Content-Type: application/json' -d @-
+}
+
+# jira_comments <KEY>: a JSON array with the comments of every page, oldest first
+jira_comments() {
+  local at=0 r all='' n
+  while :; do
+    r=$(_jira GET "/rest/api/2/issue/$1/comment?startAt=$at&maxResults=100") || return $?
+    all+=$(jq -c '.comments[]' <<<"$r")$'\n' || return $?
+    n=$(jq '.comments | length' <<<"$r"); at=$((at + n))
+    [ "$n" -gt 0 ] && [ "$at" -lt "$(jq '.total // 0' <<<"$r")" ] || break
+  done
+  jq -cs . <<<"$all"
+}
+
+# jira_comment_edit <KEY> <comment id> <wiki markup file>
+jira_comment_edit() {
+  _dry "would edit comment $2 of $1" && return 0
+  jq -cRs '{body: .}' "$3" | _jira PUT "/rest/api/2/issue/$1/comment/$2" -H 'Content-Type: application/json' -d @-
+}
+
+# jira_estimate <KEY> <4h>: Original Estimate
+jira_estimate() {
+  _dry "would set the estimate of $1 to $2" && return 0
+  jq -cn --arg e "$2" '{fields: {timetracking: {originalEstimate: $e}}}' | _jira PUT "/rest/api/2/issue/$1" -H 'Content-Type: application/json' -d @-
+}
+
+# jira_assign <KEY> <accountId>
+jira_assign() {
+  _dry "would assign $1 to $2" && return 0
+  jq -cn --arg a "$2" '{accountId: $a}' | _jira PUT "/rest/api/2/issue/$1/assignee" -H 'Content-Type: application/json' -d @-
+}
+
+# jira_link <KEY> <url>: remote link. The URL is its global id, so a second call updates the same link.
+jira_link() {
+  _dry "would link $2 to $1" && return 0
+  jq -cn --arg u "$2" '{globalId: $u, object: {url: $u, title: ($u | sub("^https?://"; ""))}}' |
+    _jira POST "/rest/api/2/issue/$1/remotelink" -H 'Content-Type: application/json' -d @-
 }
 
 # _jira_attach_cred: like _jira, but with JIRA_ATTACH_EMAIL/JIRA_ATTACH_TOKEN/JIRA_ATTACH_BASE when set.
