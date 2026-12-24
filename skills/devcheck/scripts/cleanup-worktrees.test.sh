@@ -58,4 +58,21 @@ exists neighbor || fail "the second run took PROJ-10"
 
 OUT="$(bash "$SCRIPT" PROJ-1 "$R")" || fail "exit != 0 with no worktree of the ticket"
 grep -qF "no worktree of PROJ-1" <<<"$OUT" || fail "did not say there was nothing to remove"
+# A GitHub issue is only a number: it matches its own branch or folder, not the number inside another name
+mine="n1:feature/9 n2:bugfix/9-mine"
+others="n3:feature/BILL-9-other n4:hotfix/2.9 n5:feature/19 n6:feature/90-x n7:feature/2.9-x n8:release/9 n9:feature/x-9 repo-9-old:feature/12-y"
+for w in $mine $others; do new "${w%%:*}" "${w#*:}"; done
+gone="repo-9-qa repo-9"
+kept="m-BILL-9 BILL-9-qa repo-19-qa repo-90-qa repo-2.9-qa repo-BILL-9-qa other-9-qa"
+for d in $gone $kept; do g worktree add -q --detach "$T/$d" origin/main; done
+OUT="$(bash "$SCRIPT" 9 "$R")" || fail "exit != 0 for a numeric ticket"
+for w in $mine; do exists "${w%%:*}" && fail "ticket 9 left ${w#*:}"; done
+for d in $gone; do exists "$d" && fail "ticket 9 left the folder $d"; done
+for w in $others; do exists "${w%%:*}" || fail "ticket 9 took ${w#*:}"; done
+for d in $kept; do exists "$d" || fail "ticket 9 took the folder $d"; done
+
+# A repository with the name of a Jira project: BILL-9-qa can belong to the ticket BILL-9, so it stays
+git clone -q "$T/origin.git" "$T/BILL"; git -C "$T/BILL" worktree add -q --detach "$T/BILL-9-qa2" origin/main
+OUT="$(bash "$SCRIPT" 9 "$T/BILL")" || fail "exit != 0 in the repository BILL"
+[ -d "$T/BILL-9-qa2" ] || fail "ticket 9 took a folder with an ambiguous name"
 echo "ok: cleanup-worktrees.sh"

@@ -134,7 +134,8 @@ Only reached when steps 1–3 passed with no blocking finding.
 - Commit and push those changes directly on the QA branch.
 - A worktree the review creates (e.g. `--detach` on the QA branch for the
   merge) carries the ticket key in its folder name (`<repo>-<TICKET>-qa`):
-  that is how Step 5's cleanup finds it.
+  that is how Step 5's cleanup finds it. `<repo>` is the folder name of the
+  main clone.
 
 ### Deploy to the QA environment
 

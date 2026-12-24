@@ -96,7 +96,9 @@ the developer's clone:
   of `git-conventions`) and push.
 
 Done when: `git grep '<TICKET>-SNAPSHOT'` on the branch finds nothing and the
-last commit of the branch is the release-footer commit.
+last commit of the branch is the release-footer commit. For a GitHub issue, use
+`git grep -E '(^|[^0-9A-Za-z.-]|[^A-Z]-)<number>-SNAPSHOT'`: it does not take
+`1.0.9-SNAPSHOT` or `BILL-9-SNAPSHOT` for the issue 9.
 
 ## 4. Services: merge
 
