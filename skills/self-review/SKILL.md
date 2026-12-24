@@ -38,15 +38,15 @@ Follow the steps in order.
    - **Always**: `superpowers:requesting-code-review`, passing the spec as the
      requirement and asking for a verdict per acceptance criterion.
    - **Together, when `mattpocock-skills` is installed**:
-     `mattpocock-skills:code-review` (not the built-in `code-review`), with the
-     spec path or content as its argument (never run
+     `mattpocock-skills:code-review` (not a built-in review command with the
+     same name), with the spec path or content as its argument (never run
      `setup-matt-pocock-skills`). It runs the Standards and Spec axes in
      parallel.
    - Merge both reports without duplicates: a finding from either one counts.
-3. Result per acceptance criterion: **met**, **partially met** or **not
-   met**, with evidence (`file:line` or the test name). Anything other than
-   "met" is a blocker. Standards findings are blockers when they break the
-   project's or the pipeline's `CLAUDE.md`.
+3. Result per acceptance criterion: **met**, **partially met** or **not met**,
+   with evidence (`file:line` or the test name). Anything other than "met" is
+   a blocker. Standards findings are blockers when they break the project's or
+   the pipeline's `CLAUDE.md` or `AGENTS.md`.
 
 ## Step 2 — Impact analysis
 
@@ -99,8 +99,8 @@ With no spec, only items 1, 4 and 5 apply.
 
 ## Step 3 — Quality gates
 
-For each service or repository of the ticket, run what its `CLAUDE.md` and
-CI define:
+For each service or repository of the ticket, run what its `CLAUDE.md` or
+`AGENTS.md` and CI define:
 
 1. Unit tests.
 2. Integration tests.
@@ -108,16 +108,17 @@ CI define:
 4. Coverage verification (only when the project enforces it).
 
 In many Gradle projects one `./gradlew check` covers it, but read the build
-file and `CLAUDE.md`: some have separate tasks.
+file and `CLAUDE.md` or `AGENTS.md`: some have separate tasks.
 
 **Heavy suites: run only what relates to the ticket.** A large integration
 suite with no filter can take many minutes and is not what this step needs.
-Find the relevant tests by grepping the changed class or service names
-(`git diff --name-only <base>...HEAD`, then `grep -rln "ClassName" src/test src/integration-test`)
-and run only them (`--tests 'pkg.ClassNameSpec'`). List the tests that ran in
-the DevReport. Run the whole suite only when asked or when no test can be
-tied to the changed area. A project whose `CLAUDE.md` forbids the unfiltered
-suite (it freezes the machine) is never run unfiltered.
+Find the relevant tests by grepping the changed class or service names (`git
+diff --name-only <base>...HEAD`, then `grep -rln "ClassName" src/test
+src/integration-test`) and run only them (`--tests 'pkg.ClassNameSpec'`). List
+the tests that ran in the DevReport. Run the whole suite only when asked or
+when no test can be tied to the changed area. A project whose `CLAUDE.md` or
+`AGENTS.md` forbids the unfiltered suite (it freezes the machine) is never run
+unfiltered.
 
 Any failure here is a blocker — but before reporting, check with `git blame`
 and `git diff <base>...<branch>` whether the failure comes from a commit in the
@@ -133,10 +134,11 @@ The service is tested and goes to its PR with the library built from the
 ticket branch, published as a snapshot. Do not wait for the library merge.
 
 1. In the library, on the ticket branch with everything committed, publish the
-   snapshot with the command from its `CLAUDE.md` (e.g. `./gradlew publish`
-   or `uploadArchives`; for npm, the library's snapshot script). Read the
-   version it publishes first (`./gradlew -q properties | grep ^version`):
-   versioning plugins often derive it from the branch and ignore `-Pversion`.
+   snapshot with the command from its `CLAUDE.md` or `AGENTS.md` (e.g.
+   `./gradlew publish` or `uploadArchives`; for npm, the library's snapshot
+   script). Read the version it publishes first (`./gradlew -q properties |
+   grep ^version`): versioning plugins often derive it from the branch and
+   ignore `-Pversion`.
 2. Check what reached the registry through its search API (for Nexus:
    `GET /service/rest/v1/search/assets?repository=<snapshots>&name=<artifact>&maven.baseVersion=<version>`).
    A registry directory listing always answers 200 and proves nothing.
@@ -201,11 +203,11 @@ Bitbucket through its REST API; see "Setup" in `peer-review`):
    never on `main`/`master`/`develop`/`release`/`hotfix` or the QA branch.
 2. `githost.sh find-pr --repo <repo> --branch <branch>`. An open PR already
    exists → do not open another; use its link.
-3. Destination: **always ask the developer** (`AskUserQuestion`), because it
-   varies per project. Options = the branches on the remote
-   (`git ls-remote --heads origin hotfix develop master main`), with the
-   suggestion from the base in `## Plan`; otherwise by type: urgent bug →
-   `hotfix`; improvement → `develop`; neither exists → `main`/`master`.
+3. Destination: **always ask the developer**, with the session's question tool
+   when it has one, because it varies per project. Options = the branches on
+   the remote (`git ls-remote --heads origin hotfix develop master main`),
+   with the suggestion from the base in `## Plan`; otherwise by type: urgent
+   bug → `hotfix`; improvement → `develop`; neither exists → `main`/`master`.
    Repositories of the same ticket may have different destinations — ask once,
    listing each repository.
 4. `githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
@@ -218,9 +220,9 @@ DevReport.
 
 ### Manual QA decision
 
-Before posting the DevReport, ask the developer (`AskUserQuestion`) whether
-the ticket needs manual QA. The decision is theirs, but recommend based on
-what the earlier steps saw:
+Before posting the DevReport, ask the developer, with the session's question
+tool when it has one, whether the ticket needs manual QA. The decision is
+theirs, but recommend based on what the earlier steps saw:
 
 - **No manual QA** usually fits a simple, small ticket whose changed behavior
   the automated tests already cover (a one-off rule adjustment with a test for
@@ -240,11 +242,11 @@ instead of **Ready for QA**.
 
 ### Human review decision
 
-In the same `AskUserQuestion`, decide with the developer whether the ticket
-needs **human review**. Recommend **needed** when there is a large behavior
-change or customer impact: a rule or flow the customer notices, billing or
-data sent to third parties, a data migration, or the spec marked
-`Human review: yes` under Impact. When in doubt, needed.
+In the same question round, decide with the developer whether the ticket needs
+**human review**. Recommend **needed** when there is a large behavior change
+or customer impact: a rule or flow the customer notices, billing or data sent
+to third parties, a data migration, or the spec marked `Human review: yes`
+under Impact. When in doubt, needed.
 
 Needed → before the DevReport, check in the diff:
 

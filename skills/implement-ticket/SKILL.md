@@ -11,12 +11,12 @@ description: >
 `<skills>` is the folder that contains this skill's folder: in a command,
 replace it with the absolute path.
 
-Station 3 of the pipeline (`CLAUDE.md`): `plan-ticket` → **implement** →
-`self-review`. Input: the `## Plan` of `.claude.local.md` in the ticket's
-main repository (not the worktree one, which may disappear); task status is
-saved there. It follows the plan to the letter, task by task, and **asks the
-developer nothing**: what the plan does not decide goes back to `plan-ticket`
-(section "Stuck").
+Station 3 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `plan-ticket` →
+**implement** → `self-review`. Input: the `## Plan` of `.claude.local.md` in
+the ticket's main repository (not the worktree one, which may disappear); task
+status is saved there. It follows the plan to the letter, task by task, and
+**asks the developer nothing**: what the plan does not decide goes back to
+`plan-ticket` (section "Stuck").
 
 ## Preparation
 
@@ -74,8 +74,8 @@ Any of these blocks the task:
   decision the plan does not bring;
 - passing would need removing a test, weakening an assert or adding a linter
   or coverage exclusion;
-- the next step is an "Ask first" item of `CLAUDE.md` the plan does not
-  bring, or a destructive action;
+- the next step is an "Ask first" item of `CLAUDE.md` or `AGENTS.md` the plan
+  does not bring, or a destructive action;
 - the credential scan found something.
 
 Action, in this order:

@@ -1,6 +1,6 @@
 ---
 name: team-ticket
-description: Use when a ticket plan (`## Plan` in `.claude.local.md`) has tasks in more than one repository (backend, front-end, library) and the developer wants to implement them in parallel with Claude Code agent teams — "build the team", "agent teams for ticket X", "parallelize the tasks", "create the teammates".
+description: Use when a ticket plan (`## Plan` in `.claude.local.md`) has tasks in more than one repository (backend, front-end, library) and the developer wants to implement them in parallel with Claude Code agent teams (requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session, and one `--add-dir <repo>` per repository) — "build the team", "agent teams for ticket X", "parallelize the tasks", "create the teammates".
 ---
 
 # Team per ticket (lead)

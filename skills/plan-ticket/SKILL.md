@@ -9,10 +9,10 @@ description: >
 
 # Ticket implementation plan
 
-Station 2 of the pipeline (`CLAUDE.md`): `spec-ticket` → **plan** →
-`implement-ticket`. Input: the approved spec. Output: a `## Plan` section in
-`.claude.local.md` that `implement-ticket` follows to the letter without
-asking anything — everything it would need to ask is decided here.
+Station 2 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `spec-ticket` →
+**plan** → `implement-ticket`. Input: the approved spec. Output: a `## Plan`
+section in `.claude.local.md` that `implement-ticket` follows to the letter
+without asking anything — everything it would need to ask is decided here.
 
 **Only one stop**: a technology or architecture choice the spec did not make
 (Step 3). Outside it, the plan asks nothing and waits for no approval.
@@ -22,7 +22,8 @@ asking anything — everything it would need to ask is decided here.
 1. The spec, in the source-of-truth order of `spec-ticket` (its Step 5).
    Bug: the "Regression test" is AC1. A `BLOCKED:` item of the spec stays out
    of the tasks until it is answered.
-2. The `CLAUDE.md` of each repository of the ticket and the affected code.
+2. The `CLAUDE.md` or `AGENTS.md` of each repository of the ticket and the
+   affected code.
 3. Each statement of the plan is a **fact** (path and symbol opened now), an
    **assumption** (with the basis that supports it) or a **gap** (could not
    find out). A file, command, API or library you did not open is not a fact.
@@ -44,12 +45,12 @@ and no commit: its Verify is the query or the measurement.
 ## Step 3 — Stop: technology or architecture
 
 The plan needs a choice the spec did not make (technology, library,
-integration pattern, data model) or an "Ask first" item of `CLAUDE.md` the
-spec does not name (new dependency or upgrade, renaming a column or table,
-changing the persistence mapping, a destructive action such as rewriting
-history or force-pushing) → stop and show the developer 2-3 options with
-pros, cons and a recommendation, as in Step 2 of `spec-ticket`. The decision
-enters the spec through Step 6 of `spec-ticket`.
+integration pattern, data model) or an "Ask first" item of `CLAUDE.md` or
+`AGENTS.md` the spec does not name (new dependency or upgrade, renaming a
+column or table, changing the persistence mapping, a destructive action such
+as rewriting history or force-pushing) → stop and show the developer 2-3
+options with pros, cons and a recommendation, as in Step 2 of `spec-ticket`.
+The decision enters the spec through Step 6 of `spec-ticket`.
 
 A local, reversible choice that follows the repository's pattern is not a
 stop: decide it and record it in the task.
@@ -71,12 +72,12 @@ spec. Human review `yes` → the test of each AC runs with the flag on and off.
 It does not fit in 7 → the spec is too big: `spec-ticket` Step 6 to split it.
 
 **Per repository**: branch and type from `git-conventions`; base = the PR
-destination (urgent bug → `hotfix` when the repository uses one; improvement
-→ `develop` when it exists; otherwise `main`; the project `CLAUDE.md` wins);
-the baseline command on the touched modules; the "Done when" of the spec.
-Commands come from `CLAUDE.md`, the build files and the CI config; an
-unconfirmed command is a gap. A ticket with a library and a service: one
-plan, with the repository on each task.
+destination (urgent bug → `hotfix` when the repository uses one; improvement →
+`develop` when it exists; otherwise `main`; the project `CLAUDE.md` or
+`AGENTS.md` wins); the baseline command on the touched modules; the "Done
+when" of the spec. Commands come from `CLAUDE.md` or `AGENTS.md`, the build
+files and the CI config; an unconfirmed command is a gap. A ticket with a
+library and a service: one plan, with the repository on each task.
 
 ## Step 5 — Matrix and self-review
 

@@ -7,8 +7,8 @@ description: >
 
 # Develop a ticket (pipeline entry point)
 
-Router of the pipeline in `CLAUDE.md`. It reads the ticket state, calls the
-station skill (the `Skill` tool, in this session), reads the state again and
+Router of the pipeline in `CLAUDE.md` or `AGENTS.md`. It reads the ticket
+state, invokes the station skill in this session, reads the state again and
 goes on. The rules of each station live in its own skill.
 
 ## Read the state
@@ -53,14 +53,14 @@ routing and tell the developer what was missing.
 | No spec in any destination | `spec-ticket` |
 | Spec, no `## Plan` | `plan-ticket` |
 | A ⛔ task in the plan | `plan-ticket`, replanning |
-| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, and `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session | `team-ticket` |
+| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, with the `team-ticket` skill installed and the session meeting the requirement in its description | `team-ticket` |
 | ⬜ or 🔄 tasks, or all ✅ and a service repository still lacks its release-footer commit | `implement-ticket` |
 | All ✅ and the release-footer commit in each service repository (libraries and infrastructure repositories do not take one) | `self-review` |
 
-A plan that matches the `team-ticket` row in a session without the variable:
+A plan that matches the `team-ticket` row except for the session requirement:
 continue with `implement-ticket` and tell the developer, in one line, that the
-plan fits a team (reopen the session with the variable and one `--add-dir`
-per repository).
+plan fits a team and what to reopen the session with (the `team-ticket`
+description says it).
 
 Epic: `spec-ticket` ends in child tickets; stop there. Each child enters
 later through `dev-ticket`.

@@ -21,7 +21,7 @@ touch in the customer's systems. The scripts live in
 |---|---|---|
 | Manual (default) | a person calls the QA skill | before a send-back and before publishing, show the comment and ask; taking the QA does not ask |
 | Automatic | the request has `--auto` (chat agent, CI queue) | comments and moves without asking |
-| Dry run | `DRY_RUN=1` in the environment of the whole session (`DRY_RUN=1 claude`, or the pod env), never call by call | no script writes; each write becomes a `[dry-run]` line on stderr (use `2>&1`), and the report stays in a file |
+| Dry run | `DRY_RUN=1` in the environment the agent starts in (the shell or the pod env), never call by call | no script writes; each write becomes a `[dry-run]` line on stderr (use `2>&1`), and the report stays in a file |
 
 Jira credential: `JIRA_EMAIL` and `JIRA_API_TOKEN` in the environment or in
 `~/.config/jira/credentials.env`, plus `JIRA_BASE`. A token with no

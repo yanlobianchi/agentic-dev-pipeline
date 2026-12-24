@@ -21,8 +21,9 @@ ticket type, with a "Done when" that holds an executable command.
    comment (in an epic, the `Spec —` section of the description), a
    `docs/specs/<TICKET>.md` or a `## Spec` section in `.claude.local.md`,
    start from it (it is an update: go to Step 6).
-2. Repositories: find the local clone of each repository the ticket cites
-   (ask where it is when you cannot find it); read the project `CLAUDE.md`.
+2. Repositories: find the local clone of each repository the ticket cites (ask
+   where it is when you cannot find it); read the project `CLAUDE.md` or
+   `AGENTS.md`.
 3. Affected code: a code graph (for example the `codebase-memory` MCP) or
    search — who calls it, what changes.
 4. **A well-written ticket** (clear requirements and acceptance criteria in
@@ -72,11 +73,11 @@ ticket type, with a "Done when" that holds an executable command.
 **REQUIRED SUB-SKILL:** `ste-writing` for the spec text.
 
 Use the template of the type (below). Detail in proportion to complexity. Do
-not repeat what the project `CLAUDE.md` says (commands, style, git) **nor
-what the ticket description says**: Goal and Acceptance criteria are "see
-description" plus only what the spec adds; the new content is Design, Limits
-and Done when. Each acceptance criterion has an id `AC<n>` and says how to
-prove it. Tasks and their order belong to the plan (`plan-ticket`), not to
+not repeat what the project `CLAUDE.md` or `AGENTS.md` says (commands, style,
+git) **nor what the ticket description says**: Goal and Acceptance criteria
+are "see description" plus only what the spec adds; the new content is Design,
+Limits and Done when. Each acceptance criterion has an id `AC<n>` and says how
+to prove it. Tasks and their order belong to the plan (`plan-ticket`), not to
 the spec.
 
 Design and fix go through the `ponytail:ponytail` ladder, stopping at the
