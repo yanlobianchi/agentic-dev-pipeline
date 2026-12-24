@@ -2,7 +2,7 @@
 name: implement-ticket
 description: >
   Use when a Jira ticket has an implementation plan (`## Plan` in
-  `.ticket.local.md`) with a pending or in-progress task — implementing the
+  `.handoff.local.md`) with a pending or in-progress task — implementing the
   ticket, resuming the implementation or closing the last task.
 ---
 
@@ -12,7 +12,7 @@ description: >
 replace it with the absolute path.
 
 Station 3 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `plan-ticket` →
-**implement** → `self-review`. Input: the `## Plan` of `.ticket.local.md` in
+**implement** → `self-review`. Input: the `## Plan` of `.handoff.local.md` in
 the ticket's main repository (not the worktree one, which may disappear); task
 status is saved there. It follows the plan to the letter, task by task, and
 **asks the developer nothing**: what the plan does not decide goes back to

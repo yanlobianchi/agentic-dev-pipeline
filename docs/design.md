@@ -53,7 +53,7 @@ dev-ticket ─┬─ 1 spec-ticket      spec approved by the developer (gate)
 ```
 
 `dev-ticket` is the only entry a person needs: it reads the ticket status,
-the comments and the local handoff file (`.ticket.local.md`) and calls the
+the comments and the local handoff file (`.handoff.local.md`) and calls the
 right station. A ticket sent back by peer review or QA returns to
 `plan-ticket` in fix mode; two returns for the same reason send it back to
 the spec.
