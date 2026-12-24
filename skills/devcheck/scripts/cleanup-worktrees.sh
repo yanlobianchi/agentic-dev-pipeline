@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes the worktrees of a ticket at the end of self-review and peer review.
+# Removes the worktrees of a ticket at the end of self-review and devcheck.
 # Usage: cleanup-worktrees.sh <TICKET> <repo>...  (repo = the main clone or one of its worktrees)
 # Takes the worktree whose branch or folder has the ticket key (PROJ-1 does not take PROJ-10) and prunes the entry of
 # a folder that is already gone. Keeps, and exits 1, a worktree with uncommitted changes, commits not on the remote or

@@ -120,7 +120,7 @@ stop.
 1. The source is the latest DevReport: the `## QA` section with its TCs,
    `Services`, `Environment`, `User` and `Test data`.
 2. Comments after it add to it when they change or add steps: an automated
-   reviewer's QA script, developer guidance, the peer review report. From each
+   reviewer's QA script, developer guidance, the devcheck report. From each
    source only the latest version counts. A TC written before a fix may be
    stale: rewrite it from the latest fix and note that.
    **Merging scripts.** With an automatic script (reviewer QA script,
@@ -398,7 +398,7 @@ h2. Business result
 h2. Acceptance criteria
 ||Criterion or risk||Origin||Status||Covered by||
 |<ticket criterion>|criterion|(/) Approved|TC1|
-|<peer review finding that asked for its own TC>|peer review|(/) Mitigated|TC2|
+|<devcheck finding that asked for its own TC>|devcheck|(/) Mitigated|TC2|
 |Regression: <main flow>|regression|(/) Approved|TC-R|
 
 h2. Product behavior after this ticket

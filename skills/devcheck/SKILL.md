@@ -1,15 +1,16 @@
 ---
-name: peer-review
+name: devcheck
 description: >
-  Use when reviewing someone else's ticket before QA — "peer review PROJ-123",
-  "start the review", "validate the ticket before QA", "merge into the QA
-  branch", "review the PR before QA", or "what is the peer review process".
-  Checks the implementation against the request, the impact on other
+  Use when doing the devcheck of someone else's ticket, the complete review
+  before QA (also called peer review) — "devcheck PROJ-123", "peer review
+  PROJ-123", "start the review", "validate the ticket before QA", "merge into
+  the QA branch", "review the PR before QA", or "what is the devcheck
+  process". Checks the implementation against the request, the impact on other
   services, the commit convention and the quality gates, merges into the QA
   branch, deploys the QA version and moves the ticket.
 ---
 
-# Peer review
+# Devcheck
 
 `<skills>` is the folder that contains this skill's folder: in a command,
 replace it with the absolute path.
@@ -35,12 +36,12 @@ merge.
    2.5. With manual QA needed (or no such line), check the QA section now,
    before the merge: write the whole latest DevReport comment, unedited, to a
    file (with the session's file tool) and run
-   `bash <skills>/peer-review/scripts/check-devreport-qa.sh < <file>`. Exit 1,
+   `bash <skills>/devcheck/scripts/check-devreport-qa.sh < <file>`. Exit 1,
    or a ticket with no DevReport, is a blocker (Step 5): the report carries
    each `missing:` line.
 3. Read the ticket's branches and check that **every one** has an open pull
    request:
-   `bash <skills>/peer-review/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
+   `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
    (see "Setup" below) — never assume a PR exists without checking.
 4. Update each branch against the PR origin and destination.
    - **A conflict that breaks business logic** → do not resolve it alone: add
@@ -58,7 +59,7 @@ merge.
    - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, find the Jira
      comment `# Spec — <TICKET>` (paging through the comments).
    - **Credentials**: at the root of the ticket repository,
-     `bash <skills>/peer-review/scripts/scan-credentials.sh origin/<PR destination>`
+     `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
      (the branch diff and history). Candidates and `restricted <file>` lines
      follow the rubric; the accepted forms are in Step 2b of `self-review`.
    - **Simplicity**: `ponytail:ponytail-review` on the ticket diff.
@@ -85,7 +86,7 @@ merge.
      that exercises it, with the flag on and off.
    - **A person's approval**: each PR of the ticket approved by someone other
      than the author —
-     `bash <skills>/peer-review/scripts/githost.sh get-pr --repo <repo> --id <id>`
+     `bash <skills>/devcheck/scripts/githost.sh get-pr --repo <repo> --id <id>`
      (GitHub: `reviewDecision`; Bitbucket: `participants[].approved`). No
      approval: stop before Step 4, keep the status in **Peer Review** and ask
      for the review on the ticket; resume when the PR is approved.
@@ -118,7 +119,7 @@ Only reached when steps 1–3 passed with no blocking finding.
 - The QA branch builds the QA version: CI builds from it and deploys the QA
   environment. Every ticket must be merged into it. Check that the CI run
   after the merge passed
-  (`bash <skills>/peer-review/scripts/githost.sh ci --repo <repo>`, or the CI
+  (`bash <skills>/devcheck/scripts/githost.sh ci --repo <repo>`, or the CI
   tool's API) before deploying.
 - **Library branches**: also merge into the QA branch.
   - If the library publishes a version from the QA branch, update that
@@ -189,13 +190,13 @@ or the report says why it does not.
 - A human-review ticket: the report says the flag, its default value and who
   approved each PR.
 - In both cases, last, remove the ticket worktrees:
-  `bash <skills>/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
 ## Git host access (reading and opening PRs)
 
-`<skills>/peer-review/scripts/githost.sh` gives the pipeline one PR
+`<skills>/devcheck/scripts/githost.sh` gives the pipeline one PR
 interface for two hosts:
 
 - **GitHub** (`GIT_HOST=github`): uses the `gh` CLI, already logged in
@@ -223,17 +224,17 @@ interface for two hosts:
 ### Usage
 
 ```bash
-bash <skills>/peer-review/scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
-bash <skills>/peer-review/scripts/githost.sh list-prs  --repo billing-api --state open
-bash <skills>/peer-review/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-bash <skills>/peer-review/scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
+bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
+bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
+bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
+bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
   --title "feat: PROJ-300 description" --description "PR details"
-bash <skills>/peer-review/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
-bash <skills>/peer-review/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
+bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
+bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
 ```
 
 ## References
 
 - Commit convention and the release-footer commit: `git-conventions`.
 - The review rule: `review-rubric`.
-- PR access: `<skills>/peer-review/scripts/githost.sh` (section above).
+- PR access: `<skills>/devcheck/scripts/githost.sh` (section above).

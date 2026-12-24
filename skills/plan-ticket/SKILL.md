@@ -3,7 +3,7 @@ name: plan-ticket
 description: >
   Use when a Jira ticket has an approved spec and no implementation plan yet,
   when the implementation got stuck on a task (⛔) and the plan must be
-  redone, or when the ticket came back from self-review, peer review or QA
+  redone, or when the ticket came back from self-review, devcheck or QA
   with blockers to fix.
 ---
 
@@ -100,10 +100,10 @@ and go on to `implement-ticket`, without waiting for approval.
   starting point; the fallen assumption stays marked; one line in the "Plan
   log". A technology or architecture choice → Step 3. A change to an AC, the
   design or the scope → `spec-ticket` Step 6.
-- **Fix** (a `self-review` blocker, a peer review or QA report): each blocker
+- **Fix** (a `self-review` blocker, a devcheck or QA report): each blocker
   or finding becomes a task at the end of the plan, numbered from the last
   one, with the report as evidence; up to 7 per round. The "Plan log" line
-  names the source and the date ("fix from the peer review report of
+  names the source and the date ("fix from the devcheck report of
   2026-10-22") — that is how `dev-ticket` knows the report was handled.
 - **Leaving the loop**: the "Plan log" already has 2 lines for the same reason
   (same task, assumption or blocker) → `spec-ticket` Step 6, which shows the

@@ -1,6 +1,6 @@
 ---
 name: git-conventions
-description: Use when creating or naming a branch for a ticket, writing or suggesting a commit message, committing changes, marking a breaking change, downtime or a recreate deploy, or getting a service branch ready for peer review or QA (the release-footer commit) — "create a branch for PROJ-123", "commit message for this", "is this a BREAKING CHANGE?", "ready for review".
+description: Use when creating or naming a branch for a ticket, writing or suggesting a commit message, committing changes, marking a breaking change, downtime or a recreate deploy, or getting a service branch ready for devcheck or QA (the release-footer commit) — "create a branch for PROJ-123", "commit message for this", "is this a BREAKING CHANGE?", "ready for review".
 ---
 
 # Branch and commit conventions
@@ -137,13 +137,13 @@ It does not change the version (`fix` stays PATCH, `feat` stays MINOR).
 - **No footer is not the same as "nothing breaks".** That is why the
   release-footer commit exists.
 
-## Release-footer commit (service repositories, before peer review or QA)
+## Release-footer commit (service repositories, before devcheck or QA)
 
-After finishing a ticket, and **before peer review or QA**, do this in each
+After finishing a ticket, and **before devcheck or QA**, do this in each
 **service repository** the ticket changed. A service is a deployed
 application with a generated version. Libraries consumed as a dependency and
 infrastructure or configuration repositories (charts, values) do not take it,
-and peer review does not report its absence there.
+and devcheck does not report its absence there.
 
 1. Review the ticket's code and confirm each footer is present or absent for
    a reason. A pushed commit that needed a footer and lacks it: reword that
@@ -158,13 +158,13 @@ and peer review does not report its absence there.
 4. Push.
 
 **The release-footer commit is always the last commit of the branch.** Every
-new commit after it (a fix asked in peer review, the bump in `ship-ticket`, a
+new commit after it (a fix asked in devcheck, the bump in `ship-ticket`, a
 change after the merge) needs a new one: steps 1 to 4 again, reviewing the
 new commit's footers. Done when `git log -1 --format=%s origin/<branch>` is
 the `RELEASE_FOOTERS_CONFIRMED` line.
 
 When the repository's main checkout is on another branch or in use (an IDE,
-another session, a peer review), do not switch its branch. Use a temporary
+another session, a devcheck), do not switch its branch. Use a temporary
 clone in the scratchpad (`git clone --reference <local checkout> --branch <branch> <remote> <scratchpad>/confirm`),
 run the script there, push and remove the clone.
 
@@ -189,5 +189,5 @@ that prompts `[y/n]` through `/dev/tty` runs non-interactively with a pty:
 3. `git checkout -b <type>/<TICKET>`.
 4. Commit with `<type>: <TICKET> <description>`, with a footer when it
    applies.
-5. Before peer review or QA: review the footers and make the release-footer
+5. Before devcheck or QA: review the footers and make the release-footer
    commit in each service repository.

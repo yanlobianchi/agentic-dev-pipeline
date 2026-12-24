@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Minimal pull request client used by peer-review and ship-ticket. One interface, two hosts:
+# Minimal pull request client used by devcheck and ship-ticket. One interface, two hosts:
 #   GIT_HOST=github     uses the gh CLI (already logged in)
 #   GIT_HOST=bitbucket  uses the Bitbucket Cloud REST API with an Atlassian API token (BITBUCKET_EMAIL and
 #                       BITBUCKET_API_TOKEN in $BITBUCKET_CREDENTIALS_FILE; scopes read/write:pullrequest:bitbucket and

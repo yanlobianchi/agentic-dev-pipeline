@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test of check-devreport-qa.sh and of the DevReport QA section contract. No network.
-# Usage: bash skills/peer-review/scripts/check-devreport-qa.test.sh   → OK or FAIL (n)
+# Usage: bash skills/devcheck/scripts/check-devreport-qa.test.sh   → OK or FAIL (n)
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CHECKER="$DIR/check-devreport-qa.sh"
@@ -90,9 +90,9 @@ done < "$CONTRACT"
 out=$(sed 's/^\*\*Manual QA:\*\* <needed | not needed — short reason>/**Manual QA:** needed/' <<<"$template" | bash "$CHECKER"); rc=$?
 [ "$rc" = 1 ] && [ "$(grep -c '^missing:' <<<"$out")" = $((labels + 1)) ] && ok "template with placeholders: everything missing" || bad "the template passed the checker (rc=$rc): $out"
 
-# peer-review calls the checker before the merge and treats an incomplete section as a blocker
+# devcheck calls the checker before the merge and treats an incomplete section as a blocker
 PR="$DIR/../SKILL.md"
-grep -qF "scripts/check-devreport-qa.sh" "$PR" && ok "peer-review calls the checker" || bad "peer-review does not call check-devreport-qa.sh"
-grep -qE "incomplete DevReport QA section" "$PR" && ok "peer-review: incomplete QA section is a blocker" || bad "peer-review does not list the QA section among the blockers"
+grep -qF "scripts/check-devreport-qa.sh" "$PR" && ok "devcheck calls the checker" || bad "devcheck does not call check-devreport-qa.sh"
+grep -qE "incomplete DevReport QA section" "$PR" && ok "devcheck: incomplete QA section is a blocker" || bad "devcheck does not list the QA section among the blockers"
 
 [ "$failures" = 0 ] && echo "ok: check-devreport-qa.sh" || { echo "FAIL ($failures)"; exit 1; }

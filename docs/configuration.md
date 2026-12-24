@@ -44,7 +44,7 @@ name. Check yours with the transitions of a ticket:
 | `GIT_HOST` | `github` | `github` (the `gh` CLI, already logged in) or `bitbucket` (REST API) |
 | `GIT_HOST_OWNER` | empty | GitHub org/user or Bitbucket workspace; `--owner` overrides |
 | `BITBUCKET_CREDENTIALS_FILE` | `~/.config/bitbucket/credentials.env` | Atlassian API token with `read/write:pullrequest:bitbucket` and `read:repository:bitbucket` |
-| `QA_BRANCH` | `qa` | the branch peer review merges into to build the QA version |
+| `QA_BRANCH` | `qa` | the branch devcheck merges into to build the QA version |
 | `IMAGE_TAG_RULES` | `*-$QA_BRANCH.*=$QA_BRANCH` | `"<glob>=<branch>"` pairs: which branch an image tag was built from |
 
 ### QA environment

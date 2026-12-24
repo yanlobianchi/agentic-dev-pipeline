@@ -17,7 +17,7 @@ goes on. The rules of each station live in its own skill.
 ## Read the state
 
 1. **Jira** (wins over local): status and Original Estimate (`timetracking`);
-   the `# Spec — <TICKET>` comment, the DevReport and the peer review and QA
+   the `# Spec — <TICKET>` comment, the DevReport and the devcheck and QA
    reports (`getJiraIssue` with comments, paging until the last one).
 2. **Local**: `.handoff.local.md` of the ticket's main repository (the main
    clone, not a worktree), sections `## Spec` and `## Plan`;
@@ -48,10 +48,10 @@ routing and tell the developer what was missing.
 | State | Station |
 |---|---|
 | Status Released, Done or Invalid | stop: the ticket left the dev pipeline |
-| Status Peer Review | stop: peer review belongs to someone else. A peer review request from someone who did not author the commits → `peer-review` |
+| Status Peer Review | stop: the devcheck belongs to someone else. A devcheck request from someone who did not author the commits → `devcheck` |
 | Status Ready for QA or QA | `qa-ticket` (the team profile comes from the ticket's project) |
 | Status Ready for Release | `ship-ticket` |
-| A peer review or QA report newer than the DevReport and missing from the "Plan log" (ticket sent back) | `plan-ticket`, fix mode |
+| A devcheck or QA report newer than the DevReport and missing from the "Plan log" (ticket sent back) | `plan-ticket`, fix mode |
 | `self-review` in this session ended with blockers | `plan-ticket`, fix mode |
 | No spec in any destination | `spec-ticket` |
 | Spec, no `## Plan` | `plan-ticket` |
@@ -76,4 +76,4 @@ a technology or architecture choice in the plan, the `self-review` questions
 (manual QA, human review, PR destination).
 
 Stop after a `self-review` with no blockers and tell the developer: the next
-step is the peer review, done by another person.
+step is the devcheck, done by another person.

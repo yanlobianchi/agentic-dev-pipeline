@@ -5,10 +5,11 @@ one skill per station, from the Jira ticket to the merged release, with the
 decisions that need no judgment moved into small, tested shell scripts.
 
 Say "work on PROJ-123" in Claude Code. `dev-ticket` reads the ticket's state
-and calls the right station: spec, plan, implement, self-review, peer review,
-QA or ship. Each station has a gate, an evidence rule and an exit criterion,
-so the agent builds what the ticket asks for, proves it, and stops where a
-person has to decide.
+and calls the right station: spec, plan, implement, self-review, devcheck,
+QA or ship. The devcheck is the complete review of a ticket before QA. Each
+station has a gate, an evidence rule and an exit criterion, so the agent
+builds what the ticket asks for, proves it, and stops where a person has to
+decide.
 
 ```mermaid
 flowchart LR
@@ -17,7 +18,7 @@ flowchart LR
   P --> I[3 implement-ticket<br/>or team-ticket]
   I -->|stuck| P
   I --> SR[4 self-review<br/>PRs + DevReport]
-  SR --> PR[5 peer-review<br/>human merge to QA]
+  SR --> PR[5 devcheck<br/>human merge to QA]
   PR --> Q[6 qa-ticket + qa-core]
   Q -->|rejected| P
   Q -->|approved| SH[7 ship-ticket<br/>release + bump]
@@ -32,9 +33,9 @@ The pipeline applies spec-driven, agentic-engineering practices to that:
 - **Spec before code, with a gate.** Acceptance criteria say how each one is
   proven; nothing is built outside the approved spec.
 - **The generator is not the verifier.** A separate verifier checks the work
-  against the spec; peer review uses one shared rubric.
+  against the spec; devcheck uses one shared rubric.
 - **A PR contract.** The DevReport (intent, proof, risk, reviewer focus, QA
-  script) is what peer review and QA consume.
+  script) is what devcheck and QA consume.
 - **Deterministic where possible.** Gates, version checks, credential scans
   and report publishing are scripts with one-line outputs and exit codes,
   tested with no network.
@@ -53,7 +54,7 @@ More in [docs/design.md](docs/design.md).
 | 3 | [`implement-ticket`](skills/implement-ticket/SKILL.md) | Baseline, TDD, evidence only from seen output, commit and push per task, credential scan. |
 | 3 | [`team-ticket`](adapters/claude/skills/team-ticket/SKILL.md) | The same with Claude Code agent teams: one teammate per repository ([`agents/`](adapters/claude/agents)). |
 | 4 | [`self-review`](skills/self-review/SKILL.md) | Separate verifier against spec and plan; opens the PRs and posts the DevReport. |
-| 5 | [`peer-review`](skills/peer-review/SKILL.md) | Reviews PRs, impact and quality; merges into the QA branch. |
+| 5 | [`devcheck`](skills/devcheck/SKILL.md) | Reviews PRs, impact and quality; merges into the QA branch. |
 | 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | What counts as a finding, with which facts, and what blocks. |
 | 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) on [`qa-core`](skills/qa-core/SKILL.md) | Gate, test script from the DevReport, deployed-version check, test data, execution, verdict, Jira report with screenshots. Per-team knowledge lives in a [profile](skills/qa-ticket/profiles/example.md). |
 | 7 | [`ship-ticket`](skills/ship-ticket/SKILL.md) | Merges, library releases, dependency bumps, done status. |
@@ -74,10 +75,10 @@ writes at all).
 | `qa-core/scripts/send-back.sh` | comments the gaps and moves the ticket back to development |
 | `qa-core/scripts/publish-report.sh` | attaches screenshots, posts the QA report, fixes image widths, moves the ticket |
 | `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
-| `peer-review/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
-| `peer-review/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
-| `peer-review/scripts/check-devreport-qa.sh` | missing fields of the DevReport QA section |
-| `peer-review/scripts/cleanup-worktrees.sh` | removes review worktrees whose branches are gone |
+| `devcheck/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
+| `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
+| `devcheck/scripts/check-devreport-qa.sh` | missing fields of the DevReport QA section |
+| `devcheck/scripts/cleanup-worktrees.sh` | removes review worktrees whose branches are gone |
 | `qa-ticket/scripts/profile.sh <KEY>` | the team QA profile of a Jira project |
 | `qa-ticket/hooks/block-production-hosts.py` | `PreToolUse` hook: browser tools never open production |
 | `git-conventions/scripts/release-footer.sh` | the release-footer commit, last on a service branch |
