@@ -31,10 +31,10 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
 
 | | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
-| `.claude.local.md` (`## Spec`, handoff) | always | always | always | always |
+| `.ticket.local.md` (`## Spec`, handoff) | always | always | always | always |
 | Jira: comment `# Spec — <TICKET>` (one, edited); in an epic, the description | always | always | always | always |
 | `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code | no |
-| Plan: only `.claude.local.md` (`## Plan`, status per task) | always | always | always | no |
+| Plan: only `.ticket.local.md` (`## Plan`, status per task) | always | always | always | no |
 
 ## Limits
 

@@ -11,7 +11,7 @@ description: >
 
 Station 2 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `spec-ticket` →
 **plan** → `implement-ticket`. Input: the approved spec. Output: a `## Plan`
-section in `.claude.local.md` that `implement-ticket` follows to the letter
+section in `.ticket.local.md` that `implement-ticket` follows to the letter
 without asking anything — everything it would need to ask is decided here.
 
 **Only one stop**: a technology or architecture choice the spec did not make
@@ -88,7 +88,7 @@ three passes: **requirements** (every AC covered, nothing outside the spec),
 
 ## Step 6 — Save and go on
 
-A `## Plan` section in the same `.claude.local.md` as `## Spec` (the
+A `## Plan` section in the same `.ticket.local.md` as `## Spec` (the
 ticket's main repository, not the worktree). It is working state: it does
 not go to Jira nor to `docs/specs/`. Show the developer a 3-5 line summary
 and go on to `implement-ticket`, without waiting for approval.

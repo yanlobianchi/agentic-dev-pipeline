@@ -1,6 +1,6 @@
 ---
 name: team-ticket
-description: Use when a ticket plan (`## Plan` in `.claude.local.md`) has tasks in more than one repository (backend, front-end, library) and the developer wants to implement them in parallel with Claude Code agent teams — "build the team", "agent teams for ticket X", "parallelize the tasks", "create the teammates".
+description: Use when a ticket plan (`## Plan` in `.ticket.local.md`) has tasks in more than one repository (backend, front-end, library) and the developer wants to implement them in parallel with Claude Code agent teams — "build the team", "agent teams for ticket X", "parallelize the tasks", "create the teammates".
 ---
 
 # Team per ticket (lead)
@@ -20,7 +20,7 @@ The `implement-ticket` rules (preparation, TDD, commit, push, "Stuck",
 closing) apply to you; this skill only says what changes with a team.
 
 ## 1. Prerequisites (stop if any is missing)
-- `## Plan` in the main repository's `.claude.local.md`, with tasks in more than one repository. No plan → `plan-ticket`.
+- `## Plan` in the main repository's `.ticket.local.md`, with tasks in more than one repository. No plan → `plan-ticket`.
 - **Session requirement**: `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session (`env | grep AGENT_TEAMS`). Missing → ask the developer to reopen with the variable and with `--add-dir <repo>` for each repository of the plan.
 - The absolute path of each repository (`ls` each one). Not found → ask the developer.
 - The `implement-ticket` preparation done by you in each repository: branch, baseline recorded.
@@ -33,7 +33,7 @@ One teammate per repository, with the agent from the table. Creation prompt, in 
 
 ```
 Ticket: <TICKET>. Repository: <absolute path>. Spec: <absolute path of the spec>.
-Plan: <absolute path of the main repository's .claude.local.md>, section ## Plan.
+Plan: <absolute path of the main repository's .ticket.local.md>, section ## Plan.
 Your tasks, in this order: <T..>. Start with <T..>. Dependencies: <T.. waits for T.. of <teammate>, one per pair> | none.
 Teammates: <name> (<repository>), ...
 ```

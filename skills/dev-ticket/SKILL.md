@@ -19,7 +19,7 @@ goes on. The rules of each station live in its own skill.
 1. **Jira** (wins over local): status and Original Estimate (`timetracking`);
    the `# Spec — <TICKET>` comment, the DevReport and the peer review and QA
    reports (`getJiraIssue` with comments, paging until the last one).
-2. **Local**: `.claude.local.md` of the ticket's main repository (the main
+2. **Local**: `.ticket.local.md` of the ticket's main repository (the main
    clone, not a worktree), sections `## Spec` and `## Plan`;
    `docs/specs/<TICKET>.md` on the branch. A saved spec is an approved spec
    (`spec-ticket` only saves after its gate).

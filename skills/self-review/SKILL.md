@@ -68,10 +68,10 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    and linter config diff (a new linter or coverage exclusion, a lowered
    threshold).
 2. **Scope** — `git diff --name-only <base>...HEAD` against the files of the
-   `## Plan` tasks in `.claude.local.md`: a file outside them needs a reason
+   `## Plan` tasks in `.ticket.local.md`: a file outside them needs a reason
    (except `docs/specs/<TICKET>.md` itself).
 3. **Spec in sync** — the final implementation matches the spec, and
-   `docs/specs/<TICKET>.md`, the Jira comment and `.claude.local.md` hold the
+   `docs/specs/<TICKET>.md`, the Jira comment and `.ticket.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).
 4. **Simplicity** — `ponytail:ponytail-review` on the diff
    (`<base>...HEAD`): an unused abstraction, code that reimplements something

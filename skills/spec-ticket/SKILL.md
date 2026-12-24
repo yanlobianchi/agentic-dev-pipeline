@@ -19,7 +19,7 @@ ticket type, with a "Done when" that holds an executable command.
 1. The whole ticket: description, criteria, comments, links (`getJiraIssue`;
    page through every comment). If there already is a `# Spec — <TICKET>`
    comment (in an epic, the `Spec —` section of the description), a
-   `docs/specs/<TICKET>.md` or a `## Spec` section in `.claude.local.md`,
+   `docs/specs/<TICKET>.md` or a `## Spec` section in `.ticket.local.md`,
    start from it (it is an update: go to Step 6).
 2. Repositories: find the local clone of each repository the ticket cites (ask
    where it is when you cannot find it); read the project `CLAUDE.md` or
@@ -101,16 +101,16 @@ repeat until approved.
 
 | Destination | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
-| `.claude.local.md`, section `## Spec` | always | always | always | always |
+| `.ticket.local.md`, section `## Spec` | always | always | always | always |
 | Jira comment `# Spec — <TICKET>` | always | always | always | no |
 | Epic description, section `Spec — <EPIC>` | — | — | — | always |
 | `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code; config, alerts and observability scripts stay in the ticket | no (each child versions its own) |
 
 Source of truth: `docs/specs/<TICKET>.md` when it exists; in an epic, its
-description; otherwise `.claude.local.md`. The other destinations mirror it.
+description; otherwise `.ticket.local.md`. The other destinations mirror it.
 
-1. `.claude.local.md` (in the ticket's main repository):
-   `git check-ignore -q .claude.local.md || echo .claude.local.md >> .git/info/exclude`
+1. `.ticket.local.md` (in the ticket's main repository):
+   `git check-ignore -q .ticket.local.md || echo .ticket.local.md >> .git/info/exclude`
    — never change the team `.gitignore`. Write or replace the `## Spec`
    section with the whole spec.
 2. Jira comment (not for an epic): find the existing comment that starts with
