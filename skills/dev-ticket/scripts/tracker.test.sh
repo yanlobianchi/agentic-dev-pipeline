@@ -136,7 +136,7 @@ jira_new() { # jira_new <status> [jq filter on the state]
   jq -n --arg s "$1" '{comments: [], links: {}, fields: {summary: "T", description: "D", issuetype: {name: "Bug"}, status: {name: $s}, labels: ["x"], assignee: null, timetracking: {}, issuelinks: []},
     flow: {Backlog: ["Ready for Dev"], "Ready for Dev": ["In Progress"], "In Progress": ["Peer Review"], "Peer Review": ["Ready for Dev", "Ready for QA", "Ready for Release"], "Ready for QA": ["QA"],
       QA: ["Ready for Dev", "Ready for Release"], "Ready for Release": ["Ready for Showcase", "Done"]}}
-    | def c($id; $body): {id: $id, body: $body, author: {displayName: "A"}, created: "2026-01-01", updated: "2026-01-01"}; '"${2:-.}" > "$J"
+    | def c($id; $body): {id: $id, body: $body, author: {displayName: "A", accountType: "atlassian"}, created: "2026-01-01", updated: "2026-01-01"}; '"${2:-.}" > "$J"
 }
 js() { jq -r "$1" "$J"; }
 now() { js .fields.status.name; }
@@ -165,9 +165,9 @@ jira_new Backlog '.comments = [c("1"; "x"), c("2"; "y"), c("3"; "# Spec — X-1 
 check "jira --spec edits an old markdown spec on the second page" '[ $rc = 0 ] && [ "$(js ".comments | length")" = 3 ] && grep -q "^PUT .*comment/3 " "$C"'
 jira_new Backlog '.comments = [c("1"; "h1. Spec — X-1"), c("3"; "# Spec — X-1 old")]'; t comment X-1 "$T/jspec.md" --spec
 check "jira two specs: exit 1 with the ids" '[ $rc = 1 ] && grep -q "1, 3" "$T/err" && [ "$(wrote "$C")" = 0 ]'
-jira_new Backlog '.comments = [(c("1"; "h1. Spec — X-1") | .author.accountType = "customer"), (c("2"; "h1. Spec — X-1") | del(.author)), (c("3"; "h1. DevReport") | .author.accountType = "app"), (c("4"; "x") | .author.accountType = "atlassian")]'
-t read X-1; check "jira: a service desk customer and an anonymous author are not trusted" '[ "$(j "[.comments[].trusted] | tostring")" = "[false,false,true,true]" ]'
-t comment X-1 "$T/jspec.md" --spec; check "jira --spec ignores the spec of a customer" '[ $rc = 0 ] && [ "$(js ".comments | length")" = 5 ]'
+jira_new Backlog '.comments = [(c("1"; "h1. Spec — X-1") | .author.accountType = "customer"), (c("2"; "h1. Spec — X-1") | del(.author)), (c("3"; "h1. DevReport") | .author.accountType = "app"), c("4"; "x"), (c("5"; "x") | .author.accountType = "unknown"), (c("6"; "x") | del(.author.accountType))]'
+t read X-1; check "jira: a service desk customer and an anonymous author are not trusted" '[ "$(j "[.comments[].trusted] | tostring")" = "[false,false,true,true,false,false]" ]'
+t comment X-1 "$T/jspec.md" --spec; check "jira --spec ignores the spec of a customer" '[ $rc = 0 ] && [ "$(js ".comments | length")" = 7 ]'
 jira_new Backlog '.comments = [c("1"; "h1. Spec — X-1")] | .deny = ["PUT", 403]'; t comment X-1 "$T/jspec.md" --spec
 check "jira denies the edit: clear error, no second spec" '[ $rc = 1 ] && [ "$(js ".comments | length")" = 1 ] && ! grep -q "^POST" "$C"'
 jira_new Backlog '.lost = "^POST .*comment"'; t comment X-1 "$T/report.md"

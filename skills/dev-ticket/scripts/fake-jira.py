@@ -37,7 +37,7 @@ class Jira(BaseHTTPRequestHandler):
             at = int((re.search(r"startAt=(\d+)", qs) or [0, 0])[1])
             out = {"total": len(s["comments"]), "startAt": at, "comments": s["comments"][at:at + 2]}
         elif path == base + "/comment":
-            out = {"id": str(900 + len(s["comments"])), "body": data["body"], "author": {"displayName": "Me", "accountId": "me-1"}, "created": "2026-01-01", "updated": "2026-01-01"}
+            out = {"id": str(900 + len(s["comments"])), "body": data["body"], "author": {"displayName": "Me", "accountId": "me-1", "accountType": "atlassian"}, "created": "2026-01-01", "updated": "2026-01-01"}
             s["comments"].append(out); code = 201
         elif m := re.fullmatch(base + r"/comment/(\d+)", path):
             out = next(c for c in s["comments"] if c["id"] == m[1]); out["body"] = data["body"]
