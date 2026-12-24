@@ -28,14 +28,23 @@ check "no skill runs a script through a relative path" '
 check "a skill that cites <skills> says what it is" '
   for s in $(grep -lF "<skills>/" "$ROOT"/skills/*/SKILL.md); do
     grep -q "^\`<skills>\` is the folder" "$s" || { echo "     $s"; exit 1; }; done'
+cited=$(grep -hoE '~/\.claude/skills/[A-Za-z0-9._/-]+' "$ROOT"/adapters/claude/agents/*.md | sort -u)
+check "every path an agent cites is installed" '
+  [ -n "$cited" ] && for c in $cited; do [ -f "$T/${c#\~/}" ] || { echo "     $c"; exit 1; }; done'
+check "each agent points to its role and states the session requirement" '
+  for a in "$ROOT"/adapters/claude/agents/*.md; do
+    grep -qF "skills/team-ticket/roles/$(basename "$a")" "$a" &&
+    awk "/^---\$/{n++} n<2" "$a" | grep -qF "Session requirement: CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1" ||
+      { echo "     $a"; exit 1; }
+  done'
 check "keeps a foreign skill" '[ -f "$T/.claude/skills/mine/SKILL.md" ] && [ ! -L "$T/.claude/skills/mine" ]'
 check "creates pipeline.env 600" '[ "$(stat -c %a "$T/cfg/pipeline.env")" = 600 ]'
 check "imports CLAUDE.md once" '[ "$(grep -cxF "@$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md")" = 1 ]'
 
 echo "MY=1" > "$T/cfg/pipeline.env"
 ln -s "$ROOT/skills/gone" "$T/.claude/skills/gone"
-# An install from before adapters/: the same names, pointing to the old folders
-ln -sfn "$ROOT/skills/team-ticket" "$T/.claude/skills/team-ticket"
+# An install from when team-ticket was in the adapter, and agents from before adapters/
+ln -sfn "$ROOT/adapters/claude/skills/team-ticket" "$T/.claude/skills/team-ticket"
 for a in backend frontend-angular library; do ln -sfn "$ROOT/agents/$a.md" "$T/.claude/agents/$a.md"; done
 # and from before peer-review became devcheck
 rm -f "$T/.claude/skills/devcheck"; ln -sfn "$ROOT/skills/peer-review" "$T/.claude/skills/peer-review"
@@ -47,7 +56,7 @@ check "replaces the peer-review link with devcheck" '
   [ ! -L "$T/.claude/skills/peer-review" ] && [ "$(readlink "$T/.claude/skills/devcheck")" = "$ROOT/skills/devcheck" ] &&
   [ -f "$T/.claude/skills/devcheck/SKILL.md" ]'
 check "migrates the links of an old install" '
-  [ "$(readlink "$T/.claude/skills/team-ticket")" = "$ROOT/adapters/claude/skills/team-ticket" ] &&
+  [ "$(readlink "$T/.claude/skills/team-ticket")" = "$ROOT/skills/team-ticket" ] &&
   [ -f "$T/.claude/skills/team-ticket/teammate.md" ] &&
   for a in backend frontend-angular library; do
     [ "$(readlink "$T/.claude/agents/$a.md")" = "$ROOT/adapters/claude/agents/$a.md" ] && [ -f "$T/.claude/agents/$a.md" ] || exit 1

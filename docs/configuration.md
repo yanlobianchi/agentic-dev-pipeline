@@ -79,10 +79,16 @@ blocks any browser tool call, or a Bash command that runs a browser
 
 ## Agent teams
 
-`team-ticket` needs `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session
-and `--add-dir <repo>` for each repository of the plan. The teammates are the
-agents in `adapters/claude/agents/` (`backend`, `frontend-angular`,
-`library`); add one per stack you use.
+`team-ticket` runs one agent per repository. The rules of each role are in
+`skills/team-ticket/roles/` (`backend`, `frontend-angular`, `library`); add
+one per stack you use.
+
+- **Claude Code**: the team needs `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in
+  the session and `--add-dir <repo>` for each repository of the plan. Without
+  the variable, the plan runs in sequence. Each role also needs an agent in
+  `adapters/claude/agents/`, with the requirement in its description.
+- **Other providers**: the parallel subagents they already have, with no extra
+  file. The sandbox must allow writes in every repository of the plan.
 
 ## Dry run
 
