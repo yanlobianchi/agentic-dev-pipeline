@@ -21,7 +21,7 @@ generator and verifier, small always-loaded rules):
   line), and only then does it go on.
 - **Verifiable acceptance criteria and a stop condition.** Each criterion says
   how it is proven; each task has a "done when" command.
-- **Always / Ask first / Never limits**, in a short `CLAUDE.md` that loads in
+- **Always / Ask first / Never limits**, in a short `AGENTS.md` that loads in
   every session. Short is a requirement, not a preference: the file costs
   tokens in every turn. New lines only after a real failure (the ratchet
   rule).

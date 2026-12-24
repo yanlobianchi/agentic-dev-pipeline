@@ -39,7 +39,7 @@ The pipeline applies spec-driven, agentic-engineering practices to that:
 - **Deterministic where possible.** Gates, version checks, credential scans
   and report publishing are scripts with one-line outputs and exit codes,
   tested with no network.
-- **Short always-loaded rules.** `CLAUDE.md` stays near 60 lines; a line is
+- **Short always-loaded rules.** `AGENTS.md` stays near 60 lines; a line is
   added only after a real failure.
 
 More in [docs/design.md](docs/design.md).
@@ -121,7 +121,8 @@ repositories, no network) and static checks on the skills. One of them,
 ```
 skills/<name>/SKILL.md     one skill per folder, scripts next to it
 adapters/claude/           what only Claude Code has: team-ticket and its teammates
-CLAUDE.md                  pipeline rules, imported into ~/.claude/CLAUDE.md
+AGENTS.md                  pipeline rules: the only file to edit
+CLAUDE.md                  one line that imports AGENTS.md; --rules imports it into ~/.claude/CLAUDE.md
 pipeline.env.example       machine settings template
 install.sh                 links into ~/.claude
 docs/                      design and configuration

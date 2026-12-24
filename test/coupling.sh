@@ -3,7 +3,7 @@
 # Core = what every provider reads. adapters/, install.sh, README.md, docs/ and test/ stay out: see docs/specs/8.md.
 set -uo pipefail
 cd "${1:-$(dirname "${BASH_SOURCE[0]}")/..}" || exit 1
-CORE=(skills CLAUDE.md pipeline.env.example)
+CORE=(skills AGENTS.md CLAUDE.md pipeline.env.example)
 PATTERNS=(
   '`(Skill|Agent|Explore|Monitor|Read|Write|Edit|Bash|Glob|Grep)`'
   'AskUserQuestion|TodoWrite|Task(Create|Update)|SendMessage|Web(Fetch|Search)|ExitPlanMode|subagent_type|mcp__claude'

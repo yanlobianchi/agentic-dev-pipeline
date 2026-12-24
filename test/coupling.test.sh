@@ -9,7 +9,7 @@ bad() { echo "FAIL - $1"; failures=$((failures + 1)); }
 clean() {
   rm -rf "${T:?}/core"; mkdir -p "$T/core/skills/x"
   printf '%s\n' 'Read the ticket and the `CLAUDE.md`, `.claudeignore` and `.claude/skills/` of the project.' \
-    | tee "$T/core/skills/x/SKILL.md" "$T/core/CLAUDE.md" > "$T/core/pipeline.env.example"
+    | tee "$T/core/skills/x/SKILL.md" "$T/core/AGENTS.md" "$T/core/CLAUDE.md" > "$T/core/pipeline.env.example"
 }
 
 clean
@@ -60,12 +60,12 @@ Only in Codex
 Only in Copilot
 S
 
-for p in CLAUDE.md pipeline.env.example; do
+for p in AGENTS.md CLAUDE.md pipeline.env.example; do
   clean; echo 'Only in Claude Code' >> "$T/core/$p"
   out=$(bash "$CHECK" "$T/core" 2>&1); rc=$?
   [ $rc != 0 ] && [[ $out == *"$p:2:"* ]] && ok "covers $p" || bad "does not cover $p: $out"
 done
-for p in skills CLAUDE.md pipeline.env.example; do
+for p in skills AGENTS.md CLAUDE.md pipeline.env.example; do
   clean; rm -r "${T:?}/core/$p"
   out=$(bash "$CHECK" "$T/core" 2>&1); rc=$?
   [ $rc != 0 ] && [[ $out == *"$p is missing"* ]] && ok "missing $p fails" || bad "missing $p: $out"
