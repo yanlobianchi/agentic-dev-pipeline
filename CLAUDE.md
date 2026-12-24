@@ -31,10 +31,10 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
 
 | | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
-| `.claude.local.md` (`## Spec`, handoff) | always | always | always | always |
+| `.ticket.local.md` (`## Spec`, handoff) | always | always | always | always |
 | Jira: comment `# Spec — <TICKET>` (one, edited); in an epic, the description | always | always | always | always |
 | `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code | no |
-| Plan: only `.claude.local.md` (`## Plan`, status per task) | always | always | always | no |
+| Plan: only `.ticket.local.md` (`## Plan`, status per task) | always | always | always | no |
 
 ## Limits
 
@@ -73,7 +73,7 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
   obsolete; at most about 60 lines.
 - A new skill is a workflow (steps, evidence, exit criteria), not
   documentation.
-- No machine paths in a skill: scripts through `~/.claude/skills/<skill>/`,
-  repositories by name, credentials and kubeconfig through a variable with a
-  default (`pipeline.env`); missing → the skill asks. `test/run-all.sh`
-  blocks absolute home paths in skills.
+- No machine paths in a skill: scripts through `<skills>/<skill>/` (defined at
+  the top of each skill that uses it), repositories by name, credentials and
+  kubeconfig through a variable with a default (`pipeline.env`); missing → the
+  skill asks. `test/run-all.sh` blocks absolute home paths in skills.

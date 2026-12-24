@@ -7,8 +7,11 @@ description: >
 
 # Develop a ticket (pipeline entry point)
 
-Router of the pipeline in `CLAUDE.md`. It reads the ticket state, calls the
-station skill (the `Skill` tool, in this session), reads the state again and
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
+Router of the pipeline in `CLAUDE.md` or `AGENTS.md`. It reads the ticket
+state, invokes the station skill in this session, reads the state again and
 goes on. The rules of each station live in its own skill.
 
 ## Read the state
@@ -16,7 +19,7 @@ goes on. The rules of each station live in its own skill.
 1. **Jira** (wins over local): status and Original Estimate (`timetracking`);
    the `# Spec — <TICKET>` comment, the DevReport and the peer review and QA
    reports (`getJiraIssue` with comments, paging until the last one).
-2. **Local**: `.claude.local.md` of the ticket's main repository (the main
+2. **Local**: `.ticket.local.md` of the ticket's main repository (the main
    clone, not a worktree), sections `## Spec` and `## Plan`;
    `docs/specs/<TICKET>.md` on the branch. A saved spec is an approved spec
    (`spec-ticket` only saves after its gate).
@@ -53,14 +56,13 @@ routing and tell the developer what was missing.
 | No spec in any destination | `spec-ticket` |
 | Spec, no `## Plan` | `plan-ticket` |
 | A ⛔ task in the plan | `plan-ticket`, replanning |
-| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, and `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session | `team-ticket` |
+| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, with `<skills>/team-ticket/SKILL.md` installed and the session meeting its "Session requirement" line (read it) | `team-ticket` |
 | ⬜ or 🔄 tasks, or all ✅ and a service repository still lacks its release-footer commit | `implement-ticket` |
 | All ✅ and the release-footer commit in each service repository (libraries and infrastructure repositories do not take one) | `self-review` |
 
-A plan that matches the `team-ticket` row in a session without the variable:
+A plan that matches the `team-ticket` row except for the session requirement:
 continue with `implement-ticket` and tell the developer, in one line, that the
-plan fits a team (reopen the session with the variable and one `--add-dir`
-per repository).
+plan fits a team and what to reopen the session with (the same line says it).
 
 Epic: `spec-ticket` ends in child tickets; stop there. Each child enters
 later through `dev-ticket`.

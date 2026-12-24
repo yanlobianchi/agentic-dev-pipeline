@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PreToolUse hook for browser tools and browser commands run through Bash.
+"""Hook for browser tools and browser commands run through Bash; it runs before the tool call.
 
 Blocks any call whose input cites a host under PROD_DOMAIN that is not a QA host (its first label starts with one of
 QA_HOST_PREFIXES). The developer's browser is often logged in to production, and QA may only browse the QA environment.
@@ -9,8 +9,7 @@ Settings come from the environment or ~/.config/agentic-dev-pipeline/pipeline.en
   PROD_DOMAIN       e.g. example.com (empty: the hook allows everything)
   QA_HOST_PREFIXES  space-separated, e.g. "qa staging" (default "qa")
 
-Register it in ~/.claude/settings.json (install.sh prints the snippet), with a matcher such as
-"Bash|mcp__playwright__.*|mcp__claude-in-chrome__.*".
+install.sh prints how to register it.
 """
 import json
 import os

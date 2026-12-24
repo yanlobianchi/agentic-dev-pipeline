@@ -5,6 +5,9 @@ description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any 
 
 # Ticket QA
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 **REQUIRED SUB-SKILL:** `qa-core`. It gives the flow: gate, test script,
 deployed version, test data, execution, verdict and publishing. This skill
 finds the profile of the ticket's team and says what holds for every team.
@@ -19,7 +22,7 @@ for it and stop. An optional `lean` after the key asks for a lean retest
 ## Profile
 
 Before "Before testing" of `qa-core`, run
-`bash ~/.claude/skills/qa-ticket/scripts/profile.sh <TICKET>`.
+`bash <skills>/qa-ticket/scripts/profile.sh <TICKET>`.
 
 | Output | Do |
 |---|---|
@@ -87,10 +90,10 @@ profile out of it.
      `playwright-cli -s=qa-<TICKET> open --headed <application URL>`.
   2. Say in one line: "Log in in the window I opened (<URL>); I go on alone
      when the application opens."
-  3. Wait with `Monitor` (an `until` loop over
-     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL leaves
-     the profile's login screens and is on the application path. After 10
-     minutes, ask whether the person will log in now or stops.
+  3. Wait in the background (an `until` loop over
+     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL
+     leaves the profile's login screens and is on the application path. After
+     10 minutes, ask whether the person will log in now or stops.
   4. `playwright-cli -s=qa-<TICKET> state-save <scratchpad>/qa-<TICKET>/session.json`
      and `playwright-cli -s=qa-<TICKET> close`.
   5. To test, open the headless session as in `qa-core` ("Screen and

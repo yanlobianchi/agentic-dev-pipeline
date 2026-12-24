@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Jira REST helpers for the qa-core scripts. Usage: source jira.sh
 # Settings come from the environment or ~/.config/agentic-dev-pipeline/pipeline.env (PIPELINE_CONFIG overrides the path).
 # Credentials: JIRA_EMAIL and JIRA_API_TOKEN (environment or $JIRA_CREDENTIALS_FILE). The token reaches curl through -K and

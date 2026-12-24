@@ -11,7 +11,7 @@ exists() { g worktree list --porcelain | grep -qx "worktree $T/$1"; }
 git init -q --bare "$T/origin.git"
 git init -q -b main "$R"
 g config user.email t@t && g config user.name t
-printf '.claude.local.md\nbuild/\n' > "$R/.gitignore"
+printf '.ticket.local.md\nbuild/\n' > "$R/.gitignore"
 echo base > "$R/README" && g add -A && g commit -qm base
 g remote add origin "$T/origin.git" && g push -q origin main
 
@@ -26,7 +26,7 @@ echo changed >> "$T/dirty/README"
 new no-push            feature/PROJ-1-local
 echo x > "$T/no-push/x" && git -C "$T/no-push" add x && git -C "$T/no-push" commit -qm x
 new handoff            feature/PROJ-1-handoff
-echo plan > "$T/handoff/.claude.local.md"
+echo plan > "$T/handoff/.ticket.local.md"
 g worktree add -q --detach "$T/repo-proj-1-qa" origin/main                  # key only in the folder name
 new neighbor           feature/PROJ-10
 new other-ticket       feature/PROJ-2
@@ -42,7 +42,7 @@ exists repo-proj-1-qa && fail "a --detach worktree with the key in the folder wa
 exists gone           && fail "the entry of a deleted folder was not pruned"
 exists dirty          || fail "removed a worktree with uncommitted changes"
 exists no-push        || fail "removed a worktree with commits not on the remote"
-exists handoff        || fail "removed a worktree with .claude.local.md"
+exists handoff        || fail "removed a worktree with .ticket.local.md"
 exists neighbor       || fail "PROJ-1 took the PROJ-10 worktree"
 exists other-ticket   || fail "removed another ticket's worktree"
 g rev-parse -q --verify feature/PROJ-1 >/dev/null || fail "deleted the branch"
@@ -50,7 +50,7 @@ for m in "kept $T/dirty" "kept $T/no-push" "kept $T/handoff" "removed $T/clean-P
   grep -qF "$m" <<<"$OUT" || fail "output without '$m'"
 done
 
-rm "$T/handoff/.claude.local.md"; git -C "$T/dirty" checkout -q README
+rm "$T/handoff/.ticket.local.md"; git -C "$T/dirty" checkout -q README
 git -C "$T/no-push" push -q origin feature/PROJ-1-local
 OUT="$(bash "$SCRIPT" PROJ-1 "$R")" || fail "exit != 0 with everything resolved"
 exists dirty || exists no-push || exists handoff && fail "a resolved worktree was left"

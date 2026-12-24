@@ -35,6 +35,9 @@ generator and verifier, small always-loaded rules):
   for automated review alike.
 - **Few tools, no overlap.** Each station has one skill; shared behavior lives
   in scripts, not in prose repeated across skills.
+- **A neutral core, thin adapters.** `skills/` names actions ("ask the
+  developer"), not the tools of one agent. What only one provider has lives in
+  `adapters/<provider>/`: today, the agent teams of Claude Code.
 
 ## Stations
 
@@ -50,7 +53,7 @@ dev-ticket ─┬─ 1 spec-ticket      spec approved by the developer (gate)
 ```
 
 `dev-ticket` is the only entry a person needs: it reads the ticket status,
-the comments and the local handoff file (`.claude.local.md`) and calls the
+the comments and the local handoff file (`.ticket.local.md`) and calls the
 right station. A ticket sent back by peer review or QA returns to
 `plan-ticket` in fix mode; two returns for the same reason send it back to
 the spec.

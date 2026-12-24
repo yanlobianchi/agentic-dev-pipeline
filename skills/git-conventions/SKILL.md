@@ -5,6 +5,9 @@ description: Use when creating or naming a branch for a ticket, writing or sugge
 
 # Branch and commit conventions
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 The default convention of the pipeline. A repository's own history wins: read
 it first (section "Before applying"), and follow what it shows when it
 differs.
@@ -147,7 +150,7 @@ and peer review does not report its absence there.
    commit and push the branch again (`--force-with-lease`, only on the ticket
    branch).
 2. Say in one line which footers the commits have and why.
-3. `bash ~/.claude/skills/git-conventions/scripts/release-footer.sh [--base <ref>]`
+3. `bash <skills>/git-conventions/scripts/release-footer.sh [--base <ref>]`
    (`--dry-run` prints the message first). It needs a clean tree and a branch
    with an upstream (push the branch first), and makes an empty commit:
    `[skip ci] RELEASE_FOOTERS_CONFIRMED: reviewed by <name> (<email>) on <branch>@<upstream>`,

@@ -11,6 +11,9 @@ description: >
 
 # Peer review
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 The step each ticket goes through before QA. The reviewer is normally not
 the author of the code: it is a complete review — implementation, impact on
 other services, quality, and the merge into the QA branch (`QA_BRANCH` in
@@ -28,13 +31,13 @@ merge.
 2. Read and understand what the ticket asked, and find the **DevReport**
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
-   `**Human review:**` line (`needed` / `not needed`), which turns on Step 2.5.
-   With manual QA needed (or no such line), check the QA section now, before
-   the merge: write the whole latest DevReport comment, unedited, to a file
-   (the `Write` tool) and run
-   `bash ~/.claude/skills/peer-review/scripts/check-devreport-qa.sh < <file>`.
-   Exit 1, or a ticket with no DevReport, is a blocker (Step 5): the report
-   carries each `missing:` line.
+   `**Human review:**` line (`needed` / `not needed`), which turns on Step
+   2.5. With manual QA needed (or no such line), check the QA section now,
+   before the merge: write the whole latest DevReport comment, unedited, to a
+   file (with the session's file tool) and run
+   `bash <skills>/peer-review/scripts/check-devreport-qa.sh < <file>`. Exit 1,
+   or a ticket with no DevReport, is a blocker (Step 5): the report carries
+   each `missing:` line.
 3. Read the ticket's branches and check that **every one** has an open pull
    request: `scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
    (see "Setup" below) — never assume a PR exists without checking.
@@ -54,7 +57,7 @@ merge.
    - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, find the Jira
      comment `# Spec — <TICKET>` (paging through the comments).
    - **Credentials**: at the root of the ticket repository,
-     `bash ~/.claude/skills/peer-review/scripts/scan-credentials.sh origin/<PR destination>`
+     `bash <skills>/peer-review/scripts/scan-credentials.sh origin/<PR destination>`
      (the branch diff and history). Candidates and `restricted <file>` lines
      follow the rubric; the accepted forms are in Step 2b of `self-review`.
    - **Simplicity**: `ponytail:ponytail-review` on the ticket diff.
@@ -136,7 +139,7 @@ A library has no deploy.
 - Apps of the ticket = the apps built from a ticket repository, or from a
   dependent that got the library bump on the QA branch.
 - For each app,
-  `bash ~/.claude/skills/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit>`:
+  `bash <skills>/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit>`:
   - `DEPLOYED` → done.
   - `OUT` → the new version is not running yet: wait for the CD sync (or
     trigger it with the team's command, e.g. `argocd app sync <app>`) and
@@ -183,7 +186,7 @@ or the report says why it does not.
 - A human-review ticket: the report says the flag, its default value and who
   approved each PR.
 - In both cases, last, remove the ticket worktrees:
-  `bash ~/.claude/skills/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 

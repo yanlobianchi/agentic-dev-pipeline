@@ -81,8 +81,8 @@ blocks any browser tool call, or a Bash command that runs a browser
 
 `team-ticket` needs `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` in the session
 and `--add-dir <repo>` for each repository of the plan. The teammates are the
-agents in `agents/` (`backend`, `frontend-angular`, `library`); add one per
-stack you use.
+agents in `adapters/claude/agents/` (`backend`, `frontend-angular`,
+`library`); add one per stack you use.
 
 ## Dry run
 
