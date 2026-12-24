@@ -13,8 +13,11 @@ done < <(find skills adapters test -name '*.test.sh' | sort)
 
 # Static checks
 static() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
-static "no absolute home paths in skills" '[ -d skills ] && [ -d adapters ] && [ -f CLAUDE.md ] &&
-  ! grep -rnE "(/home/[a-z]|/Users/[A-Za-z]|/media/)" skills adapters CLAUDE.md'
+static "no absolute home paths in skills" '[ -d skills ] && [ -d adapters ] && [ -f AGENTS.md ] &&
+  ! grep -rnE "(/home/[a-z]|/Users/[A-Za-z]|/media/)" skills adapters AGENTS.md'
+static "AGENTS.md holds the rules and CLAUDE.md only imports it" '
+  [ -s AGENTS.md ] && [ ! -L AGENTS.md ] && [ "$(cat CLAUDE.md)" = "@AGENTS.md" ] ||
+  { echo "     Move the rules to AGENTS.md and leave only the line @AGENTS.md in CLAUDE.md."; false; }'
 static "no provider coupling in the core" test/coupling.sh
 static "every skill has a name matching its folder" '
   ok=1; for s in skills/*/SKILL.md adapters/*/skills/*/SKILL.md; do d=$(basename "$(dirname "$s")")
