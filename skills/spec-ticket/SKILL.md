@@ -130,7 +130,8 @@ description; otherwise `.handoff.local.md`. The other destinations mirror it.
    delete the original text.
 4. `docs/specs/<TICKET>.md` (Improvement; Task with service code): on the
    ticket branch (`git-conventions`), commit
-   `docs: <TICKET> spec for <short description>`.
+   `docs: <TICKET> spec for <short description>` (GitHub issue:
+   `docs: spec for <short description> (#<number>)`).
 
 ## Step 6 — Update when it changes
 

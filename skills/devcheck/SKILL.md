@@ -76,7 +76,9 @@ merge.
    - **Medium** → report only. Does not block.
 3. A broken contract with another service (endpoint, event) is critical per
    the rubric: send the ticket back and record the impact points in the report.
-4. Check that the commits follow `git-conventions`, including the
+4. For a GitHub issue, a closing keyword before the number in a commit, in the
+   PR title or in the description is **critical**: the merge closes the ticket
+   before QA. Check that the commits follow `git-conventions`, including the
    release-footer commit (BREAKING CHANGE / DOWNTIME) as the last commit of
    each service branch.
 5. **Human review** — applies when the DevReport says `**Human review:**
