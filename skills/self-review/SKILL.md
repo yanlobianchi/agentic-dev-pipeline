@@ -79,17 +79,16 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/peer-review/scripts/scan-credentials.sh <base>`
-   lists candidates in the added lines of the diff and of the branch history
-   (a secret added and then removed is still published by the push). Read
-   each one. A `restricted <file>` line is a changed `.aiignore` file: the
-   agent does not read it; the developer checks it and says so in the
-   DevReport (Reviewer focus).
-   Accepted forms: `${VAR}`, `System.getenv`, a vault, a Kubernetes Secret, a
-   value encrypted with a key outside the repository, the conventional
-   credential of a local test database (H2, Testcontainers, docker-compose),
-   an obvious placeholder. Still a finding: a literal fallback
-   (`${X:password}`, `getenv('X') ?: 'password'`), Base64 or other
+   `bash <skills>/peer-review/scripts/scan-credentials.sh <base>` lists
+   candidates in the added lines of the diff and of the branch history (a
+   secret added and then removed is still published by the push). Read each
+   one. A `restricted <file>` line is a changed `.aiignore` file: the agent
+   does not read it; the developer checks it and says so in the DevReport
+   (Reviewer focus). Accepted forms: `${VAR}`, `System.getenv`, a vault, a
+   Kubernetes Secret, a value encrypted with a key outside the repository, the
+   conventional credential of a local test database (H2, Testcontainers,
+   docker-compose), an obvious placeholder. Still a finding: a literal
+   fallback (`${X:password}`, `getenv('X') ?: 'password'`), Base64 or other
    obfuscation, a URL with `user:password@`, a literal `Authorization` header,
    JAAS with `password=`, a private key. A finding is a blocker; a secret only
    in the history needs a history rewrite (a destructive action): ask the
@@ -112,13 +111,13 @@ file and `CLAUDE.md` or `AGENTS.md`: some have separate tasks.
 
 **Heavy suites: run only what relates to the ticket.** A large integration
 suite with no filter can take many minutes and is not what this step needs.
-Find the relevant tests by grepping the changed class or service names (`git
-diff --name-only <base>...HEAD`, then `grep -rln "ClassName" src/test
-src/integration-test`) and run only them (`--tests 'pkg.ClassNameSpec'`). List
-the tests that ran in the DevReport. Run the whole suite only when asked or
-when no test can be tied to the changed area. A project whose `CLAUDE.md` or
-`AGENTS.md` forbids the unfiltered suite (it freezes the machine) is never run
-unfiltered.
+Find the relevant tests by grepping the changed class or service names
+(`git diff --name-only <base>...HEAD`, then
+`grep -rln "ClassName" src/test src/integration-test`) and run only them
+(`--tests 'pkg.ClassNameSpec'`). List the tests that ran in the DevReport. Run
+the whole suite only when asked or when no test can be tied to the changed
+area. A project whose `CLAUDE.md` or `AGENTS.md` forbids the unfiltered suite
+(it freezes the machine) is never run unfiltered.
 
 Any failure here is a blocker — but before reporting, check with `git blame`
 and `git diff <base>...<branch>` whether the failure comes from a commit in the
@@ -136,9 +135,9 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 1. In the library, on the ticket branch with everything committed, publish the
    snapshot with the command from its `CLAUDE.md` or `AGENTS.md` (e.g.
    `./gradlew publish` or `uploadArchives`; for npm, the library's snapshot
-   script). Read the version it publishes first (`./gradlew -q properties |
-   grep ^version`): versioning plugins often derive it from the branch and
-   ignore `-Pversion`.
+   script). Read the version it publishes first
+   (`./gradlew -q properties | grep ^version`): versioning plugins often
+   derive it from the branch and ignore `-Pversion`.
 2. Check what reached the registry through its search API (for Nexus:
    `GET /service/rest/v1/search/assets?repository=<snapshots>&name=<artifact>&maven.baseVersion=<version>`).
    A registry directory listing always answers 200 and proves nothing.
@@ -196,8 +195,8 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 ### Opening the PRs
 
 Only with no blockers. For each repository and branch of the ticket, with
-`<skills>/peer-review/scripts/githost.sh` (GitHub through `gh`, or
-Bitbucket through its REST API; see "Setup" in `peer-review`):
+`<skills>/peer-review/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
+through its REST API; see "Setup" in `peer-review`):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on `main`/`master`/`develop`/`release`/`hotfix` or the QA branch.
@@ -305,8 +304,8 @@ Keep the `**Manual QA:**` (`needed` / `not needed`) and `**Human review:**`
 (`needed` / `not needed`) lines exactly in this format — `peer-review` looks
 for them. The required labels of the QA section are in the contract
 `references/devreport-qa.fields`: `peer-review` checks the section with
-`<skills>/peer-review/scripts/check-devreport-qa.sh` and sends a
-ticket with QA and an incomplete section back to **Ready for Dev**.
+`<skills>/peer-review/scripts/check-devreport-qa.sh` and sends a ticket with
+QA and an incomplete section back to **Ready for Dev**.
 
 ### DevReport QA section
 

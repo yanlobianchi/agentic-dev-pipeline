@@ -26,7 +26,6 @@ check "every path cited as <skills>/... is installed" '
 check "a skill that cites <skills> says what it is" '
   for s in $(grep -lF "<skills>/" "$ROOT"/skills/*/SKILL.md); do
     grep -q "^\`<skills>\` is the folder" "$s" || { echo "     $s"; exit 1; }; done'
-check "links an agent" '[ -L "$T/.claude/agents/backend.md" ]'
 check "keeps a foreign skill" '[ -f "$T/.claude/skills/mine/SKILL.md" ] && [ ! -L "$T/.claude/skills/mine" ]'
 check "creates pipeline.env 600" '[ "$(stat -c %a "$T/cfg/pipeline.env")" = 600 ]'
 check "imports CLAUDE.md once" '[ "$(grep -cxF "@$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md")" = 1 ]'

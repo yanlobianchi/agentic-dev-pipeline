@@ -7,6 +7,9 @@ description: >
 
 # Develop a ticket (pipeline entry point)
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 Router of the pipeline in `CLAUDE.md` or `AGENTS.md`. It reads the ticket
 state, invokes the station skill in this session, reads the state again and
 goes on. The rules of each station live in its own skill.
@@ -53,14 +56,13 @@ routing and tell the developer what was missing.
 | No spec in any destination | `spec-ticket` |
 | Spec, no `## Plan` | `plan-ticket` |
 | A ⛔ task in the plan | `plan-ticket`, replanning |
-| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, with the `team-ticket` skill installed and the session meeting the requirement in its description | `team-ticket` |
+| ⬜ or 🔄 tasks in 3 or more repositories, or in 2 repositories with 2 or more each, with `<skills>/team-ticket/SKILL.md` installed and the session meeting its "Session requirement" line (read it) | `team-ticket` |
 | ⬜ or 🔄 tasks, or all ✅ and a service repository still lacks its release-footer commit | `implement-ticket` |
 | All ✅ and the release-footer commit in each service repository (libraries and infrastructure repositories do not take one) | `self-review` |
 
 A plan that matches the `team-ticket` row except for the session requirement:
 continue with `implement-ticket` and tell the developer, in one line, that the
-plan fits a team and what to reopen the session with (the `team-ticket`
-description says it).
+plan fits a team and what to reopen the session with (the same line says it).
 
 Epic: `spec-ticket` ends in child tickets; stop there. Each child enters
 later through `dev-ticket`.

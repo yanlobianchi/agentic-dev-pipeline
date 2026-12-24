@@ -50,8 +50,8 @@ status is saved there. It follows the plan to the letter, task by task, and
 6. **Push** the ticket branch, after
    `bash <skills>/peer-review/scripts/scan-credentials.sh origin/<plan base>`
    with no finding (exit 0, or each candidate read and accepted as a safe
-   form). A green test means commit and push: the worktree may disappear,
-   and the release-footer commit needs an upstream.
+   form). A green test means commit and push: the worktree may disappear, and
+   the release-footer commit needs an upstream.
 7. Write the Evidence in the task (command, output read, hash) and mark ✅.
 
 An assumption-validation task: run its Verify, write the result in the

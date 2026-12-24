@@ -90,10 +90,10 @@ profile out of it.
      `playwright-cli -s=qa-<TICKET> open --headed <application URL>`.
   2. Say in one line: "Log in in the window I opened (<URL>); I go on alone
      when the application opens."
-  3. Wait with `Monitor` (an `until` loop over
-     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL leaves
-     the profile's login screens and is on the application path. After 10
-     minutes, ask whether the person will log in now or stops.
+  3. Wait in the background (an `until` loop over
+     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL
+     leaves the profile's login screens and is on the application path. After
+     10 minutes, ask whether the person will log in now or stops.
   4. `playwright-cli -s=qa-<TICKET> state-save <scratchpad>/qa-<TICKET>/session.json`
      and `playwright-cli -s=qa-<TICKET> close`.
   5. To test, open the headless session as in `qa-core` ("Screen and

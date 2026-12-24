@@ -14,10 +14,9 @@ requests go into their bases (library → `main`, service → `develop`, hotfix 
 the ticket moves to its done status. The developer's request to ship already
 authorizes the merges, the bump and the transition.
 
-PRs: `bash <skills>/peer-review/scripts/githost.sh`
-(`find-pr`, `get-pr`, `merge-pr`, `ci`; setup in `peer-review`).
-Jira: the Atlassian MCP or, when it is down, the REST API
-(`<skills>/qa-core/scripts/jira.sh`).
+PRs: `bash <skills>/peer-review/scripts/githost.sh` (`find-pr`, `get-pr`,
+`merge-pr`, `ci`; setup in `peer-review`). Jira: the Atlassian MCP or, when it
+is down, the REST API (`<skills>/qa-core/scripts/jira.sh`).
 
 Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
 `git-conventions`.
@@ -109,8 +108,8 @@ Per service:
    recipe of `git-conventions`) and push before the merge.
 3. `merge-pr --repo <service> --id <n>`.
 4. Follow the destination's CI until it ends. Do it in the background, one
-   poll per minute, for every service at once (`Monitor` with an `until`
-   loop), never a long foreground `sleep`.
+   poll per minute, for every service at once (an `until` loop), never a long
+   foreground `sleep`.
 
 Done when: each PR is MERGED and each destination build is green.
 

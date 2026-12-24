@@ -31,13 +31,13 @@ merge.
 2. Read and understand what the ticket asked, and find the **DevReport**
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
-   `**Human review:**` line (`needed` / `not needed`), which turns on Step 2.5.
-   With manual QA needed (or no such line), check the QA section now, before
-   the merge: write the whole latest DevReport comment, unedited, to a file
-   (the `Write` tool) and run
-   `bash <skills>/peer-review/scripts/check-devreport-qa.sh < <file>`.
-   Exit 1, or a ticket with no DevReport, is a blocker (Step 5): the report
-   carries each `missing:` line.
+   `**Human review:**` line (`needed` / `not needed`), which turns on Step
+   2.5. With manual QA needed (or no such line), check the QA section now,
+   before the merge: write the whole latest DevReport comment, unedited, to a
+   file (with the session's file tool) and run
+   `bash <skills>/peer-review/scripts/check-devreport-qa.sh < <file>`. Exit 1,
+   or a ticket with no DevReport, is a blocker (Step 5): the report carries
+   each `missing:` line.
 3. Read the ticket's branches and check that **every one** has an open pull
    request: `scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
    (see "Setup" below) — never assume a PR exists without checking.
