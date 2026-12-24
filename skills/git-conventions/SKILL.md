@@ -26,8 +26,8 @@ differs.
 | `refactor` | no change in behavior |
 
 - `TICKET` is the Jira key, `PROJECT-NUMBER`, always in capitals. For a GitHub
-  issue it is the number: `feature/9-short-slug` in the branch, `#9` in the
-  commit message.
+  issue it is the number: `feature/9-short-slug` in the branch. In the
+  commit message, see "GitHub issue" below.
 - No ticket (rare, infrastructure only): a short descriptive slug instead,
   e.g. `hotfix/stuck-requests`.
 - The type is always the full word (`feature`, not `feat`), even when the
@@ -47,7 +47,7 @@ differs.
 
 ## Commit messages
 
-Conventional Commits, with the ticket key right after the type:
+Conventional Commits, with the Jira key right after the type:
 
 ```
 <type>[(scope)]: <TICKET> <description in the imperative>
@@ -78,6 +78,30 @@ ci: PROJ-826 run the quality gate on pull requests
 - No ticket: leave it out; never invent a key.
 - `[skip ci]` at the end only when the change must not trigger the pipeline
   and the repository already does that.
+
+### GitHub issue
+
+The number goes at the end, in parentheses:
+
+```
+<type>[(scope)]: <description in the imperative> (#9)
+```
+
+```
+feat: add CSV export to the billing report (#9)
+fix: keep the retry count after a restart (#9)
+```
+
+GitHub closes an issue when a commit on the default branch has a closing
+keyword right before the reference: close, fix or resolve, also with -s, -es,
+-d or -ed, with or without a colon. So the type `fix` with the number after it
+closes the issue at the merge, before QA. Only `ship-ticket` closes a ticket.
+
+- The rule is the same for every form of the reference: `#9`, `owner/repo#9`,
+  `GH-9` and the link.
+- It covers the commit message, the PR title (the merge can copy it to the
+  commit message) and the PR description. There, write `Part of #9`.
+- This rule wins over the history of the repository.
 
 ## Release footers: BREAKING CHANGE, DOWNTIME, RECREATE
 
@@ -182,14 +206,15 @@ that prompts `[y/n]` through `/dev/tty` runs non-interactively with a pty:
 3. No ticket from the person: ask for the key before the branch or commit;
    never invent one.
 4. Apply this convention, adjusted to what the history shows when it differs
-   (e.g. `dev-feature-<TICKET>` branches, or a legacy `re #NUMBER` key).
+   (e.g. `dev-feature-<TICKET>` branches, or a legacy `re #NUMBER` key). For a
+   GitHub issue, never a format with a closing keyword before the number.
 
 ## Creating a branch for a ticket
 
 1. Confirm the ticket and the type with the person when not given.
 2. `git checkout develop` (or `main`) `&& git pull`.
 3. `git checkout -b <type>/<TICKET>`.
-4. Commit with `<type>: <TICKET> <description>`, with a footer when it
-   applies.
+4. Commit with `<type>: <TICKET> <description>` (GitHub issue:
+   `<type>: <description> (#<number>)`), with a footer when it applies.
 5. Before devcheck or QA: review the footers and make the release-footer
    commit in each service repository.

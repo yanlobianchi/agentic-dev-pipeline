@@ -215,6 +215,9 @@ through its REST API; see "Setup" in `devcheck`):
    listing each repository.
 4. `bash <skills>/devcheck/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
    --title "<type>: <TICKET> <ticket title>" --description "<DevReport + ticket link>"`.
+   GitHub issue: the title is `<type>: <ticket title> (#<number>)`, and the
+   description has `Part of #<number>`. No closing keyword before the number
+   ("GitHub issue" in `git-conventions`): it closes the ticket at the merge.
 5. The PR links go into the DevReport (Intent section). Link each PR to the
    ticket: `bash <skills>/dev-ticket/scripts/tracker.sh link-pr <id> <PR URL>`.
    If it fails, tell the developer and go on: the DevReport has the link.

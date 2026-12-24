@@ -91,7 +91,8 @@ the developer's clone:
   `mvn -U compile`).
 - Check the release artifact has what the ticket uses: grep the new operation
   in the `.d.ts` of `npm pack`, or compile.
-- Commit `build: <TICKET> bump <library> to <version>`, then a new
+- Commit `build: <TICKET> bump <library> to <version>` (GitHub issue:
+  `build: bump <library> to <version> (#<number>)`), then a new
   release-footer commit at the end of the branch (the non-interactive recipe
   of `git-conventions`) and push.
 

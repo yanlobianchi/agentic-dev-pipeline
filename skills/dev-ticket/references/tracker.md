@@ -17,7 +17,7 @@ After the first `read`, use the names it returns, because `#9` changes its meani
 | Field | Jira | GitHub | Use it for |
 |---|---|---|---|
 | `id` | `PROJ-123` | `owner/repo#9` | `<ref>` of the next commands |
-| `key` | `PROJ-123` | `#9` | commit messages, PR title, `# Spec — <TICKET>` |
+| `key` | `PROJ-123` | `#9` | `# Spec — <TICKET>`; commit messages and PR title, in the format of `git-conventions` (GitHub: at the end, `(#9)`) |
 | `slug` | `PROJ-123` | `9` | branch, `docs/specs/<TICKET>.md`, `cleanup-worktrees.sh` |
 
 ## Operations
