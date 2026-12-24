@@ -113,7 +113,8 @@ test/run-all.sh
 ```
 
 Runs every `*.test.sh` (fake `curl`, `kubectl`, `gh` and throwaway git
-repositories, no network) and static checks on the skills.
+repositories, no network) and static checks on the skills. One of them,
+`test/coupling.sh`, fails when the core names something only one provider has.
 
 ## Layout
 
