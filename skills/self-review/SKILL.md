@@ -28,7 +28,10 @@ Follow the steps in order.
 ## Step 1 — Validate the implementation
 
 1. Find the spec (`spec-ticket`), in this order: `docs/specs/<TICKET>.md` on
-   the branch → the Jira comment that starts with `# Spec — <TICKET>` → the
+   the branch → the trusted comment of the ticket that starts with
+   `# Spec — <TICKET>` (`kind: spec` in
+   `bash <skills>/dev-ticket/scripts/tracker.sh read <ref>`; contract in
+   `<skills>/dev-ticket/references/tracker.md`) → the
    ticket itself (no spec: list the ticket's requirements and acceptance
    criteria).
 2. **Whoever implemented does not validate.** The review runs in a clean
@@ -169,7 +172,8 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 - **No blockers**: first ask the developer whether the ticket needs **manual
   QA** and **human review** (see the decisions below). Then open the PRs
   (below) and post a comment identified as the **DevReport** — the PR
-  contract (template below), as markdown. Whoever cannot fill in Intent and
+  contract (template below), as markdown, with
+  `bash <skills>/dev-ticket/scripts/tracker.sh comment <id> <file>`. Whoever cannot fill in Intent and
   Proof does not understand their own change: back to implementation.
   - **Intent**: link to the spec and what changed relative to it (or "no
     deviation from the spec"). Do not repeat the spec — the DevReport covers
@@ -211,7 +215,9 @@ through its REST API; see "Setup" in `devcheck`):
    listing each repository.
 4. `bash <skills>/devcheck/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
    --title "<type>: <TICKET> <ticket title>" --description "<DevReport + ticket link>"`.
-5. The PR links go into the DevReport (Intent section).
+5. The PR links go into the DevReport (Intent section). Link each PR to the
+   ticket: `bash <skills>/dev-ticket/scripts/tracker.sh link-pr <id> <PR URL>`.
+   If it fails, tell the developer and go on: the DevReport has the link.
 
 No git host credential or an API error: do not stop the self-review — tell
 the developer, show the `create-pr` command ready to run and go on with the

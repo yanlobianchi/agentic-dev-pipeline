@@ -2,7 +2,8 @@
 name: dev-ticket
 description: >
   Use when the user wants to develop, analyze, implement, start, pick up or
-  continue a Jira ticket by its key or link (PROJ-123, https://…/browse/PROJ-123).
+  continue a ticket by its key or link: Jira (PROJ-123, https://…/browse/PROJ-123)
+  or GitHub Issues (#9, owner/repo#9, https://github.com/…/issues/9).
 ---
 
 # Develop a ticket (pipeline entry point)
@@ -11,11 +12,19 @@ Router of the pipeline in `CLAUDE.md` or `AGENTS.md`. It reads the ticket
 state, invokes the station skill in this session, reads the state again and
 goes on. The rules of each station live in its own skill.
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
+Every read and write of the ticket goes through
+`bash <skills>/dev-ticket/scripts/tracker.sh`, below `<tracker>`. Read
+`<skills>/dev-ticket/references/tracker.md` first: operations, stages, exit
+codes, and what to do in Jira with no credential.
+
 ## Read the state
 
-1. **Jira** (wins over local): status and Original Estimate (`timetracking`);
-   the `# Spec — <TICKET>` comment, the DevReport and the devcheck and QA
-   reports (`getJiraIssue` with comments, paging until the last one).
+1. **Tracker** (wins over local): `<tracker> read <ref>` gives the `stage`,
+   the `estimate`, the spec comment, the DevReport and the devcheck and QA
+   reports. Only a comment with `trusted: true` counts.
 2. **Local**: `.handoff.local.md` of the ticket's main repository (the main
    clone, not a worktree), sections `## Spec` and `## Plan`;
    `docs/specs/<TICKET>.md` on the branch. A saved spec is an approved spec
@@ -23,19 +32,15 @@ goes on. The rules of each station live in its own skill.
 
 ## Take the ticket
 
-A ticket (not an epic) in **Backlog**, **Ready for Dev** or **In Progress**
-with an empty **Original Estimate**: before routing, propose a value to the
-developer, with one sentence of justification from the description, and save
-what they decide with `editJiraIssue`: `{"timetracking": {"originalEstimate": "4h"}}`
-(format `30m`, `4h`, `1d 4h`). Many workflows refuse the move to review
-without it.
+A ticket (not an epic) in `backlog`, `ready-for-dev` or `in-progress` with an
+empty `estimate`: before routing, propose a value to the developer, with one
+sentence of justification from the description (format `30m`, `4h`, `1d 4h`).
+Many workflows refuse the move to review without it.
 
-A ticket (not an epic) in **Backlog** or **Ready for Dev**: before routing,
-without asking,
-1. put the requester (`atlassianUserInfo`) in the `assignee` field;
-2. take the status to **In Progress**: list the transitions
-   (`getTransitionsForJiraIssue`) and apply one at a time. Read the status
-   again at the end.
+Then, before routing, without asking, run `<tracker> take <id> [estimate]`
+for a ticket (not an epic) in `backlog` or `ready-for-dev`, or in
+`in-progress` with a new estimate. It saves the estimate, assigns the ticket
+to the requester and moves it to In Progress.
 
 A refused transition (required field) or no path to In Progress: follow the
 routing and tell the developer what was missing.
@@ -44,10 +49,12 @@ routing and tell the developer what was missing.
 
 | State | Station |
 |---|---|
-| Status Released, Done or Invalid | stop: the ticket left the dev pipeline |
-| Status Peer Review | stop: the devcheck belongs to someone else. A devcheck request from someone who did not author the commits → `devcheck` |
-| Status Ready for QA or QA | `qa-ticket` (the team profile comes from the ticket's project) |
-| Status Ready for Release | `ship-ticket` |
+| Stage `ambiguous` | stop: show the status labels and ask which one is right. `<tracker> status <id> <stage>` leaves only that one |
+| Stage `unknown` | decide from the name in `status`, and tell the developer which `PIPE_*` setting can hold it |
+| Stage `done` | stop: the ticket left the dev pipeline |
+| Stage `peer-review` | stop: the devcheck belongs to someone else. A devcheck request from someone who did not author the commits → `devcheck` |
+| Stage `ready-for-qa` or `qa` | `qa-ticket` (the team profile comes from the ticket's project) |
+| Stage `ready-for-release` | `ship-ticket` |
 | A devcheck or QA report newer than the DevReport and missing from the "Plan log" (ticket sent back) | `plan-ticket`, fix mode |
 | `self-review` in this session ended with blockers | `plan-ticket`, fix mode |
 | No spec in any destination | `spec-ticket` |

@@ -15,8 +15,10 @@ The profile says how to test in that team's product.
 
 ## Input
 
-The ticket key, `PROJECT-NUMBER`, in capitals. With no key in that form, ask
-for it and stop. An optional `lean` after the key asks for a lean retest
+The ticket key, `PROJECT-NUMBER`, in capitals. A GitHub issue (`#9`,
+`owner/repo#9` or its link) has no profile: skip "Profile" and follow "GitHub
+issue" of `qa-core`. With no ticket in one of these forms, ask for it and
+stop. An optional `lean` after the key asks for a lean retest
 (`qa-core`, step 2.3).
 
 ## Profile

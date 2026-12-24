@@ -2,10 +2,10 @@
 
 A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code),
 with install targets for Codex CLI and GitHub Copilot CLI:
-one skill per station, from the Jira ticket to the merged release, with the
+one skill per station, from the ticket (Jira or GitHub Issues) to the merged release, with the
 decisions that need no judgment moved into small, tested shell scripts.
 
-Say "work on PROJ-123" in Claude Code. `dev-ticket` reads the ticket's state
+Say "work on PROJ-123" or "work on #9" in Claude Code. `dev-ticket` reads the ticket's state
 and calls the right station: spec, plan, implement, self-review, devcheck,
 QA or ship. The devcheck is the complete review of a ticket before QA. Each
 station has a gate, an evidence rule and an exit criterion, so the agent
@@ -14,7 +14,7 @@ decide.
 
 ```mermaid
 flowchart LR
-  T([Jira ticket]) --> D{dev-ticket}
+  T([Ticket]) --> D{dev-ticket}
   D --> S[1 spec-ticket] -->|developer approves| P[2 plan-ticket]
   P --> I[3 implement-ticket<br/>or team-ticket]
   I -->|stuck| P
@@ -64,7 +64,7 @@ More in [docs/design.md](docs/design.md).
 
 QA runs in three modes: manual (asks before writing to Jira), automatic
 (`--auto`, for a chat agent or a CI queue) and dry run (`DRY_RUN=1`, no
-writes at all).
+writes at all). Automatic QA and screenshots in the report are for Jira only.
 
 ## Scripts
 
@@ -75,6 +75,7 @@ writes at all).
 | `qa-core/scripts/deployed-version.sh` | `DEPLOYED` · `OUT` · `NOT_CHECKED` for the ticket's commit in the QA cluster |
 | `qa-core/scripts/send-back.sh` | comments the gaps and moves the ticket back to development |
 | `qa-core/scripts/publish-report.sh` | attaches screenshots, posts the QA report, fixes image widths, moves the ticket |
+| `dev-ticket/scripts/tracker.sh` | one ticket interface for Jira (REST) and GitHub Issues (`gh`): read, take, comment, status, link a PR ([contract](skills/dev-ticket/references/tracker.md)) |
 | `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
 | `devcheck/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
 | `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
