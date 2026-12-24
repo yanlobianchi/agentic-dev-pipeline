@@ -37,7 +37,7 @@ generator and verifier, small always-loaded rules):
   in scripts, not in prose repeated across skills.
 - **A neutral core, thin adapters.** `skills/` names actions ("ask the
   developer"), not the tools of one agent. What only one provider has lives in
-  `adapters/<provider>/`: today, the agent teams of Claude Code.
+  `adapters/<provider>/`: today, the role agents of Claude Code.
   `test/coupling.sh` enforces it.
 
 ## Stations
@@ -46,7 +46,7 @@ generator and verifier, small always-loaded rules):
 dev-ticket ─┬─ 1 spec-ticket      spec approved by the developer (gate)
             ├─ 2 plan-ticket      riskiest assumption first; tasks of ~1 commit
             ├─ 3 implement-ticket TDD, the plan to the letter; stuck → back to plan
-            │    team-ticket      same, with one teammate per repository
+            │    team-ticket      same, with one agent per repository
             ├─ 4 self-review      separate verifier; PRs + DevReport
             ├─ 5 devcheck         rubric; human merge into the QA branch
             ├─ 6 qa-ticket        team profile on top of qa-core

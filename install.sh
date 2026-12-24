@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs the pipeline into Claude Code: links each skill of skills/ and adapters/claude/skills/ into
+# Installs the pipeline into Claude Code: links each skill of skills/ into
 # ~/.claude/skills/<name> and each agent of adapters/claude/agents/ into ~/.claude/agents/<name>.md, and creates ~/.config/agentic-dev-pipeline/pipeline.env from the example when missing.
 # Idempotent and non-interactive (safe to run from a daily job). Links, so a `git pull` here updates the install; run it again
 # when a pull adds or moves a skill or an agent.
@@ -45,7 +45,7 @@ if [ "$uninstall" = 1 ]; then
 fi
 
 run mkdir -p "$CLAUDE_HOME/skills" "$CLAUDE_HOME/agents"
-for s in "$REPO"/skills/*/ "$REPO"/adapters/claude/skills/*/; do
+for s in "$REPO"/skills/*/; do
   s=${s%/}; [ -f "$s/SKILL.md" ] || continue
   link "$s" "$CLAUDE_HOME/skills/$(basename "$s")"
 done

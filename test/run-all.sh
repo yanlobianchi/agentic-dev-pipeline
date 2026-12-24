@@ -20,9 +20,9 @@ static "AGENTS.md holds the rules and CLAUDE.md only imports it" '
   { echo "     Move the rules to AGENTS.md and leave only the line @AGENTS.md in CLAUDE.md."; false; }'
 static "no provider coupling in the core" test/coupling.sh
 static "every skill has a name matching its folder" '
-  ok=1; for s in skills/*/SKILL.md adapters/*/skills/*/SKILL.md; do d=$(basename "$(dirname "$s")")
+  ok=1; for s in skills/*/SKILL.md; do d=$(basename "$(dirname "$s")")
     grep -qx "name: $d" "$s" || { echo "     $s: name is not $d"; ok=0; }; done; [ $ok = 1 ]'
-static "every skill has a description" '! grep -L "^description:" skills/*/SKILL.md adapters/*/skills/*/SKILL.md | grep .'
+static "every skill has a description" '! grep -L "^description:" skills/*/SKILL.md | grep .'
 static "scripts are executable" '! find skills adapters -name "*.sh" ! -perm -u+x | grep .'
 if command -v shellcheck > /dev/null; then
   static "shellcheck (errors)" 'find skills adapters test install.sh -name "*.sh" -print0 | xargs -0 shellcheck -S error'
