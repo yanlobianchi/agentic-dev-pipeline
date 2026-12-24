@@ -22,8 +22,8 @@ without asking anything — everything it would need to ask is decided here.
 1. The spec, in the source-of-truth order of `spec-ticket` (its Step 5).
    Bug: the "Regression test" is AC1. A `BLOCKED:` item of the spec stays out
    of the tasks until it is answered.
-2. The `CLAUDE.md` or `AGENTS.md` of each repository of the ticket and the
-   affected code.
+2. The `CLAUDE.md` and `AGENTS.md` of each repository of the ticket, whichever
+   exist, and the affected code.
 3. Each statement of the plan is a **fact** (path and symbol opened now), an
    **assumption** (with the basis that supports it) or a **gap** (could not
    find out). A file, command, API or library you did not open is not a fact.
@@ -73,11 +73,11 @@ It does not fit in 7 → the spec is too big: `spec-ticket` Step 6 to split it.
 
 **Per repository**: branch and type from `git-conventions`; base = the PR
 destination (urgent bug → `hotfix` when the repository uses one; improvement →
-`develop` when it exists; otherwise `main`; the project `CLAUDE.md` or
-`AGENTS.md` wins); the baseline command on the touched modules; the "Done
-when" of the spec. Commands come from `CLAUDE.md` or `AGENTS.md`, the build
-files and the CI config; an unconfirmed command is a gap. A ticket with a
-library and a service: one plan, with the repository on each task.
+`develop` when it exists; otherwise `main`; the project `CLAUDE.md` and
+`AGENTS.md`, whichever exist, win); the baseline command on the touched
+modules; the "Done when" of the spec. Commands come from the same files, the
+build files and the CI config; an unconfirmed command is a gap. A ticket with
+a library and a service: one plan, with the repository on each task.
 
 ## Step 5 — Matrix and self-review
 

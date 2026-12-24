@@ -98,8 +98,8 @@ With no spec, only items 1, 4 and 5 apply.
 
 ## Step 3 — Quality gates
 
-For each service or repository of the ticket, run what its `CLAUDE.md` or
-`AGENTS.md` and CI define:
+For each service or repository of the ticket, run what its `CLAUDE.md` and
+`AGENTS.md`, whichever exist, and CI define:
 
 1. Unit tests.
 2. Integration tests.
@@ -200,8 +200,8 @@ through its REST API; see "Setup" in `peer-review`):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on `main`/`master`/`develop`/`release`/`hotfix` or the QA branch.
-2. `githost.sh find-pr --repo <repo> --branch <branch>`. An open PR already
-   exists → do not open another; use its link.
+2. `bash <skills>/peer-review/scripts/githost.sh find-pr --repo <repo> --branch <branch>`.
+   An open PR already exists → do not open another; use its link.
 3. Destination: **always ask the developer**, with the session's question tool
    when it has one, because it varies per project. Options = the branches on
    the remote (`git ls-remote --heads origin hotfix develop master main`),
@@ -209,7 +209,7 @@ through its REST API; see "Setup" in `peer-review`):
    bug → `hotfix`; improvement → `develop`; neither exists → `main`/`master`.
    Repositories of the same ticket may have different destinations — ask once,
    listing each repository.
-4. `githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
+4. `bash <skills>/peer-review/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
    --title "<type>: <TICKET> <ticket title>" --description "<DevReport + ticket link>"`.
 5. The PR links go into the DevReport (Intent section).
 

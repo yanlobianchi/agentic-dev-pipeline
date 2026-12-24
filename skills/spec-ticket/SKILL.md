@@ -22,8 +22,8 @@ ticket type, with a "Done when" that holds an executable command.
    `docs/specs/<TICKET>.md` or a `## Spec` section in `.handoff.local.md`,
    start from it (it is an update: go to Step 6).
 2. Repositories: find the local clone of each repository the ticket cites (ask
-   where it is when you cannot find it); read the project `CLAUDE.md` or
-   `AGENTS.md`.
+   where it is when you cannot find it); read the project `CLAUDE.md`
+   and `AGENTS.md`, whichever exist.
 3. Affected code: a code graph (for example the `codebase-memory` MCP) or
    search — who calls it, what changes.
 4. **A well-written ticket** (clear requirements and acceptance criteria in

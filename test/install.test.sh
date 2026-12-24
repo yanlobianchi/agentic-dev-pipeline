@@ -23,6 +23,8 @@ check "the hook path users register exists" '[ -f "$T/.claude/skills/qa-ticket/h
 refs=$(grep -rhoE '<skills>/[a-z-]+/[A-Za-z0-9._/-]*' "$ROOT"/skills/*/SKILL.md | sort -u)
 check "every path cited as <skills>/... is installed" '
   [ -n "$refs" ] && for r in $refs; do [ -e "$T/.claude/skills/${r#<skills>/}" ] || { echo "     $r"; exit 1; }; done'
+check "no skill runs a script through a relative path" '
+  ! grep -nE "(^|[^/])scripts/[a-z-]+\.(sh|py)|\`[a-z-]+\.(sh|py) [a-z<-]" "$ROOT"/skills/*/SKILL.md'
 check "a skill that cites <skills> says what it is" '
   for s in $(grep -lF "<skills>/" "$ROOT"/skills/*/SKILL.md); do
     grep -q "^\`<skills>\` is the folder" "$s" || { echo "     $s"; exit 1; }; done'

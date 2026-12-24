@@ -39,7 +39,8 @@ merge.
    or a ticket with no DevReport, is a blocker (Step 5): the report carries
    each `missing:` line.
 3. Read the ticket's branches and check that **every one** has an open pull
-   request: `scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
+   request:
+   `bash <skills>/peer-review/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
    (see "Setup" below) — never assume a PR exists without checking.
 4. Update each branch against the PR origin and destination.
    - **A conflict that breaks business logic** → do not resolve it alone: add
@@ -83,7 +84,8 @@ merge.
    - **Automated tests**: each acceptance criterion of the spec has a test
      that exercises it, with the flag on and off.
    - **A person's approval**: each PR of the ticket approved by someone other
-     than the author — `scripts/githost.sh get-pr --repo <repo> --id <id>`
+     than the author —
+     `bash <skills>/peer-review/scripts/githost.sh get-pr --repo <repo> --id <id>`
      (GitHub: `reviewDecision`; Bitbucket: `participants[].approved`). No
      approval: stop before Step 4, keep the status in **Peer Review** and ask
      for the review on the ticket; resume when the PR is approved.
@@ -115,7 +117,8 @@ Only reached when steps 1–3 passed with no blocking finding.
   request and **without deleting** the original branch.
 - The QA branch builds the QA version: CI builds from it and deploys the QA
   environment. Every ticket must be merged into it. Check that the CI run
-  after the merge passed (`scripts/githost.sh ci --repo <repo>`, or the CI
+  after the merge passed
+  (`bash <skills>/peer-review/scripts/githost.sh ci --repo <repo>`, or the CI
   tool's API) before deploying.
 - **Library branches**: also merge into the QA branch.
   - If the library publishes a version from the QA branch, update that
@@ -192,7 +195,8 @@ or the report says why it does not.
 
 ## Git host access (reading and opening PRs)
 
-`scripts/githost.sh` gives the pipeline one PR interface for two hosts:
+`<skills>/peer-review/scripts/githost.sh` gives the pipeline one PR
+interface for two hosts:
 
 - **GitHub** (`GIT_HOST=github`): uses the `gh` CLI, already logged in
   (`gh auth status`).
@@ -219,17 +223,17 @@ or the report says why it does not.
 ### Usage
 
 ```bash
-scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
-scripts/githost.sh list-prs  --repo billing-api --state open
-scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
+bash <skills>/peer-review/scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
+bash <skills>/peer-review/scripts/githost.sh list-prs  --repo billing-api --state open
+bash <skills>/peer-review/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
+bash <skills>/peer-review/scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
   --title "feat: PROJ-300 description" --description "PR details"
-scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
-scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
+bash <skills>/peer-review/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
+bash <skills>/peer-review/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
 ```
 
 ## References
 
 - Commit convention and the release-footer commit: `git-conventions`.
 - The review rule: `review-rubric`.
-- PR access: `scripts/githost.sh` (section above).
+- PR access: `<skills>/peer-review/scripts/githost.sh` (section above).
