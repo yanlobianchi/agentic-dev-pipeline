@@ -14,6 +14,37 @@ Every setting can also come from the environment, which wins over the file.
 `PIPELINE_CONFIG=<path>` points the scripts to another file (the tests use
 `/dev/null`). Keep credential files at mode 600.
 
+## Install targets
+
+`./install.sh --target claude|codex|copilot` installs one provider for each
+run. The default is `claude`. `--rules`, `--dry-run` and `--uninstall` act only
+on that target. All targets share `pipeline.env`.
+
+| | `claude` | `codex` | `copilot` |
+|---|---|---|---|
+| Skills | `~/.claude/skills` | `~/.agents/skills` | `~/.copilot/skills` |
+| Rules | `~/.claude/CLAUDE.md`, one import line | `~/.codex/AGENTS.md`, a block | `~/.copilot/copilot-instructions.md`, a block |
+| Role agents | `~/.claude/agents` | none | none |
+| Variable that moves the folder | `CLAUDE_HOME` (only `install.sh` reads it) | `CODEX_HOME` (rules and hook, not the skills) | `COPILOT_HOME` |
+| Call a skill by name | `/dev-ticket` | `$dev-ticket` | `/dev-ticket` |
+
+- **The block is a copy** of `AGENTS.md`. Run the same command again after each
+  `git pull`. Do not edit the text between the two markers: the next run
+  replaces it. The text around the block does not change.
+- **Broken block**: if one of the two markers is missing, `install.sh` leaves
+  the file as it is and prints a warning. Remove the rest of the block, then
+  run it again.
+- **Codex, override**: when `~/.codex/AGENTS.override.md` has text, Codex reads
+  it and ignores `AGENTS.md`. `install.sh --rules` prints a warning.
+- **Codex, skills**: since version 0.176.0, Codex CLI gives the model only the
+  names of the skills, not their descriptions. "Work on PROJ-123" can miss the
+  skill, so call `$dev-ticket PROJ-123`. The setting
+  `omit_skill_descriptions = false` under `[features]` in
+  `~/.codex/config.toml` brings the descriptions back.
+- **Codex and Copilot together**: Copilot also reads `~/.agents/skills`. It
+  uses the first skill it finds with each name, and `~/.copilot/skills` comes
+  first. There is no conflict.
+
 ## Settings
 
 ### Jira
@@ -60,10 +91,11 @@ name. Check yours with the transitions of a ticket:
 | `QA_HOST_PREFIXES` | `qa` | first-label prefixes that mark a host as QA, space-separated |
 | `QA_PROFILES_DIR` | `skills/qa-ticket/profiles` | folder of the team QA profiles |
 
-## Claude Code plugins
+## Plugins
 
 The skills call these plugins when installed; each skill says what it does
-without them:
+without them. `install.sh` does not install them: use the instructions of each
+plugin for your provider.
 
 - `superpowers` (TDD, systematic debugging, brainstorming, code review)
 - `ponytail` (simplicity ladder and review)
@@ -74,8 +106,19 @@ without them:
 `skills/qa-ticket/hooks/block-production-hosts.py` is a `PreToolUse` hook. It
 blocks any browser tool call, or a Bash command that runs a browser
 (`playwright-cli`, `playwright`, `chromium`, `google-chrome`, `firefox`), whose input cites a host under `PROD_DOMAIN` that does not start with a
-`QA_HOST_PREFIXES` label. It fails open (a broken hook never blocks work).
-`install.sh` prints the `settings.json` snippet.
+`QA_HOST_PREFIXES` label. It allows the call when it cannot read the event.
+
+`install.sh` prints the registration of the target and never writes it:
+
+| Target | File | Note |
+|---|---|---|
+| `claude` | `~/.claude/settings.json` | |
+| `codex` | `~/.codex/hooks.json` | Codex skips the hook until you approve it in `/hooks`. |
+| `copilot` | `~/.copilot/hooks/block-production-hosts.json` | It covers browsers run from the shell. The Copilot docs do not say the names of MCP tools, so the matcher `mcp__playwright__.*` is not confirmed. Test it before you trust it. |
+
+Remove the registration before you run `--uninstall`. Without the script,
+`python3` exits with 2, and the provider blocks every call that the matcher
+selects.
 
 ## Agent teams
 

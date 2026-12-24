@@ -1,6 +1,7 @@
 # agentic-dev-pipeline
 
-A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code):
+A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code),
+with install targets for Codex CLI and GitHub Copilot CLI:
 one skill per station, from the Jira ticket to the merged release, with the
 decisions that need no judgment moved into small, tested shell scripts.
 
@@ -85,7 +86,7 @@ writes at all).
 
 ## Quick start
 
-Requirements: Claude Code, `bash`, `git`, `jq`, `curl`; `gh` for GitHub,
+Requirements: Claude Code, Codex CLI or Copilot CLI; `bash`, `git`, `jq`, `curl`; `gh` for GitHub,
 `kubectl`, `psql` and `playwright-cli`
 for QA. Recommended plugins: `superpowers`, `ponytail`; optional:
 `mattpocock-skills`.
@@ -93,18 +94,33 @@ for QA. Recommended plugins: `superpowers`, `ponytail`; optional:
 ```bash
 git clone https://github.com/yanlobianchi/agentic-dev-pipeline.git
 cd agentic-dev-pipeline
-./install.sh --rules        # links skills and agents into ~/.claude, imports CLAUDE.md
+./install.sh --rules                    # Claude Code (default)
+./install.sh --target codex --rules     # Codex CLI
+./install.sh --target copilot --rules   # Copilot CLI
 ```
+
+Each run installs one provider and touches only its folders:
+
+| | Skills | Rules (`--rules`) | Role agents |
+|---|---|---|---|
+| `claude` | `~/.claude/skills` | import line in `~/.claude/CLAUDE.md` | `~/.claude/agents` |
+| `codex` | `~/.agents/skills` | block in `~/.codex/AGENTS.md` | none |
+| `copilot` | `~/.copilot/skills` | block in `~/.copilot/copilot-instructions.md` | none |
+
+Codex can need the name of the skill: start with `$dev-ticket PROJ-123`.
+The `copilot` target is tested on its folders and files only, not in a Copilot
+CLI session.
 
 Then fill in `~/.config/agentic-dev-pipeline/pipeline.env` (Jira site,
 status names, git host, QA environment) and put your Jira token in
 `~/.config/jira/credentials.env`. Every setting is described in
 [docs/configuration.md](docs/configuration.md).
 
-`install.sh` links instead of copying, so `git pull` updates the install. Run
-`./install.sh` again when a pull adds or moves a skill or an agent. It is
-idempotent and never replaces a skill it did not create. `--uninstall`
-removes only its own links.
+`install.sh` links the skills, so `git pull` updates them. Run it again when a
+pull adds or moves a skill or an agent. For Codex and Copilot, the rules are a
+copy: run it again with `--rules` after each pull. It is idempotent and never
+replaces a skill it did not create. `--uninstall` removes only what it
+installed for the target.
 
 ## Tests
 
@@ -124,9 +140,9 @@ adapters/claude/           what only Claude Code has: the team-ticket role agent
 AGENTS.md                  pipeline rules: the only file to edit
 CLAUDE.md                  one line that imports AGENTS.md; --rules imports it into ~/.claude/CLAUDE.md
 pipeline.env.example       machine settings template
-install.sh                 links into ~/.claude
+install.sh                 installs into Claude Code, Codex CLI or Copilot CLI
 docs/                      design and configuration
-test/                      test runner and install test
+test/                      test runner and install tests
 ```
 
 ## License

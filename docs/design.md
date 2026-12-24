@@ -37,7 +37,9 @@ generator and verifier, small always-loaded rules):
   in scripts, not in prose repeated across skills.
 - **A neutral core, thin adapters.** `skills/` names actions ("ask the
   developer"), not the tools of one agent. What only one provider has lives in
-  `adapters/<provider>/`: today, the role agents of Claude Code.
+  `adapters/<provider>/`: today, the role agents of Claude Code. Codex and
+  Copilot read the same skills, so they have no adapter: `install.sh --target`
+  changes only the folders, the way it installs the rules and the hook text.
   `test/coupling.sh` enforces it.
 
 ## Stations
@@ -109,8 +111,8 @@ attachments).
 - Production is read-only; QA is shared, so test data is marked
   `qa-<TICKET>` and removed at the end.
 - The QA browser is always a separate headless session, never the person's
-  own browser (often logged in to production). A `PreToolUse` hook blocks
-  production hosts for browser tools.
+  own browser (often logged in to production). A `PreToolUse` hook, which the
+  person registers, blocks production hosts for browser tools.
 - Personal data is masked before it reaches the model context or a report.
 - Tokens reach `curl` through `-K` from a process substitution, never on the
   command line or in output.
