@@ -3,9 +3,10 @@
 Applies to every agent started by the `team-ticket` skill. The coordinator gave you: the ticket, the absolute path of the repository, your role, your brief and your tasks (`T<n>`).
 
 ## Before coding
-1. Read the brief. The contract and the limits rule you; each task (Do, Files, Test, Verify) is your scope. The whole plan stays with the coordinator.
+1. Read the brief. The contract and the limits rule you; each task (Do, Files, Test, Verify) is your scope. The whole plan stays with the coordinator: `.handoff.local.md` can be in your repository, and you do not open it.
 2. Read the repository's `CLAUDE.md` / `AGENTS.md` (and what they reference). Commands and style come from there.
-3. Use `superpowers:test-driven-development` (the task's test fails first, for the right reason: missing behavior) and `ponytail:ponytail` (smallest diff, DRY: reuse or extract).
+3. Match each contract field of your task with the code that fills or shows it. Exactly one match → go on. Two or more (two totals, two labels) and the brief does not say which → it is a contract question, even when one looks more natural: BLOCKED.
+4. Use `superpowers:test-driven-development` (the task's test fails first, for the right reason: missing behavior) and `ponytail:ponytail` (smallest diff, DRY: reuse or extract).
 
 ## Scope
 - Only the assigned task, only the files of your repository (the absolute path you got). Another repository belongs to another agent.
