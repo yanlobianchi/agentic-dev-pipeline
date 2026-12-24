@@ -9,18 +9,19 @@ fails=0
 while IFS= read -r t; do
   if out=$(bash "$t" 2>&1); then echo "ok   $t"
   else echo "FAIL $t"; sed 's/^/     /' <<<"$out" | tail -20; fails=$((fails + 1)); fi
-done < <(find skills test -name '*.test.sh' | sort)
+done < <(find skills adapters test -name '*.test.sh' | sort)
 
 # Static checks
 static() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
-static "no absolute home paths in skills" '! grep -rnE "(/home/[a-z]|/Users/[A-Za-z]|/media/)" skills agents CLAUDE.md'
+static "no absolute home paths in skills" '[ -d skills ] && [ -d adapters ] &&
+  ! grep -rnE "(/home/[a-z]|/Users/[A-Za-z]|/media/)" skills adapters CLAUDE.md'
 static "every skill has a name matching its folder" '
-  ok=1; for s in skills/*/SKILL.md; do d=$(basename "$(dirname "$s")")
+  ok=1; for s in skills/*/SKILL.md adapters/*/skills/*/SKILL.md; do d=$(basename "$(dirname "$s")")
     grep -qx "name: $d" "$s" || { echo "     $s: name is not $d"; ok=0; }; done; [ $ok = 1 ]'
-static "every skill has a description" '! grep -L "^description:" skills/*/SKILL.md | grep .'
-static "scripts are executable" '! find skills -name "*.sh" ! -perm -u+x | grep .'
+static "every skill has a description" '! grep -L "^description:" skills/*/SKILL.md adapters/*/skills/*/SKILL.md | grep .'
+static "scripts are executable" '! find skills adapters -name "*.sh" ! -perm -u+x | grep .'
 if command -v shellcheck > /dev/null; then
-  static "shellcheck (errors)" 'find skills test install.sh -name "*.sh" -print0 | xargs -0 shellcheck -S error'
+  static "shellcheck (errors)" 'find skills adapters test install.sh -name "*.sh" -print0 | xargs -0 shellcheck -S error'
 fi
 
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

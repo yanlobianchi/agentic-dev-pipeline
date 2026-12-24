@@ -35,6 +35,9 @@ generator and verifier, small always-loaded rules):
   for automated review alike.
 - **Few tools, no overlap.** Each station has one skill; shared behavior lives
   in scripts, not in prose repeated across skills.
+- **A neutral core, thin adapters.** `skills/` names actions ("ask the
+  developer"), not the tools of one agent. What only one provider has lives in
+  `adapters/<provider>/`: today, the agent teams of Claude Code.
 
 ## Stations
 

@@ -51,7 +51,7 @@ More in [docs/design.md](docs/design.md).
 | 1 | [`spec-ticket`](skills/spec-ticket/SKILL.md) | Root cause for bugs, researched options for complex work, testable acceptance criteria. |
 | 2 | [`plan-ticket`](skills/plan-ticket/SKILL.md) | Tasks of about one commit, each with a test and a "done when" command; riskiest assumption first. |
 | 3 | [`implement-ticket`](skills/implement-ticket/SKILL.md) | Baseline, TDD, evidence only from seen output, commit and push per task, credential scan. |
-| 3 | [`team-ticket`](skills/team-ticket/SKILL.md) | The same with Claude Code agent teams: one teammate per repository ([`agents/`](agents)). |
+| 3 | [`team-ticket`](adapters/claude/skills/team-ticket/SKILL.md) | The same with Claude Code agent teams: one teammate per repository ([`agents/`](adapters/claude/agents)). |
 | 4 | [`self-review`](skills/self-review/SKILL.md) | Separate verifier against spec and plan; opens the PRs and posts the DevReport. |
 | 5 | [`peer-review`](skills/peer-review/SKILL.md) | Reviews PRs, impact and quality; merges into the QA branch. |
 | 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | What counts as a finding, with which facts, and what blocks. |
@@ -100,8 +100,9 @@ status names, git host, QA environment) and put your Jira token in
 `~/.config/jira/credentials.env`. Every setting is described in
 [docs/configuration.md](docs/configuration.md).
 
-`install.sh` links instead of copying, so `git pull` updates the install. It
-is idempotent and never replaces a skill it did not create. `--uninstall`
+`install.sh` links instead of copying, so `git pull` updates the install. Run
+`./install.sh` again when a pull adds or moves a skill or an agent. It is
+idempotent and never replaces a skill it did not create. `--uninstall`
 removes only its own links.
 
 ## Tests
@@ -117,7 +118,7 @@ repositories, no network) and static checks on the skills.
 
 ```
 skills/<name>/SKILL.md     one skill per folder, scripts next to it
-agents/                    teammates for team-ticket
+adapters/claude/           what only Claude Code has: team-ticket and its teammates
 CLAUDE.md                  pipeline rules, imported into ~/.claude/CLAUDE.md
 pipeline.env.example       machine settings template
 install.sh                 links into ~/.claude

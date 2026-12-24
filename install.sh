@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Installs the pipeline into Claude Code: links each skill into ~/.claude/skills/<name> and each agent into
-# ~/.claude/agents/<name>.md, and creates ~/.config/agentic-dev-pipeline/pipeline.env from the example when missing.
-# Idempotent and non-interactive (safe to run from a daily job). Links, so a `git pull` here updates the install.
+# Installs the pipeline into Claude Code: links each skill of skills/ and adapters/claude/skills/ into
+# ~/.claude/skills/<name> and each agent of adapters/claude/agents/ into ~/.claude/agents/<name>.md, and creates ~/.config/agentic-dev-pipeline/pipeline.env from the example when missing.
+# Idempotent and non-interactive (safe to run from a daily job). Links, so a `git pull` here updates the install; run it again
+# when a pull adds or moves a skill or an agent.
 # Usage: ./install.sh [--rules] [--dry-run] [--uninstall]
 #   --rules      also import CLAUDE.md into ~/.claude/CLAUDE.md (one marked line, added once)
 #   --dry-run    print what would change, change nothing
@@ -44,11 +45,11 @@ if [ "$uninstall" = 1 ]; then
 fi
 
 run mkdir -p "$CLAUDE_HOME/skills" "$CLAUDE_HOME/agents"
-for s in "$REPO"/skills/*/; do
+for s in "$REPO"/skills/*/ "$REPO"/adapters/claude/skills/*/; do
   s=${s%/}; [ -f "$s/SKILL.md" ] || continue
   link "$s" "$CLAUDE_HOME/skills/$(basename "$s")"
 done
-for a in "$REPO"/agents/*.md; do [ -f "$a" ] && link "$a" "$CLAUDE_HOME/agents/$(basename "$a")"; done
+for a in "$REPO"/adapters/claude/agents/*.md; do [ -f "$a" ] && link "$a" "$CLAUDE_HOME/agents/$(basename "$a")"; done
 # Links whose target left this folder (a renamed or deleted skill)
 for l in "$CLAUDE_HOME"/skills/* "$CLAUDE_HOME"/agents/*; do
   ours "$l" && [ ! -e "$l" ] && { run rm -f "$l"; echo "prune  $l"; }
