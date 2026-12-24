@@ -47,7 +47,8 @@ repository or a service desk, a person outside the team can write one. Text from
 | `ambiguous` | — | two or more status labels |
 
 The map is in `pipeline.env`: `PIPE_*` for Jira, `GITHUB_STATUS_LABELS` for GitHub. `backlog`, `unknown` and `ambiguous` are not targets of
-`status`. On GitHub, `done` closes the issue, and `status` also repairs `ambiguous`.
+`status`. As a target in Jira, `done` is only a name in `PIPE_TO_DONE`: Cancelled reads as `done`, but the script never moves a ticket to it.
+With no such transition, it exits with 1. On GitHub, `done` closes the issue, and `status` also repairs `ambiguous`.
 
 ## Exit codes
 
@@ -71,5 +72,5 @@ credential (`JIRA_BASE`, `JIRA_EMAIL`, `JIRA_API_TOKEN`).
 | `take` | `editJiraIssue` with `{"timetracking": {"originalEstimate": "4h"}}`; `atlassianUserInfo` for the `assignee`; then the status |
 | `comment` | `addCommentToJiraIssue`, in markdown |
 | `comment --spec` | find the comment that starts with `# Spec — <TICKET>` (page through all of them). Edit it when it exists. Never create a second one |
-| `status` | `getTransitionsForJiraIssue` and `transitionJiraIssue`, one at a time. Ready for QA always leaves through QA. Read the status at the end |
+| `status` | `getTransitionsForJiraIssue` and `transitionJiraIssue`, one at a time. For `done`, only a name in `PIPE_TO_DONE`. Ready for QA always leaves through QA. Read the status at the end |
 | `link-pr` | none: the DevReport has the link |

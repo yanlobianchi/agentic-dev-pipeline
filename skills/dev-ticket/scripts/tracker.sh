@@ -63,6 +63,12 @@ jira_stage() { # jira_stage <status name> [status category]
   else echo unknown; fi
   shopt -u nocasematch
 }
+# jira_is <stage> <status name>: a status that a move to <stage> can end in. Cancelled reads as done, but only a name in
+# PIPE_TO_DONE is a target of done. The match starts at a word, so "Abandoned" does not match "done".
+jira_is() (
+  shopt -s nocasematch
+  [ "$(jira_stage "$2")" = "$1" ] && { [ "$1" != "done" ] || [[ "$2" =~ (^|[^[:alnum:]])($PIPE_TO_DONE) ]]; }
+)
 github_map() { # {"<stage>": "<label>"} from the defaults and GITHUB_STATUS_LABELS
   jq -cn --arg s "$STAGES" --arg o "${GITHUB_STATUS_LABELS:-}" '($s / " " | map({key: ., value: "status:\(.)"}) | from_entries) as $d
     | reduce ($o | split(",")[] | select(test("\\S"))) as $p ($d; ($p | capture("^\\s*(?<k>[^=]*?)\\s*=\\s*(?<v>.*?\\S)\\s*$") // error("bad pair")) as $m
@@ -161,7 +167,7 @@ gh_swap() {
 
 set_status() { # set_status <stage>
   local stage=$1 now; now=$(field stage)
-  if [ "$TRACKER" = jira ]; then [ "$now" = "$stage" ] || jira_walk "$now" "$stage"; return; fi
+  if [ "$TRACKER" = jira ]; then jira_is "$stage" "$(field status)" || jira_walk "$now" "$stage"; return; fi
   local group='ascii_downcase as $x | $map | any(.[]; ascii_downcase == $x)'
   if [ "$stage" = "done" ]; then
     [ "$now" = "done" ] || gh_put "close the issue" PATCH "$API" '{state: "closed", state_reason: "completed"}'
@@ -170,12 +176,12 @@ set_status() { # set_status <stage>
   [ "$now" != "done" ] || die 1 "$ID is closed: reopen it before you change the status. Nothing was written."
   gh_swap "$(jq -r --arg s "$stage" '.[$s]' <<<"$MAP")" "$group"
 }
-jira_step() { # jira_step <stage>: the transition whose target has that stage. Exit 1: there is none.
+jira_step() { # jira_step <stage>: the first transition whose target is that stage. Exit 1: there is none.
   local id name
   get "the transitions of $ID" _jira GET "/rest/api/2/issue/$KEY/transitions"
   OPTIONS=$(jq -r '[.transitions[].to.name] | join(", ")' "$TMP/out")
   while IFS=$'\t' read -r id name; do
-    [ "$(jira_stage "$name")" = "$1" ] || continue
+    jira_is "$1" "$name" || continue
     if _dry "would move $ID to $name"; then return 0; fi
     put "moved to $name" _do_transition "$KEY" "$id"; return 0
   done < <(jq -r '.transitions[] | [.id, .to.name] | @tsv' "$TMP/out")

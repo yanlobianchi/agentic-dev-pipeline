@@ -178,6 +178,14 @@ jira_new Backlog; t take X-1 4h; first=$rc; n=$(wrote "$C"); t take X-1 4h
 check "jira take: through Ready for Dev, and a second run writes nothing" '[ $first$rc = 00 ] && [ "$(now)" = "In Progress" ] && [ "$(js ".fields.timetracking.originalEstimate + .fields.assignee.accountId")" = 4hme-1 ] && [ "$(wrote "$C")" = $n ]'
 jira_new "Ready for QA"; t status X-1 ready-for-release; check "jira: from Ready for QA through QA" '[ $rc = 0 ] && [ "$(now)" = "Ready for Release" ] && [ "$(grep -c "^POST .*transitions" "$C")" = 2 ]'
 jira_new "Ready for Release"; t status X-1 done; check "jira done does not stop in Ready for Showcase" '[ $rc = 0 ] && [ "$(now)" = Done ]'
+jira_new "Ready for Release" '.flow["Ready for Release"] = ["Cancelled", "Abandoned", "Ready for Showcase", "Done"]'; t status X-1 done; first=$rc; t status X-1 done
+check "jira done takes Done and not Cancelled, and a second run writes nothing" '[ $first$rc = 00 ] && [ "$(now)" = Done ] && [ "$(wrote "$C")" = 1 ]'
+jira_new "Ready for Release" '.flow["Ready for Release"] = ["Cancelled", "Released"]'; t status X-1 done
+check "jira done with only Cancelled and Released: exit 1 with the options" '[ $rc = 1 ] && grep -q "Cancelled, Released" "$T/err" && [ "$(wrote "$C")" = 0 ]'
+jira_new "Ready for Release" '.flow["Ready for Release"] = ["Cancelled", "Released"]'; PIPE_TO_DONE='^Released$' t status X-1 done
+check "jira done follows PIPE_TO_DONE" '[ $rc = 0 ] && [ "$(now)" = Released ]'
+jira_new Cancelled; t read X-1; s=$(j .stage); t status X-1 done
+check "jira: a cancelled ticket reads as done, but status done does not report success" '[ $s = done ] && [ $rc = 1 ] && [ "$(now)" = Cancelled ]'
 jira_new "Backlog"; t status X-1 qa; check "jira with no transition: exit 1 with the options" '[ $rc = 1 ] && grep -q "Ready for Dev" "$T/err" && [ "$(wrote "$C")" = 0 ]'
 jira_new "Ready for QA" '.flow.QA = []'; t status X-1 ready-for-dev; check "jira stops in QA: the message has the current status" '[ $rc = 3 ] && grep -q "moved to QA" "$T/err" && ! grep -q "Nothing was written" "$T/err"'
 jira_new "In Progress"; t status X-1 peer-review; t status X-1 peer-review; check "jira status twice: one transition" '[ $rc = 0 ] && [ "$(wrote "$C")" = 1 ]'
