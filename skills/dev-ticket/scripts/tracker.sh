@@ -132,7 +132,7 @@ load_comments() { # every comment, normalized, in $COMMENTS
   if [ "$TRACKER" = jira ]; then get "the comments of $ID" jira_comments "$KEY"
   else me=$(me) || exit $?; get "the comments of $ID" gh api --paginate "$API/comments?per_page=100"; fi
   jq -s --arg t "$TRACKER" --arg me "$me" --arg spec "$(spec_re)" '[.[][] | {id: (.id | tostring), author: (.user.login // .author.displayName // ""),
-    trusted: ($t == "jira" or .user.login == $me or (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR"))),
+    trusted: (if $t == "jira" then .author != null and .author.accountType != "customer" else .user.login == $me or (.author_association | IN("OWNER", "MEMBER", "COLLABORATOR")) end),
     created: (.created_at // .created), updated: (.updated_at // .updated), body: (.body // "")}
     | .kind = (if .body | test($spec; "i") then "spec" elif .body | test("^\\s*(#|h1\\.)\\s*\\**DevReport") then "devreport" else "" end)]' "$TMP/out" > "$COMMENTS" ||
     die 3 "unreadable comments for $ID"
