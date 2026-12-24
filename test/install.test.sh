@@ -13,8 +13,8 @@ check "dry run changes nothing" '[ ! -e "$T/.claude/skills/qa-core" ] && [ ! -e 
 
 bash "$ROOT/install.sh" --rules > "$T/out"
 check "links a skill" '[ "$(readlink "$T/.claude/skills/qa-core")" = "$ROOT/skills/qa-core" ]'
-expected="agents/backend.md agents/frontend-angular.md agents/library.md skills/dev-ticket skills/git-conventions
-skills/implement-ticket skills/peer-review skills/plan-ticket skills/qa-core skills/qa-ticket skills/review-rubric
+expected="agents/backend.md agents/frontend-angular.md agents/library.md skills/dev-ticket skills/devcheck
+skills/git-conventions skills/implement-ticket skills/plan-ticket skills/qa-core skills/qa-ticket skills/review-rubric
 skills/self-review skills/ship-ticket skills/spec-ticket skills/ste-writing skills/team-ticket"
 installed=$(cd "$T/.claude" && find skills agents -mindepth 1 -maxdepth 1 -type l | sort | xargs)
 check "installs exactly the expected names" '[ "$installed" = "$(xargs <<<"$expected")" ]'
@@ -23,6 +23,8 @@ check "the hook path users register exists" '[ -f "$T/.claude/skills/qa-ticket/h
 refs=$(grep -rhoE '<skills>/[a-z-]+/[A-Za-z0-9._/-]*' "$ROOT"/skills/*/SKILL.md | sort -u)
 check "every path cited as <skills>/... is installed" '
   [ -n "$refs" ] && for r in $refs; do [ -e "$T/.claude/skills/${r#<skills>/}" ] || { echo "     $r"; exit 1; }; done'
+check "no skill runs a script through a relative path" '
+  ! grep -nE "(^|[^/])scripts/[a-z-]+\.(sh|py)|\`[a-z-]+\.(sh|py) [a-z<-]" "$ROOT"/skills/*/SKILL.md'
 check "a skill that cites <skills> says what it is" '
   for s in $(grep -lF "<skills>/" "$ROOT"/skills/*/SKILL.md); do
     grep -q "^\`<skills>\` is the folder" "$s" || { echo "     $s"; exit 1; }; done'
@@ -35,10 +37,15 @@ ln -s "$ROOT/skills/gone" "$T/.claude/skills/gone"
 # An install from before adapters/: the same names, pointing to the old folders
 ln -sfn "$ROOT/skills/team-ticket" "$T/.claude/skills/team-ticket"
 for a in backend frontend-angular library; do ln -sfn "$ROOT/agents/$a.md" "$T/.claude/agents/$a.md"; done
+# and from before peer-review became devcheck
+rm -f "$T/.claude/skills/devcheck"; ln -sfn "$ROOT/skills/peer-review" "$T/.claude/skills/peer-review"
 bash "$ROOT/install.sh" --rules > "$T/out2"
 check "second run keeps the import single" '[ "$(grep -cxF "@$ROOT/CLAUDE.md" "$T/.claude/CLAUDE.md")" = 1 ]'
 check "second run keeps pipeline.env" 'grep -qx "MY=1" "$T/cfg/pipeline.env"'
 check "prunes a dangling link of ours" '[ ! -L "$T/.claude/skills/gone" ]'
+check "replaces the peer-review link with devcheck" '
+  [ ! -L "$T/.claude/skills/peer-review" ] && [ "$(readlink "$T/.claude/skills/devcheck")" = "$ROOT/skills/devcheck" ] &&
+  [ -f "$T/.claude/skills/devcheck/SKILL.md" ]'
 check "migrates the links of an old install" '
   [ "$(readlink "$T/.claude/skills/team-ticket")" = "$ROOT/adapters/claude/skills/team-ticket" ] &&
   [ -f "$T/.claude/skills/team-ticket/teammate.md" ] &&

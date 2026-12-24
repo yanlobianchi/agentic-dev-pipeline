@@ -20,7 +20,7 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
    stuck → back to the plan.
 4. **Self-review**: `self-review`, a separate verifier against the spec, the
    PRs and the DevReport.
-5. **Peer review**: `peer-review` on every ticket, with the rubric in
+5. **Devcheck**: `devcheck` on every ticket, with the rubric in
    `review-rubric`; a human merges into the QA branch. A large change for the
    customer = **human review**: a PR approved by another person, a feature
    toggle, a test per criterion.
@@ -31,10 +31,10 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
 
 | | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
-| `.ticket.local.md` (`## Spec`, handoff) | always | always | always | always |
+| `.handoff.local.md` (`## Spec`, handoff) | always | always | always | always |
 | Jira: comment `# Spec — <TICKET>` (one, edited); in an epic, the description | always | always | always | always |
 | `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code | no |
-| Plan: only `.ticket.local.md` (`## Plan`, status per task) | always | always | always | no |
+| Plan: only `.handoff.local.md` (`## Plan`, status per task) | always | always | always | no |
 
 ## Limits
 
@@ -50,7 +50,7 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
   credential; log a password or a token; expose a stack trace outside the
   API; remove or skip a test to make it pass; rename an applied migration or
   write a manual rollback for one; version a file over 1 MB without a comment
-  next to its use; merge into the QA branch without peer review.
+  next to its use; merge into the QA branch without devcheck.
 
 ## Which skill to use
 

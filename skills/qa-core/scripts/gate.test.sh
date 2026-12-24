@@ -12,7 +12,7 @@ ok() { echo "ok - $1"; }
 bad() { echo "FAIL - $1"; failures=$((failures + 1)); }
 # ticket <status> <labels JSON> <DevReport body in wiki, or ""> [extra jq filter]
 ticket() { jq -n --arg s "$1" --argjson l "$2" --arg d "$3" '{key: "X-1", fields: {status: {name: $s}, labels: $l, issuelinks: [],
-  customfield_10060: null, comment: {comments: ([{body: "h3. Peer review: APPROVED"}] + (if $d == "" then [] else [{body: $d}] end))}}}' |
+  customfield_10060: null, comment: {comments: ([{body: "h3. Devcheck: APPROVED"}] + (if $d == "" then [] else [{body: $d}] end))}}}' |
   jq "${4:-.}" > "$TICKET_JSON"; }
 gate() { : > "$CALLS"; bash "$DIR/gate.sh" X-1 "$@" 2> "$T/err"; }
 

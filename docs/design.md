@@ -26,10 +26,10 @@ generator and verifier, small always-loaded rules):
   tokens in every turn. New lines only after a real failure (the ratchet
   rule).
 - **The generator is not the verifier.** `self-review` runs a separate
-  verifier against the spec; `peer-review` is another person (or another
+  verifier against the spec; `devcheck` is another person (or another
   agent with the same rubric).
 - **A PR contract**: the DevReport states intent, proof, risk, the reviewer's
-  focus and the QA script. Peer review and QA consume it mechanically.
+  focus and the QA script. Devcheck and QA consume it mechanically.
 - **Review sized by criticality, merge by a human.** One rubric
   (`review-rubric`) decides what is a finding and what blocks, for people and
   for automated review alike.
@@ -47,14 +47,14 @@ dev-ticket ─┬─ 1 spec-ticket      spec approved by the developer (gate)
             ├─ 3 implement-ticket TDD, the plan to the letter; stuck → back to plan
             │    team-ticket      same, with one teammate per repository
             ├─ 4 self-review      separate verifier; PRs + DevReport
-            ├─ 5 peer-review      rubric; human merge into the QA branch
+            ├─ 5 devcheck         rubric; human merge into the QA branch
             ├─ 6 qa-ticket        team profile on top of qa-core
             └─ 7 ship-ticket      merges, releases, bumps, done
 ```
 
 `dev-ticket` is the only entry a person needs: it reads the ticket status,
-the comments and the local handoff file (`.ticket.local.md`) and calls the
-right station. A ticket sent back by peer review or QA returns to
+the comments and the local handoff file (`.handoff.local.md`) and calls the
+right station. A ticket sent back by devcheck or QA returns to
 `plan-ticket` in fix mode; two returns for the same reason send it back to
 the spec.
 
@@ -77,8 +77,8 @@ one-line output and documented exit codes:
 |---|---|
 | Does QA run, stop, or send back? | `qa-core/scripts/gate.sh` → `GO` / `STOP` / `SEND_BACK` / `LOCAL_ONLY` / `ERROR` |
 | Is the ticket's commit deployed in QA? | `qa-core/scripts/deployed-version.sh` → `DEPLOYED` / `OUT` / `NOT_CHECKED` |
-| Is the DevReport QA section complete? | `peer-review/scripts/check-devreport-qa.sh` |
-| Any credential in the diff or the branch history? | `peer-review/scripts/scan-credentials.sh` |
+| Is the DevReport QA section complete? | `devcheck/scripts/check-devreport-qa.sh` |
+| Any credential in the diff or the branch history? | `devcheck/scripts/scan-credentials.sh` |
 | Which QA profile owns this project? | `qa-ticket/scripts/profile.sh` |
 | Publish the QA report and move the ticket | `qa-core/scripts/publish-report.sh` |
 

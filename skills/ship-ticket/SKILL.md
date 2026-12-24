@@ -8,14 +8,14 @@ description: Use when a Jira ticket is in Ready for Release (ready to merge) and
 `<skills>` is the folder that contains this skill's folder: in a command,
 replace it with the absolute path.
 
-The last station of the pipeline, after peer review and QA: the ticket's pull
+The last station of the pipeline, after devcheck and QA: the ticket's pull
 requests go into their bases (library → `main`, service → `develop`, hotfix →
 `main`), every dependency on a ticket SNAPSHOT becomes a release version, and
 the ticket moves to its done status. The developer's request to ship already
 authorizes the merges, the bump and the transition.
 
-PRs: `bash <skills>/peer-review/scripts/githost.sh` (`find-pr`, `get-pr`,
-`merge-pr`, `ci`; setup in `peer-review`). Jira: the Atlassian MCP or, when it
+PRs: `bash <skills>/devcheck/scripts/githost.sh` (`find-pr`, `get-pr`,
+`merge-pr`, `ci`; setup in `devcheck`). Jira: the Atlassian MCP or, when it
 is down, the REST API (`<skills>/qa-core/scripts/jira.sh`).
 
 Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
@@ -25,7 +25,7 @@ Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
 
 1. Read the ticket: the status is **Ready for Release**. In the comments,
    read the **DevReport** (the PRs, the Release section and the
-   `Human review:` line) and the **peer review** report (the medium findings).
+   `Human review:` line) and the **devcheck** report (the medium findings).
 2. For each repository, `find-pr --repo <repo> --branch <ticket branch>`. The
    PR is open and the destination is the expected one.
 3. Classify each repository:
@@ -124,7 +124,7 @@ Done when: each PR is MERGED and each destination build is green.
    - merge commit and build of each PR;
    - bump commit;
    - deviations, such as a tag created by hand or an unexpected version;
-   - peer review medium findings that are still open. They belong to the
+   - devcheck medium findings that are still open. They belong to the
      developer: list them, without fixing.
 3. A new gotcha goes into this skill (ratchet rule).
 
@@ -134,7 +134,7 @@ Done when: each PR is MERGED and each destination build is green.
 |---|---|
 | PR with no approval on a ticket with no human review | Merge. Approval is only required for human review. |
 | `merge-pr` returns 400/403 "requires write access to the destination branch" | The developer cannot merge in that repository. Leave the PR open, name in the report who merges it, and go on with the rest of the ticket. |
-| Bump on `develop` or on the QA branch | The bump goes on the ticket branch. The QA branch keeps the QA version from peer review. |
+| Bump on `develop` or on the QA branch | The bump goes on the ticket branch. The QA branch keeps the QA version from devcheck. |
 | Expecting a service version from the merge into `develop` | `develop` makes no version. The service version comes from the `main` release. |
 | Library release green and "done" | Done only with the package published and the tag on the remote (steps 2.4 and 2.5). |
 | Long `sleep` in the foreground | A background poll loop, and wait for the notification. |

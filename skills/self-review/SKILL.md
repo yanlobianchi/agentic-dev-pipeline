@@ -2,8 +2,8 @@
 name: self-review
 description: >
   Use when the author finishes implementing a Jira ticket and wants to check it
-  before the peer review queue — "run the self-review", "is this ticket ready
-  for review?", "validate before peer review", "write the DevReport". Checks
+  before the devcheck queue — "run the self-review", "is this ticket ready
+  for review?", "validate before devcheck", "write the DevReport". Checks
   the spec's requirements with a separate reviewer, the impact on other
   services, tests, scope, credentials and quality gates; with no blockers it
   opens the PRs and posts the DevReport on the ticket, without changing its
@@ -16,11 +16,11 @@ description: >
 replace it with the absolute path.
 
 The author of the implementation runs it when development ends, **before**
-the ticket enters the peer review queue (`peer-review`, done by another
-person). The goal: when the peer review happens, there is no obvious gap in
+the ticket enters the devcheck queue (`devcheck`, done by another
+person). The goal: when the devcheck happens, there is no obvious gap in
 requirements, impact or quality.
 
-Unlike `peer-review`, this skill does **not** change the ticket status and
+Unlike `devcheck`, this skill does **not** change the ticket status and
 does **not** merge into the QA branch. It only validates and reports.
 
 Follow the steps in order.
@@ -68,10 +68,10 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    and linter config diff (a new linter or coverage exclusion, a lowered
    threshold).
 2. **Scope** — `git diff --name-only <base>...HEAD` against the files of the
-   `## Plan` tasks in `.ticket.local.md`: a file outside them needs a reason
+   `## Plan` tasks in `.handoff.local.md`: a file outside them needs a reason
    (except `docs/specs/<TICKET>.md` itself).
 3. **Spec in sync** — the final implementation matches the spec, and
-   `docs/specs/<TICKET>.md`, the Jira comment and `.ticket.local.md` hold the
+   `docs/specs/<TICKET>.md`, the Jira comment and `.handoff.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).
 4. **Simplicity** — `ponytail:ponytail-review` on the diff
    (`<base>...HEAD`): an unused abstraction, code that reimplements something
@@ -79,7 +79,7 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/peer-review/scripts/scan-credentials.sh <base>` lists
+   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` lists
    candidates in the added lines of the diff and of the branch history (a
    secret added and then removed is still published by the push). Read each
    one. A `restricted <file>` line is a changed `.aiignore` file: the agent
@@ -98,8 +98,8 @@ With no spec, only items 1, 4 and 5 apply.
 
 ## Step 3 — Quality gates
 
-For each service or repository of the ticket, run what its `CLAUDE.md` or
-`AGENTS.md` and CI define:
+For each service or repository of the ticket, run what its `CLAUDE.md` and
+`AGENTS.md`, whichever exist, and CI define:
 
 1. Unit tests.
 2. Integration tests.
@@ -178,30 +178,30 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
     generic "ok").
   - **Risk**: the real impact seen in the code (and its mitigation) and what
     was AI-generated.
-  - **Reviewer focus**: 1-2 points where the peer review must look closely.
+  - **Reviewer focus**: 1-2 points where the devcheck must look closely.
   - The manual QA decision (the `**Manual QA:**` line of the template) — the
-    peer review uses it to pick the ticket's final status.
+    devcheck uses it to pick the ticket's final status.
   - With QA: the test cases (see "DevReport QA section").
 
   The ticket status does not change — the developer decides when it enters
-  the peer review queue.
+  the devcheck queue.
 
   Last, with the DevReport posted, the implementation is over: remove the
   ticket worktrees with
-  `bash <skills>/peer-review/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
 ### Opening the PRs
 
 Only with no blockers. For each repository and branch of the ticket, with
-`<skills>/peer-review/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
-through its REST API; see "Setup" in `peer-review`):
+`<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
+through its REST API; see "Setup" in `devcheck`):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on `main`/`master`/`develop`/`release`/`hotfix` or the QA branch.
-2. `githost.sh find-pr --repo <repo> --branch <branch>`. An open PR already
-   exists → do not open another; use its link.
+2. `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <branch>`.
+   An open PR already exists → do not open another; use its link.
 3. Destination: **always ask the developer**, with the session's question tool
    when it has one, because it varies per project. Options = the branches on
    the remote (`git ls-remote --heads origin hotfix develop master main`),
@@ -209,7 +209,7 @@ through its REST API; see "Setup" in `peer-review`):
    bug → `hotfix`; improvement → `develop`; neither exists → `main`/`master`.
    Repositories of the same ticket may have different destinations — ask once,
    listing each repository.
-4. `githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
+4. `bash <skills>/devcheck/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
    --title "<type>: <TICKET> <ticket title>" --description "<DevReport + ticket link>"`.
 5. The PR links go into the DevReport (Intent section).
 
@@ -233,9 +233,9 @@ theirs, but recommend based on what the earlier steps saw:
 
 When in doubt, recommend **manual QA**. If the developer picks **no manual
 QA**, ask for (or propose) a short reason — it goes into the DevReport so the
-peer reviewer can agree or disagree.
+devcheck reviewer can agree or disagree.
 
-Effect on the flow: in the peer review, a ticket with **no manual QA** goes
+Effect on the flow: in the devcheck, a ticket with **no manual QA** goes
 straight to **Ready for Release** after the merge into the QA branch,
 instead of **Ready for QA**.
 
@@ -254,7 +254,7 @@ Needed → before the DevReport, check in the diff:
 - **An automated test** for each acceptance criterion, with the flag on and
   off.
 
-Either missing → a blocker. In the peer review, the ticket only goes to the
+Either missing → a blocker. In the devcheck, the ticket only goes to the
 merge with each PR approved by another person.
 
 ### DevReport comment template
@@ -301,10 +301,10 @@ Expected: <observable>
 ```
 
 Keep the `**Manual QA:**` (`needed` / `not needed`) and `**Human review:**`
-(`needed` / `not needed`) lines exactly in this format — `peer-review` looks
+(`needed` / `not needed`) lines exactly in this format — `devcheck` looks
 for them. The required labels of the QA section are in the contract
-`references/devreport-qa.fields`: `peer-review` checks the section with
-`<skills>/peer-review/scripts/check-devreport-qa.sh` and sends a ticket with
+`references/devreport-qa.fields`: `devcheck` checks the section with
+`<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
 QA and an incomplete section back to **Ready for Dev**.
 
 ### DevReport QA section
@@ -334,6 +334,6 @@ lines.
 
 ## References
 
-- Peer review (the next step, done by another person): `peer-review`.
+- Devcheck (the next step, done by another person): `devcheck`.
 - Commit convention: `git-conventions`.
-- Opening PRs: `<skills>/peer-review/scripts/githost.sh`.
+- Opening PRs: `<skills>/devcheck/scripts/githost.sh`.

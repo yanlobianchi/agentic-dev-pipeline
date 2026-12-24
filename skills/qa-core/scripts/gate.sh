@@ -8,7 +8,7 @@
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 . "$DIR/jira.sh"
-CHECKER="${CHECKER:-$DIR/../../peer-review/scripts/check-devreport-qa.sh}"
+CHECKER="${CHECKER:-$DIR/../../devcheck/scripts/check-devreport-qa.sh}"
 key="${1:?usage: gate.sh <KEY> [--auto]}" auto=0
 [ "${2:-}" = --auto ] && auto=1
 error() { echo "ERROR $*"; exit 3; }

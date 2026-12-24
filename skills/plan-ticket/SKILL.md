@@ -3,7 +3,7 @@ name: plan-ticket
 description: >
   Use when a Jira ticket has an approved spec and no implementation plan yet,
   when the implementation got stuck on a task (⛔) and the plan must be
-  redone, or when the ticket came back from self-review, peer review or QA
+  redone, or when the ticket came back from self-review, devcheck or QA
   with blockers to fix.
 ---
 
@@ -11,7 +11,7 @@ description: >
 
 Station 2 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `spec-ticket` →
 **plan** → `implement-ticket`. Input: the approved spec. Output: a `## Plan`
-section in `.ticket.local.md` that `implement-ticket` follows to the letter
+section in `.handoff.local.md` that `implement-ticket` follows to the letter
 without asking anything — everything it would need to ask is decided here.
 
 **Only one stop**: a technology or architecture choice the spec did not make
@@ -22,8 +22,8 @@ without asking anything — everything it would need to ask is decided here.
 1. The spec, in the source-of-truth order of `spec-ticket` (its Step 5).
    Bug: the "Regression test" is AC1. A `BLOCKED:` item of the spec stays out
    of the tasks until it is answered.
-2. The `CLAUDE.md` or `AGENTS.md` of each repository of the ticket and the
-   affected code.
+2. The `CLAUDE.md` and `AGENTS.md` of each repository of the ticket, whichever
+   exist, and the affected code.
 3. Each statement of the plan is a **fact** (path and symbol opened now), an
    **assumption** (with the basis that supports it) or a **gap** (could not
    find out). A file, command, API or library you did not open is not a fact.
@@ -73,11 +73,11 @@ It does not fit in 7 → the spec is too big: `spec-ticket` Step 6 to split it.
 
 **Per repository**: branch and type from `git-conventions`; base = the PR
 destination (urgent bug → `hotfix` when the repository uses one; improvement →
-`develop` when it exists; otherwise `main`; the project `CLAUDE.md` or
-`AGENTS.md` wins); the baseline command on the touched modules; the "Done
-when" of the spec. Commands come from `CLAUDE.md` or `AGENTS.md`, the build
-files and the CI config; an unconfirmed command is a gap. A ticket with a
-library and a service: one plan, with the repository on each task.
+`develop` when it exists; otherwise `main`; the project `CLAUDE.md` and
+`AGENTS.md`, whichever exist, win); the baseline command on the touched
+modules; the "Done when" of the spec. Commands come from the same files, the
+build files and the CI config; an unconfirmed command is a gap. A ticket with
+a library and a service: one plan, with the repository on each task.
 
 ## Step 5 — Matrix and self-review
 
@@ -88,7 +88,7 @@ three passes: **requirements** (every AC covered, nothing outside the spec),
 
 ## Step 6 — Save and go on
 
-A `## Plan` section in the same `.ticket.local.md` as `## Spec` (the
+A `## Plan` section in the same `.handoff.local.md` as `## Spec` (the
 ticket's main repository, not the worktree). It is working state: it does
 not go to Jira nor to `docs/specs/`. Show the developer a 3-5 line summary
 and go on to `implement-ticket`, without waiting for approval.
@@ -100,10 +100,10 @@ and go on to `implement-ticket`, without waiting for approval.
   starting point; the fallen assumption stays marked; one line in the "Plan
   log". A technology or architecture choice → Step 3. A change to an AC, the
   design or the scope → `spec-ticket` Step 6.
-- **Fix** (a `self-review` blocker, a peer review or QA report): each blocker
+- **Fix** (a `self-review` blocker, a devcheck or QA report): each blocker
   or finding becomes a task at the end of the plan, numbered from the last
   one, with the report as evidence; up to 7 per round. The "Plan log" line
-  names the source and the date ("fix from the peer review report of
+  names the source and the date ("fix from the devcheck report of
   2026-10-22") — that is how `dev-ticket` knows the report was handled.
 - **Leaving the loop**: the "Plan log" already has 2 lines for the same reason
   (same task, assumption or blocker) → `spec-ticket` Step 6, which shows the

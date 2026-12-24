@@ -1,15 +1,15 @@
 ---
 name: review-rubric
 description: >
-  Use when reviewing the code of a ticket — in a manual peer review
-  (`peer-review`), in an automated reviewer in CI, or in the author's own
+  Use when reviewing the code of a ticket — in a manual review
+  (`devcheck`), in an automated reviewer in CI, or in the author's own
   `self-review` — to decide what is a finding, with which facts, and what
   blocks.
 ---
 
 # Code review rubric
 
-The single review rule. A manual `peer-review` (a person, on their machine)
+The single review rule. A manual `devcheck` (a person, on their machine)
 and an automated reviewer (a CI job, with no tokens) both read this file;
 each keeps only its own process: who takes the ticket, which tool runs, where
 the finding is recorded and what happens to the ticket.
@@ -150,7 +150,7 @@ needs the same change there.
 
 ## What blocks
 
-| Consequence | Confirmation | Automated reviewer | Manual `peer-review` |
+| Consequence | Confirmation | Automated reviewer | Manual `devcheck` |
 |---|---|---|---|
 | severe (any except `none`) | `code`, `test` or `reviewer`, with proof | blocks | **critical**: back to development |
 | severe | `hypothesis`, or no proof | human review; a warning if the DevReport says `Human review: not needed` | **doubt**: a person checks |
@@ -161,7 +161,7 @@ needs the same change there.
 A separate list, for what is not a finding. One item per point, saying what
 the person needs to look at, with its type:
 
-| Type | When | Automated reviewer | Manual `peer-review` |
+| Type | When | Automated reviewer | Manual `devcheck` |
 |---|---|---|---|
 | `untested_hypothesis` | a severe risk that reading the code neither confirms nor disproves, and that no test of the PR covers (concurrency, another system's answer, a data shape the test does not use) | holds the ticket; a warning if the DevReport says `Human review: not needed` | **doubt** |
 | `not_assessable` | what cannot be assessed from here: an unreadable diff, a file restricted by `.aiignore` | holds the ticket | **doubt** |
