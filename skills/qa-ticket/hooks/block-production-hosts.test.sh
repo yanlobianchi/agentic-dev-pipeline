@@ -16,6 +16,9 @@ ev() { jq -cn --arg t "$1" --arg k "$2" --arg v "$3" '{tool_name: $t, tool_input
 [ "$(run "$(ev mcp__playwright__browser_navigate url https://notexample.com/)")" = 0 ] && ok "another domain that ends the same: allowed" || bad "lookalike domain"
 [ "$(run "$(ev Bash command 'playwright-cli open https://app.example.com')")" = 2 ] && ok "playwright-cli to production through Bash: blocked" || bad "bash browser"
 [ "$(run "$(ev Bash command 'curl -sI https://app.example.com/health')")" = 0 ] && ok "non-browser Bash command: left to the caller" || bad "bash curl"
+text='{"tool_name": "Bash", "tool_input": "playwright-cli open https://%s.example.com"}'
+# shellcheck disable=SC2059
+[ "$(run "$(printf "$text" app)")" = 2 ] && [ "$(run "$(printf "$text" qa)")" = 0 ] && ok "tool input sent as text: same rule" || bad "text input"
 [ "$(PROD_DOMAIN= run "$(ev mcp__playwright__browser_navigate url https://app.example.com/)")" = 0 ] && ok "no PROD_DOMAIN: allows everything" || bad "no domain"
 [ "$(run 'not json')" = 0 ] && ok "unreadable event: allowed (fails open, never breaks the session)" || bad "bad json"
 

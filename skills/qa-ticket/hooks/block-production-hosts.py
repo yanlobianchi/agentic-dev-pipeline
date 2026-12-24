@@ -63,7 +63,7 @@ def main():
     tool_input = event.get("tool_input", {})
     if tool == "Bash":
         # Only browser commands: a curl to production for a read-only health check is the caller's decision.
-        command = tool_input.get("command", "")
+        command = tool_input.get("command", "") if isinstance(tool_input, dict) else str(tool_input)
         if not re.search(r"\b(playwright-cli|playwright|chromium|google-chrome|firefox)\b", command):
             return 0
         text = command
