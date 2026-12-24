@@ -30,10 +30,10 @@ closing) apply to you; this skill only says what changes with a team.
 - The `implement-ticket` preparation done by you in each repository: branch, baseline recorded.
 
 ## 2. Write the briefs, before any agent starts
-One file per repository, in a temporary folder outside the repositories. A brief has the acceptance criteria, the contract and the limits of the spec, and the tasks of that repository; the rest of the spec and of the plan stays with you. Run this for each one, with its task numbers:
+One file per repository, in a temporary folder outside the repositories. A brief has the acceptance criteria, the contract and the limits of the spec (for a bug: the root cause, the fix and the regression test), and the tasks of that repository; the rest of the spec and of the plan stays with you. Run this for each one, with its task numbers:
 
 ```bash
-{ awk '/^## /{p=/^## (Acceptance criteria|Design|Limits)/} p' <spec>
+{ awk '/^## /{p=/^## (Acceptance criteria|Design|Root cause|Fix|Regression test|Limits)/} p' <spec>
   awk '/^##/{p=/^#### T(2|4) /} p' <plan>; } > <temp>/<TICKET>-<repository>.md
 ```
 

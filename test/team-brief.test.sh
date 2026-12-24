@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Runs the brief command of team-ticket on the spec and plan templates: a section renamed in a template fails here.
+set -uo pipefail
+S="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/skills"
+T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
+fails=0
+# template <file> <heading>: the markdown block under that heading
+template() { awk -v h="$2" '$0 == h {f=1} f && /^```$/ {exit} p {print} f && /^```markdown$/ {p=1}' "$1"; }
+template "$S/spec-ticket/SKILL.md" "## Template — Bug" > "$T/Bug.md"
+template "$S/spec-ticket/SKILL.md" "## Template — Improvement / Task" > "$T/Improvement.md"
+template "$S/plan-ticket/SKILL.md" "## Template" > "$T/plan.md"
+printf '\n#### T2 — task of another repository\n' >> "$T/plan.md"
+cmd=$(awk '/^## 2\. /{f=1} f && /^```$/ {exit} p {print} f && /^```bash$/ {p=1}' "$S/team-ticket/SKILL.md")
+
+brief() { # <type> <expected headings, one per line>
+  local run=$cmd got
+  run=${run//<spec>/$T/$1.md}; run=${run//<plan>/$T/plan.md}
+  run=${run//<temp>\/<TICKET>-<repository>.md/$T/brief.md}; run=${run//T(2|4)/T(1)}
+  rm -f "$T/brief.md"; bash -c "$run"
+  got=$(sed -nE 's/^##+ (.*)/\1/p' "$T/brief.md" | sed -E 's/ +—.*//')
+  if [ "$got" = "$2" ] && grep -q '^- Verify:' "$T/brief.md"; then echo "ok   $1 brief"
+  else echo "FAIL $1 brief has: $(paste -sd, <<<"$got")"; fails=$((fails + 1)); fi
+}
+brief Improvement $'Acceptance criteria\nDesign\nLimits\nT1'
+brief Bug $'Root cause\nFix\nRegression test\nLimits\nT1'
+
+[ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

@@ -89,6 +89,8 @@ one per stack you use.
   `adapters/claude/agents/`, with the requirement in its description.
 - **Other providers**: the parallel subagents they already have, with no extra
   file. The sandbox must allow writes in every repository of the plan.
+  In Codex CLI, use high reasoning effort: with the default model, only high
+  completed the flow with a contract question; medium was not reliable.
 
 ## Dry run
 
