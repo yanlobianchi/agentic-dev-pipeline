@@ -10,14 +10,20 @@ description: >
 
 # Ticket spec (before code)
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
+`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh`; its contract is
+in `<skills>/dev-ticket/references/tracker.md`.
+
 Output: a spec approved by the developer, saved in the destinations of the
 ticket type, with a "Done when" that holds an executable command.
 **No code before that.**
 
 ## Step 1 — Read
 
-1. The whole ticket: description, criteria, comments, links (`getJiraIssue`;
-   page through every comment). If there already is a `# Spec — <TICKET>`
+1. The whole ticket: description, criteria, comments, links
+   (`<tracker> read <ref>`). If there already is a trusted `# Spec — <TICKET>`
    comment (in an epic, the `Spec —` section of the description), a
    `docs/specs/<TICKET>.md` or a `## Spec` section in `.handoff.local.md`,
    start from it (it is an update: go to Step 6).
@@ -102,7 +108,7 @@ repeat until approved.
 | Destination | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
 | `.handoff.local.md`, section `## Spec` | always | always | always | always |
-| Jira comment `# Spec — <TICKET>` | always | always | always | no |
+| Ticket comment `# Spec — <TICKET>` | always | always | always | no |
 | Epic description, section `Spec — <EPIC>` | — | — | — | always |
 | `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code; config, alerts and observability scripts stay in the ticket | no (each child versions its own) |
 
@@ -113,13 +119,15 @@ description; otherwise `.handoff.local.md`. The other destinations mirror it.
    `git check-ignore -q .handoff.local.md || echo .handoff.local.md >> .git/info/exclude`
    — never change the team `.gitignore`. Write or replace the `## Spec`
    section with the whole spec.
-2. Jira comment (not for an epic): find the existing comment that starts with
-   `# Spec — <TICKET>` (page through all comments: stopping early creates a
-   duplicate spec). It exists → edit it. It does not → create it, as
-   markdown. Never create a second spec comment.
+2. Ticket comment (not for an epic):
+   `<tracker> comment <id> <spec file> --spec`. It edits the comment that
+   starts with `# Spec — <TICKET>`, or creates it. Never create a second spec
+   comment.
 3. Epic description: read it, keep everything before the `Spec — <EPIC>`
    heading intact and replace only the section from it on (or append it when
-   missing); save with `editJiraIssue`. Never delete the original text.
+   missing); save with `editJiraIssue`, or with
+   `gh issue edit <n> --repo <owner/repo> --body-file <file>` on GitHub. Never
+   delete the original text.
 4. `docs/specs/<TICKET>.md` (Improvement; Task with service code): on the
    ticket branch (`git-conventions`), commit
    `docs: <TICKET> spec for <short description>`.
@@ -132,7 +140,7 @@ answer):
 1. Stop the implementation.
 2. Edit the source of truth and add a line to "Decision log"
    (`YYYY-MM-DD: what changed and why`); update `Updated on`.
-3. Save the other Step 5 destinations again (Jira comment: edit, never create
+3. Save the other Step 5 destinations again (ticket comment: edit, never create
    another; epic: only the Spec section of the description). A relevant
    change → show it to the developer before going on.
 

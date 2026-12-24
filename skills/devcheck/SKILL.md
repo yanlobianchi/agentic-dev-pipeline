@@ -26,9 +26,12 @@ merge.
 
 ## Step 1 — Preparation
 
-1. Take the review, without asking: put the requester (`atlassianUserInfo`)
-   in the reviewer field when the project has one (`editJiraIssue`) and move
-   the ticket to **Peer Review**. The `assignee` stays the code's author.
+1. Read the ticket and take the review, without asking:
+   `<tracker> read <ref>`, then `<tracker> status <id> peer-review`
+   (`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh`; contract in
+   `<skills>/dev-ticket/references/tracker.md`). When the Jira project has a
+   reviewer field, put the requester in it (`atlassianUserInfo`,
+   `editJiraIssue`). The `assignee` stays the code's author.
 2. Read and understand what the ticket asked, and find the **DevReport**
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
@@ -56,8 +59,8 @@ merge.
    blocks — the same one an automated reviewer can use: a review rule change
    goes there, not here. This step only adds what needs access the rubric
    does not have:
-   - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, find the Jira
-     comment `# Spec — <TICKET>` (paging through the comments).
+   - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, use the
+     trusted comment with `kind: spec`.
    - **Credentials**: at the root of the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
      (the branch diff and history). Candidates and `restricted <file>` lines
@@ -175,8 +178,9 @@ or the report says why it does not.
     back to **Ready for Dev**, asking for the DevReport QA section with
     `**Manual QA:** needed`: without the step-by-step, QA does not run.
 
-  Transition names vary per project: list the ticket's transitions
-  (`getTransitionsForJiraIssue`) and pick the matching one. If CI changes the
+  Post the report first (`<tracker> comment <id> <file>`), then move the
+  ticket (`<tracker> status <id> ready-for-qa`, `ready-for-release` or
+  `ready-for-dev`). If CI changes the
   ticket status after a build, check the final status once the build ends.
 - **With blockers**: send the status back to **Ready for Dev** and add a
   report comment with the review result, detailing what must be fixed (logic

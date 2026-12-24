@@ -15,15 +15,17 @@ the ticket moves to its done status. The developer's request to ship already
 authorizes the merges, the bump and the transition.
 
 PRs: `bash <skills>/devcheck/scripts/githost.sh` (`find-pr`, `get-pr`,
-`merge-pr`, `ci`; setup in `devcheck`). Jira: the Atlassian MCP or, when it
-is down, the REST API (`<skills>/qa-core/scripts/jira.sh`).
+`merge-pr`, `ci`; setup in `devcheck`). Ticket:
+`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh` (contract in
+`<skills>/dev-ticket/references/tracker.md`).
 
 Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
 `git-conventions`.
 
 ## 1. Inventory
 
-1. Read the ticket: the status is **Ready for Release**. In the comments,
+1. Read the ticket (`<tracker> read <ref>`): the stage is
+   `ready-for-release`. In the comments,
    read the **DevReport** (the PRs, the Release section and the
    `Human review:` line) and the **devcheck** report (the medium findings).
 2. For each repository, `find-pr --repo <repo> --branch <ticket branch>`. The
@@ -115,9 +117,9 @@ Done when: each PR is MERGED and each destination build is green.
 
 ## 5. Close
 
-1. Move the ticket to the done status (`PIPE_TO_DONE` in `pipeline.env`,
-   default "Done|Shipped|Showcase": list the transitions and take the one
-   whose target matches). Check the status after.
+1. Move the ticket to the done status: `<tracker> status <id> done`
+   (`PIPE_TO_DONE` in `pipeline.env`; on GitHub, it closes the issue). Check
+   the stage after.
 2. Report to the developer (**REQUIRED SUB-SKILL:** `ste-writing` for the
    text):
    - version made per library;

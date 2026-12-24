@@ -102,6 +102,10 @@ attachments).
   `pipeline.env`, not strings in skills.
 - The git host (GitHub or Bitbucket) is behind one interface,
   `githost.sh`.
+- The tracker (Jira or GitHub Issues) is behind one interface, `tracker.sh`.
+  The format of the ticket selects it. GitHub has no workflow, so labels hold
+  the status and the estimate. In a public repository anyone can comment, so
+  only a trusted author can write a spec or a DevReport.
 - QA knowledge that differs per product (login, test data, external systems
   never to touch) lives in one profile per team; the QA skills do not change
   when a team joins.

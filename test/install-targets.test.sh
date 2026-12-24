@@ -13,6 +13,16 @@ tree() { (cd "$HOME" && find . -mindepth 1 \( -type l -printf '%p -> %l\n' -o -t
 BEGIN='<!-- agentic-dev-pipeline:begin' END='<!-- agentic-dev-pipeline:end -->'
 skills=$(cd "$ROOT/skills" && for s in */; do [ -f "$s/SKILL.md" ] && echo "${s%/}"; done | sort)
 
+# The path the skills cite, <skills>/dev-ticket/scripts/tracker.sh: it finds jira.sh through the link. No credential: exit 4.
+tracker_runs() {
+  local cited; cited=$(grep -rhoE '<skills>/dev-ticket/(scripts/tracker\.sh|references/tracker\.md)' "$ROOT/skills" | sort -u)
+  [ "$(wc -l <<<"$cited")" = 2 ] || return 1
+  while read -r p; do [ -f "$1/${p#<skills>/}" ] || return 1; done <<<"$cited"
+  env -u JIRA_EMAIL -u JIRA_API_TOKEN -u JIRA_CREDENTIALS_FILE PIPELINE_CONFIG=/dev/null JIRA_BASE=http://127.0.0.1:9 \
+    bash "$1/dev-ticket/scripts/tracker.sh" read PROJ-1 > "$T/tracker.out" 2>&1
+  [ $? = 4 ] && grep -q "missing Jira credentials" "$T/tracker.out"
+}
+
 # --- arguments
 new_home args
 for bad in "--target" "--target cursor" "--target --rules" "--target codex --target copilot" "--rules --target"; do
@@ -25,6 +35,7 @@ done
 new_home claude; inst --rules; cp "$T/out" "$T/default.out"; default=$(tree)
 rm -rf "${HOME:?}"; mkdir -p "$HOME"; inst --target claude --rules
 check "--target claude is the default: same output and same files" 'cmp -s "$T/out" "$T/default.out" && [ "$(tree)" = "$default" ]'
+check "claude: tracker.sh runs from the installed path" 'tracker_runs "$HOME/.claude/skills"'
 check "claude touches no other provider" '[ ! -e "$HOME/.codex" ] && [ ! -e "$HOME/.agents" ] && [ ! -e "$HOME/.copilot" ]'
 
 # --- Codex and Copilot, in parallel: each one has its own folder
@@ -52,6 +63,8 @@ for target in codex copilot; do (
   check "$target: the block holds AGENTS.md" 'diff <(sed "1d;\$d" "$F") "$ROOT/AGENTS.md"'
   check "$target: touches no other provider and writes no hook" '
     for o in $others; do [ ! -e "$HOME/$o" ] || exit 1; done; [ ! -e "$HOME/$hook" ]'
+
+  check "$target: tracker.sh runs from the installed path" 'tracker_runs "$HOME/$dir"'
 
   first=$(tree); ln -s "$ROOT/skills/gone" "$HOME/$dir/gone"
   inst --target "$target" --rules

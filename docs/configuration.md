@@ -61,12 +61,36 @@ on that target. All targets share `pipeline.env`.
 | `PIPE_TO_DEV` | `ready ?(4\|for\|to) ?dev\|to ?do\|reopened` | target of a send-back or a rejected QA |
 | `PIPE_TO_SHIP` | `ready ?(4\|for\|to) ?(ship\|showcase\|release\|merge)` | target of an approved QA |
 | `PIPE_TO_DONE` | `done\|shipped\|showcase` | target after `ship-ticket` |
+| `PIPE_STATUS_BACKLOG` | `^(backlog\|open\|new)$` | regex of the Backlog status |
+| `PIPE_STATUS_IN_PROGRESS` | `^(in progress\|in development\|doing)$` | regex of the In Progress status |
+| `PIPE_STATUS_PEER_REVIEW` | `^(peer review\|code review\|in review\|devcheck)$` | regex of the Peer Review status |
+| `PIPE_STATUS_CLOSED` | `^(released\|closed\|invalid\|cancell?ed\|won.?t (do\|fix))$` | other statuses that end the ticket |
 | `PIPE_QUEUE_STATUS` | `Ready for QA` | exact status name for the automatic QA queue JQL |
 | `PIPE_LABEL_QA_LOCAL_ONLY` | `qa-local-only` | label that takes a ticket out of the automatic queue |
 
 Regexes are matched case-insensitively against a transition's target status
 name. Check yours with the transitions of a ticket:
 `GET /rest/api/2/issue/<KEY>/transitions`.
+
+With no match, a status of the category "done" ends the ticket. For any other
+name, `dev-ticket` decides from the name and says which setting can hold it.
+
+With no Jira credential, the stations use the Atlassian MCP server of the
+session, as before.
+
+### GitHub Issues
+
+A ticket such as `#9` or `owner/repo#9` uses the `gh` CLI, already logged in,
+with write access to the repository.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `GITHUB_STATUS_LABELS` | `ready-for-dev=status:ready-for-dev, …` | label of each stage, as `"<stage>=<label>, <stage>=<label>"`. A stage you do not name keeps its default. A label cannot have a comma |
+
+The stages with a label are `ready-for-dev`, `in-progress`, `peer-review`,
+`ready-for-qa`, `qa` and `ready-for-release`. An open issue with no status
+label is in the backlog, and a closed issue is done. The estimate is a label
+too, such as `estimate:4h`. GitHub creates a missing label at its first use.
 
 ### Git host
 

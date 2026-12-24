@@ -25,7 +25,9 @@ differs.
 | `bugfix` | a bug fix outside the hotfix flow |
 | `refactor` | no change in behavior |
 
-- `TICKET` is the Jira key, `PROJECT-NUMBER`, always in capitals.
+- `TICKET` is the Jira key, `PROJECT-NUMBER`, always in capitals. For a GitHub
+  issue it is the number: `feature/9-short-slug` in the branch, `#9` in the
+  commit message.
 - No ticket (rare, infrastructure only): a short descriptive slug instead,
   e.g. `hotfix/stuck-requests`.
 - The type is always the full word (`feature`, not `feat`), even when the
@@ -69,7 +71,7 @@ ci: PROJ-826 run the quality gate on pull requests
 | `style` | formatting and lint, no logic |
 | `docs` | documentation |
 
-- The key comes with no `#` and no parentheses, right after `type:`. The
+- The Jira key comes with no `#` and no parentheses, right after `type:`. The
   scope in parentheses is a module or area (`fix(deps): ...`), not the key.
 - Description in the repository's language, lowercase, imperative, no final
   period.
