@@ -15,7 +15,7 @@ differs.
 ## Branches
 
 ```
-<type>/<TICKET>[-short-slug]
+<type>/<SLUG>[-short-slug]
 ```
 
 | type | when |
@@ -50,7 +50,7 @@ differs.
 Conventional Commits, with the Jira key right after the type:
 
 ```
-<type>[(scope)]: <TICKET> <description in the imperative>
+<type>[(scope)]: <KEY> <description in the imperative>
 ```
 
 ```
@@ -206,15 +206,15 @@ that prompts `[y/n]` through `/dev/tty` runs non-interactively with a pty:
 3. No ticket from the person: ask for the key before the branch or commit;
    never invent one.
 4. Apply this convention, adjusted to what the history shows when it differs
-   (e.g. `dev-feature-<TICKET>` branches, or a legacy `re #NUMBER` key). For a
+   (e.g. `dev-feature-<SLUG>` branches, or a legacy `re #NUMBER` key). For a
    GitHub issue, never a format with a closing keyword before the number.
 
 ## Creating a branch for a ticket
 
 1. Confirm the ticket and the type with the person when not given.
 2. `git checkout develop` (or `main`) `&& git pull`.
-3. `git checkout -b <type>/<TICKET>`.
-4. Commit with `<type>: <TICKET> <description>` (GitHub issue:
+3. `git checkout -b <type>/<SLUG>`.
+4. Commit with `<type>: <KEY> <description>` (GitHub issue:
    `<type>: <description> (#<number>)`), with a footer when it applies.
 5. Before devcheck or QA: review the footers and make the release-footer
    commit in each service repository.

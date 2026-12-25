@@ -135,7 +135,7 @@ case $target in
       "hooks": [{"type": "command", "command": "$hook"}]}]}}
 MSG
   codex) cat <<MSG ;;
-  - Codex can need the name of the skill: start a ticket with \$dev-ticket <TICKET>.
+  - Codex can need the name of the skill: start a ticket with \$dev-ticket <KEY>.
   - Rules: the block of --rules is a copy. Run this again after each git pull.
   - Production host guard for browser QA: merge this into $CODEX_HOME/hooks.json, then approve it with /hooks in Codex
     {"hooks": {"PreToolUse": [{"matcher": "Bash|mcp__playwright__.*",

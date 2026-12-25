@@ -59,7 +59,7 @@ merge.
    blocks — the same one an automated reviewer can use: a review rule change
    goes there, not here. This step only adds what needs access the rubric
    does not have:
-   - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, use the
+   - **Spec**: with no `docs/specs/<SLUG>.md` on the branch, use the
      trusted comment with `kind: spec`.
    - **Credentials**: at the root of the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
@@ -135,7 +135,7 @@ Only reached when steps 1–3 passed with no blocking finding.
     the dependents' QA branch — **never** on the ticket's original branch.
 - Commit and push those changes directly on the QA branch.
 - A worktree the review creates (e.g. `--detach` on the QA branch for the
-  merge) carries the ticket key in its folder name (`<repo>-<TICKET>-qa`):
+  merge) carries the `slug` in its folder name (`<repo>-<SLUG>-qa`):
   that is how Step 5's cleanup finds it. `<repo>` is the folder name of the
   main clone.
 
@@ -197,7 +197,7 @@ or the report says why it does not.
 - A human-review ticket: the report says the flag, its default value and who
   approved each PR.
 - In both cases, last, remove the ticket worktrees:
-  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
@@ -231,10 +231,10 @@ interface for two hosts:
 ### Usage
 
 ```bash
-bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
+bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/<SLUG>     # Step 1.3
 bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
 bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
+bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination develop \
   --title "feat: PROJ-300 description" --description "PR details"
 bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
 bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs

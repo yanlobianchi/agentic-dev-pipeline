@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Removes the worktrees of a ticket at the end of self-review and devcheck.
-# Usage: cleanup-worktrees.sh <TICKET> <repo>...  (repo = the main clone or one of its worktrees)
+# Usage: cleanup-worktrees.sh <SLUG> <repo>...  (repo = the main clone or one of its worktrees)
 # Takes the worktree whose branch or folder has the ticket key (PROJ-1 does not take PROJ-10) and prunes the entry of
 # a folder that is already gone. A GitHub issue is only a number (9), so the match is strict: the branch <type>/9 or
 # <type>/9-..., with a type of git-conventions, or the folder <repo>-9 or <repo>-9-... when the branch has no type.
 # Keeps, and exits 1, a worktree with uncommitted changes, commits not on the remote or
 # a .handoff.local.md (handoff). Never deletes a branch and never uses --force.
 set -uo pipefail
-[ $# -ge 2 ] || { echo "usage: $0 <TICKET> <repo>..." >&2; exit 2; }
+[ $# -ge 2 ] || { echo "usage: $0 <SLUG> <repo>..." >&2; exit 2; }
 TICKET="$1"; shift
 RE="(^|[^[:alnum:]])${TICKET}([^0-9]|$)"
 rc=0

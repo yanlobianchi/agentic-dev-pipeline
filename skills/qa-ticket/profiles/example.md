@@ -67,7 +67,7 @@ to", "Sync to ERP", "Post payment". A step that depends on one of them becomes
 - Test data is per tenant: use the test tenant `qa-tenant`.
 - Before asking, try in this order: another screen of the application; the
   admin API; the QA database.
-- Mark every record you create with `qa-<TICKET>` and remove it in the
+- Mark every record you create with `qa-<SLUG>` and remove it in the
   cleanup.
 
 ## Common mistakes

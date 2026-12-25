@@ -113,7 +113,7 @@ attachments).
 ## Safety
 
 - Production is read-only; QA is shared, so test data is marked
-  `qa-<TICKET>` and removed at the end.
+  `qa-<SLUG>` and removed at the end.
 - The QA browser is always a separate headless session, never the person's
   own browser (often logged in to production). A `PreToolUse` hook, which the
   person registers, blocks production hosts for browser tools.

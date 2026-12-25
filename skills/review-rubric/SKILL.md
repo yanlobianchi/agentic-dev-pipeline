@@ -53,7 +53,7 @@ config and logs.
 
 - **The ticket was delivered.** Each thing asked has a place in the diff,
   including the scope changes agreed in the comments. The spec comes, in this
-  order, from `docs/specs/<TICKET>.md` on the branch, the `# Spec — <TICKET>`
+  order, from `docs/specs/<SLUG>.md` on the branch, the `# Spec — <KEY>`
   comment in Jira and the goal described in the ticket. An improvement with
   no spec is a warning.
 - **The cases around it:** null, empty, limits, date and time zone, money,

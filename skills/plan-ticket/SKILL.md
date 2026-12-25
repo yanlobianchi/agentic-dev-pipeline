@@ -112,12 +112,12 @@ and go on to `implement-ticket`, without waiting for approval.
 ## Template
 
 ```markdown
-## Plan — PROJ-123
+## Plan — <KEY>
 Spec: <source> · Updated on: YYYY-MM-DD
 
 | Repository | Branch | Base | Baseline | Done when |
 |---|---|---|---|---|
-| billing-api | feature/PROJ-123 | develop | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
+| billing-api | feature/<SLUG> | develop | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
 
 ### Assumptions
 | # | Assumption | Basis | How to validate | Status |

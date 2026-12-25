@@ -23,9 +23,9 @@ ticket type, with a "Done when" that holds an executable command.
 ## Step 1 — Read
 
 1. The whole ticket: description, criteria, comments, links
-   (`<tracker> read <ref>`). If there already is a trusted `# Spec — <TICKET>`
+   (`<tracker> read <ref>`). If there already is a trusted `# Spec — <KEY>`
    comment (in an epic, the `Spec —` section of the description), a
-   `docs/specs/<TICKET>.md` or a `## Spec` section in `.handoff.local.md`,
+   `docs/specs/<SLUG>.md` or a `## Spec` section in `.handoff.local.md`,
    start from it (it is an update: go to Step 6).
 2. Repositories: find the local clone of each repository the ticket cites (ask
    where it is when you cannot find it); read the project `CLAUDE.md`
@@ -108,11 +108,11 @@ repeat until approved.
 | Destination | Improvement | Bug | Task | Epic |
 |---|---|---|---|---|
 | `.handoff.local.md`, section `## Spec` | always | always | always | always |
-| Ticket comment `# Spec — <TICKET>` | always | always | always | no |
-| Epic description, section `Spec — <EPIC>` | — | — | — | always |
-| `docs/specs/<TICKET>.md` on the ticket branch | always | no | only with service code; config, alerts and observability scripts stay in the ticket | no (each child versions its own) |
+| Ticket comment `# Spec — <KEY>` | always | always | always | no |
+| Epic description, section `Spec — <KEY>` | — | — | — | always |
+| `docs/specs/<SLUG>.md` on the ticket branch | always | no | only with service code; config, alerts and observability scripts stay in the ticket | no (each child versions its own) |
 
-Source of truth: `docs/specs/<TICKET>.md` when it exists; in an epic, its
+Source of truth: `docs/specs/<SLUG>.md` when it exists; in an epic, its
 description; otherwise `.handoff.local.md`. The other destinations mirror it.
 
 1. `.handoff.local.md` (in the ticket's main repository):
@@ -121,16 +121,16 @@ description; otherwise `.handoff.local.md`. The other destinations mirror it.
    section with the whole spec.
 2. Ticket comment (not for an epic):
    `<tracker> comment <id> <spec file> --spec`. It edits the comment that
-   starts with `# Spec — <TICKET>`, or creates it. Never create a second spec
+   starts with `# Spec — <KEY>`, or creates it. Never create a second spec
    comment.
-3. Epic description: read it, keep everything before the `Spec — <EPIC>`
+3. Epic description: read it, keep everything before the `Spec — <KEY>`
    heading intact and replace only the section from it on (or append it when
    missing); save with `editJiraIssue`, or with
    `gh issue edit <n> --repo <owner/repo> --body-file <file>` on GitHub. Never
    delete the original text.
-4. `docs/specs/<TICKET>.md` (Improvement; Task with service code): on the
+4. `docs/specs/<SLUG>.md` (Improvement; Task with service code): on the
    ticket branch (`git-conventions`), commit
-   `docs: <TICKET> spec for <short description>` (GitHub issue:
+   `docs: <KEY> spec for <short description>` (GitHub issue:
    `docs: spec for <short description> (#<number>)`).
 
 ## Step 6 — Update when it changes
@@ -148,7 +148,7 @@ answer):
 ## Template — Improvement / Task
 
 ```markdown
-# Spec — PROJ-123 — <title>
+# Spec — <KEY> — <title>
 Type: Improvement · Jira: <link> · Updated on: YYYY-MM-DD
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
@@ -166,7 +166,7 @@ Type: Improvement · Jira: <link> · Updated on: YYYY-MM-DD
 ## Template — Bug
 
 ```markdown
-# Spec — PROJ-123 — <title>
+# Spec — <KEY> — <title>
 Type: Bug · Jira: <link> · Updated on: YYYY-MM-DD
 ## Symptom
 ## Reproduction         — minimal steps/data
@@ -183,7 +183,7 @@ Type: Bug · Jira: <link> · Updated on: YYYY-MM-DD
 ## Template — Epic
 
 ```markdown
-Spec — PROJ-100 — <epic title>
+Spec — <KEY> — <epic title>
 Type: Epic · Updated on: YYYY-MM-DD
 ## Goal                 — expected business result
 ## Out of scope

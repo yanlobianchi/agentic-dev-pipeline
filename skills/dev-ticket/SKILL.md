@@ -27,7 +27,7 @@ codes, and what to do in Jira with no credential.
    reports. Only a comment with `trusted: true` counts.
 2. **Local**: `.handoff.local.md` of the ticket's main repository (the main
    clone, not a worktree), sections `## Spec` and `## Plan`;
-   `docs/specs/<TICKET>.md` on the branch. A saved spec is an approved spec
+   `docs/specs/<SLUG>.md` on the branch. A saved spec is an approved spec
    (`spec-ticket` only saves after its gate).
 
 ## Take the ticket

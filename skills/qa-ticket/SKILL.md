@@ -1,6 +1,6 @@
 ---
 name: qa-ticket
-description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any team — "QA <TICKET>", "test this ticket in QA", "check the DevReport checklist" — including building test data, testing the screen, or choosing between local, database, API and the QA environment.
+description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any team — "QA PROJ-123", "test this ticket in QA", "check the DevReport checklist" — including building test data, testing the screen, or choosing between local, database, API and the QA environment.
 ---
 
 # Ticket QA
@@ -24,7 +24,7 @@ stop. An optional `lean` after the key asks for a lean retest
 ## Profile
 
 Before "Before testing" of `qa-core`, run
-`bash <skills>/qa-ticket/scripts/profile.sh <TICKET>`.
+`bash <skills>/qa-ticket/scripts/profile.sh <KEY>`.
 
 | Output | Do |
 |---|---|
@@ -89,17 +89,17 @@ profile out of it.
   `playwright-cli` window; the skill saves the session and goes on headless.
   1. `cd <scratchpad>` (`playwright-cli` writes its `.playwright-cli/` folder
      where it opens) and
-     `playwright-cli -s=qa-<TICKET> open --headed <application URL>`.
+     `playwright-cli -s=qa-<SLUG> open --headed <application URL>`.
   2. Say in one line: "Log in in the window I opened (<URL>); I go on alone
      when the application opens."
   3. Wait in the background (an `until` loop over
-     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL
+     `playwright-cli -s=qa-<SLUG> eval "location.href"`) until the URL
      leaves the profile's login screens and is on the application path. After
      10 minutes, ask whether the person will log in now or stops.
-  4. `playwright-cli -s=qa-<TICKET> state-save <scratchpad>/qa-<TICKET>/session.json`
-     and `playwright-cli -s=qa-<TICKET> close`.
+  4. `playwright-cli -s=qa-<SLUG> state-save <scratchpad>/qa-<SLUG>/session.json`
+     and `playwright-cli -s=qa-<SLUG> close`.
   5. To test, open the headless session as in `qa-core` ("Screen and
-     screenshots"), `state-load <scratchpad>/qa-<TICKET>/session.json` and
+     screenshots"), `state-load <scratchpad>/qa-<SLUG>/session.json` and
      `goto <URL>`. If the session expires, repeat from step 1.
 
 ## Screen
