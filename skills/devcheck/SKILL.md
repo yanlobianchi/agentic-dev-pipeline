@@ -1,13 +1,13 @@
 ---
 name: devcheck
 description: >
-  Use when doing the devcheck of someone else's ticket, the complete review
-  before QA (also called peer review) — "devcheck PROJ-123", "peer review
-  PROJ-123", "start the review", "validate the ticket before QA", "merge into
-  the QA branch", "review the PR before QA", or "what is the devcheck
-  process". Checks the implementation against the request, the impact on other
-  services, the commit convention and the quality gates, merges into the QA
-  branch, deploys the QA version and moves the ticket.
+  Use when doing the devcheck of someone else's ticket (PROJ-123, #9), the
+  complete review before QA (also called peer review) — "devcheck this
+  ticket", "peer review", "start the review", "validate the ticket before
+  QA", "merge into the QA branch", "review the PR before QA", or "what is
+  the devcheck process". Checks the implementation against the request, the
+  impact on other services, the commit convention and the quality gates,
+  merges into the QA branch, deploys the QA version and moves the ticket.
 ---
 
 # Devcheck

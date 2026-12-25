@@ -1,10 +1,10 @@
 ---
 name: plan-ticket
 description: >
-  Use when a Jira ticket has an approved spec and no implementation plan yet,
-  when the implementation got stuck on a task (⛔) and the plan must be
-  redone, or when the ticket came back from self-review, devcheck or QA
-  with blockers to fix.
+  Use when a ticket (PROJ-123, #9) has an approved spec and no
+  implementation plan yet, when the implementation got stuck on a task (⛔)
+  and the plan must be redone, or when the ticket came back from
+  self-review, devcheck or QA with blockers to fix.
 ---
 
 # Ticket implementation plan

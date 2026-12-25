@@ -1,6 +1,12 @@
 ---
 name: git-conventions
-description: Use when creating or naming a branch for a ticket, writing or suggesting a commit message, committing changes, marking a breaking change, downtime or a recreate deploy, or getting a service branch ready for devcheck or QA (the release-footer commit) — "create a branch for PROJ-123", "commit message for this", "is this a BREAKING CHANGE?", "ready for review".
+description: >
+  Use when creating or naming a branch for a ticket (PROJ-123, #9), writing
+  or suggesting a commit message, committing changes, marking a breaking
+  change, downtime or a recreate deploy, or getting a service branch ready
+  for devcheck or QA (the release-footer commit) — "create a branch",
+  "commit message for this", "is this a BREAKING CHANGE?", "ready for
+  review".
 ---
 
 # Branch and commit conventions

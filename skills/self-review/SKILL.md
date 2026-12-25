@@ -1,13 +1,14 @@
 ---
 name: self-review
 description: >
-  Use when the author finishes implementing a Jira ticket and wants to check it
-  before the devcheck queue — "run the self-review", "is this ticket ready
-  for review?", "validate before devcheck", "write the DevReport". Checks
-  the spec's requirements with a separate reviewer, the impact on other
-  services, tests, scope, credentials and quality gates; with no blockers it
-  opens the PRs and posts the DevReport on the ticket, without changing its
-  status; with blockers it writes a local report and posts nothing.
+  Use when the author finishes implementing a ticket (PROJ-123, #9) and
+  wants to check it before the devcheck queue — "run the self-review", "is
+  this ticket ready for review?", "validate before devcheck", "write the
+  DevReport". Checks the spec's requirements with a separate reviewer, the
+  impact on other services, tests, scope, credentials and quality gates;
+  with no blockers it opens the PRs and posts the DevReport on the ticket,
+  without changing its status; with blockers it writes a local report and
+  posts nothing.
 ---
 
 # Self-review (the author's check)

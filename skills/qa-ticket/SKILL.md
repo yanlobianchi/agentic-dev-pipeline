@@ -1,6 +1,10 @@
 ---
 name: qa-ticket
-description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any team — "QA PROJ-123", "test this ticket in QA", "check the DevReport checklist" — including building test data, testing the screen, or choosing between local, database, API and the QA environment.
+description: >
+  Use when a ticket (PROJ-123, #9) in Ready for QA or QA needs its QA, for
+  any team — "test this ticket in QA", "check the DevReport checklist" —
+  including building test data, testing the screen, or choosing between
+  local, database, API and the QA environment.
 ---
 
 # Ticket QA

@@ -1,11 +1,12 @@
 ---
 name: spec-ticket
 description: >
-  Use when refining or writing the spec of a Jira ticket before any code —
-  "refine PROJ-123", "write the spec for X", "refine the epic" —, when a
-  ticket with no spec reaches implementation, or when the spec must change
-  because the design, the plan or the implementation diverged from it.
-  A brand-new ticket enters through `dev-ticket`, which calls this skill.
+  Use when refining or writing the spec of a ticket (PROJ-123, #9) before
+  any code — "refine the ticket", "write the spec for X", "refine the epic"
+  —, when a ticket with no spec reaches implementation, or when the spec
+  must change because the design, the plan or the implementation diverged
+  from it. A brand-new ticket enters through `dev-ticket`, which calls this
+  skill.
 ---
 
 # Ticket spec (before code)

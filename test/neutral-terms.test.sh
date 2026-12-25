@@ -20,13 +20,26 @@ terms() {
   [ "$hits" = 0 ]
 }
 
+# triggers <root>: a description that has a Jira key has a GitHub issue too, and YAML does not cut it (" #" starts a comment)
+triggers() {
+  local f d hits=0
+  for f in "$1"/skills/*/SKILL.md; do
+    d=$(awk '/^---$/ {n++; next} n == 1' "$f" | sed -n '/^description:/,$p')
+    if grep -qE "^description: *[^>|\"' ].* #" <<<"$d"; then echo "$f: quote the description, or use a block (>)"; hits=1; fi
+    if grep -qE 'PROJ-[0-9]' <<<"$d" && ! grep -qE '#[0-9]' <<<"$d"; then echo "$f: PROJ-123 with no GitHub issue"; hits=1; fi
+    if [[ "$f" != */qa-core/* ]] && tr -s '\n ' ' ' <<<"$d" | grep -qi 'jira ticket'; then echo "$f: a Jira ticket"; hits=1; fi
+  done
+  [ "$hits" = 0 ]
+}
+
 # mutant <rule> <file> <text>: the rule fails when the text comes back at the end of the file
 mutant() {
-  rm -rf "${T:?}/r"; mkdir "$T/r"; cp -r skills AGENTS.md "$T/r"; echo "$3" >> "$T/r/$2"
+  rm -rf "${T:?}/r"; mkdir "$T/r"; cp -r skills AGENTS.md "$T/r"; 
+  if [ "$1" = triggers ]; then printf -- '---\nname: x\n%s\n---\n' "$3" > "$T/r/$2"; else echo "$3" >> "$T/r/$2"; fi
   if "$1" "$T/r" > /dev/null; then bad "$1 misses in $2: $3"; else ok "$1 catches in $2: $3"; fi
 }
 
-for rule in placeholders terms; do
+for rule in placeholders terms triggers; do
   if out=$("$rule" .); then ok "$rule"; else bad "$rule: $out"; fi
 done
 mutant placeholders AGENTS.md 'docs/specs/<TICKET>.md'
@@ -34,5 +47,8 @@ mutant placeholders skills/ship-ticket/SKILL.md 'docs/specs/<KEY>.md'
 mutant terms AGENTS.md 'Post it as a Jira comment'
 mutant terms skills/spec-ticket/SKILL.md '# Spec — PROJ-123'
 mutant terms skills/qa-core/SKILL.md 'gate.sh PROJ-123'
+mutant triggers skills/ship-ticket/SKILL.md 'description: Ship a ticket (PROJ-123, #9) after QA'
+mutant triggers skills/ship-ticket/SKILL.md 'description: "Ship PROJ-123"'
+mutant triggers skills/ship-ticket/SKILL.md $'description: >\n  Ship a Jira\n  ticket'
 
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
