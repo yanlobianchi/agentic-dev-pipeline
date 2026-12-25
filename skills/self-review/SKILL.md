@@ -1,13 +1,14 @@
 ---
 name: self-review
 description: >
-  Use when the author finishes implementing a Jira ticket and wants to check it
-  before the devcheck queue — "run the self-review", "is this ticket ready
-  for review?", "validate before devcheck", "write the DevReport". Checks
-  the spec's requirements with a separate reviewer, the impact on other
-  services, tests, scope, credentials and quality gates; with no blockers it
-  opens the PRs and posts the DevReport on the ticket, without changing its
-  status; with blockers it writes a local report and posts nothing.
+  Use when the author finishes implementing a ticket (PROJ-123, #9) and
+  wants to check it before the devcheck queue — "run the self-review", "is
+  this ticket ready for review?", "validate before devcheck", "write the
+  DevReport". Checks the spec's requirements with a separate reviewer, the
+  impact on other services, tests, scope, credentials and quality gates;
+  with no blockers it opens the PRs and posts the DevReport on the ticket,
+  without changing its status; with blockers it writes a local report and
+  posts nothing.
 ---
 
 # Self-review (the author's check)
@@ -27,9 +28,9 @@ Follow the steps in order.
 
 ## Step 1 — Validate the implementation
 
-1. Find the spec (`spec-ticket`), in this order: `docs/specs/<TICKET>.md` on
+1. Find the spec (`spec-ticket`), in this order: `docs/specs/<SLUG>.md` on
    the branch → the trusted comment of the ticket that starts with
-   `# Spec — <TICKET>` (`kind: spec` in
+   `# Spec — <KEY>` (`kind: spec` in
    `bash <skills>/dev-ticket/scripts/tracker.sh read <ref>`; contract in
    `<skills>/dev-ticket/references/tracker.md`) → the
    ticket itself (no spec: list the ticket's requirements and acceptance
@@ -72,9 +73,9 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    threshold).
 2. **Scope** — `git diff --name-only <base>...HEAD` against the files of the
    `## Plan` tasks in `.handoff.local.md`: a file outside them needs a reason
-   (except `docs/specs/<TICKET>.md` itself).
+   (except `docs/specs/<SLUG>.md` itself).
 3. **Spec in sync** — the final implementation matches the spec, and
-   `docs/specs/<TICKET>.md`, the Jira comment and `.handoff.local.md` hold the
+   `docs/specs/<SLUG>.md`, the ticket comment and `.handoff.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).
 4. **Simplicity** — `ponytail:ponytail-review` on the diff
    (`<base>...HEAD`): an unused abstraction, code that reimplements something
@@ -192,7 +193,7 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 
   Last, with the DevReport posted, the implementation is over: remove the
   ticket worktrees with
-  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
@@ -214,7 +215,7 @@ through its REST API; see "Setup" in `devcheck`):
    Repositories of the same ticket may have different destinations — ask once,
    listing each repository.
 4. `bash <skills>/devcheck/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
-   --title "<type>: <TICKET> <ticket title>" --description "<DevReport + ticket link>"`.
+   --title "<type>: <KEY> <ticket title>" --description "<DevReport + ticket link>"`.
    GitHub issue: the title is `<type>: <ticket title> (#<number>)`, and the
    description has `Part of #<number>`. No closing keyword before the number
    ("GitHub issue" in `git-conventions`): it closes the ticket at the merge.
@@ -272,7 +273,7 @@ merge with each PR approved by another person.
 # DevReport
 
 ## Intent
-Spec: <docs/specs link or Jira comment> · Deviations from the spec: <none | what changed and why>
+Spec: <docs/specs link or ticket comment> · Deviations from the spec: <none | what changed and why>
 PRs: <link to each PR opened or found>
 
 ## Proof
@@ -333,7 +334,7 @@ lines.
 - **Services**: each app QA checks as deployed, with its namespace.
 - **Test data**: how to build the scenario of each TC: the recipe call with
   its parameters (a seed script, a mock flag plus a config key). With no
-  recipe, the steps or the minimal SQL marked `qa-<TICKET>`.
+  recipe, the steps or the minimal SQL marked `qa-<SLUG>`.
 - **User**: the product's QA user. A password never goes into the DevReport.
 - **Step** = one action: `METHOD /path` + body, SQL with the database,
   triggering a job or flow, or a screen (URL + element + action). Up to ~5

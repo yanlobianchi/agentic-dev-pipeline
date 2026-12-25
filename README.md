@@ -57,12 +57,12 @@ More in [docs/design.md](docs/design.md).
 | 4 | [`self-review`](skills/self-review/SKILL.md) | Separate verifier against spec and plan; opens the PRs and posts the DevReport. |
 | 5 | [`devcheck`](skills/devcheck/SKILL.md) | Reviews PRs, impact and quality; merges into the QA branch. |
 | 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | What counts as a finding, with which facts, and what blocks. |
-| 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) on [`qa-core`](skills/qa-core/SKILL.md) | Gate, test script from the DevReport, deployed-version check, test data, execution, verdict, Jira report with screenshots. Per-team knowledge lives in a [profile](skills/qa-ticket/profiles/example.md). |
+| 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) on [`qa-core`](skills/qa-core/SKILL.md) | Gate, test script from the DevReport, deployed-version check, test data, execution, verdict, report with screenshots. Per-team knowledge lives in a [profile](skills/qa-ticket/profiles/example.md). |
 | 7 | [`ship-ticket`](skills/ship-ticket/SKILL.md) | Merges, library releases, dependency bumps, done status. |
 | — | [`git-conventions`](skills/git-conventions/SKILL.md) | Branches, Conventional Commits with the ticket key, BREAKING CHANGE / DOWNTIME / RECREATE footers, release-footer commit. |
 | — | [`ste-writing`](skills/ste-writing/SKILL.md) | Simplified Technical English for reports and comments people read. |
 
-QA runs in three modes: manual (asks before writing to Jira), automatic
+QA runs in three modes: manual (asks before writing to the ticket), automatic
 (`--auto`, for a chat agent or a CI queue) and dry run (`DRY_RUN=1`, no
 writes at all). Automatic QA and screenshots in the report are for Jira only.
 

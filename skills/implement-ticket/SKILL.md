@@ -1,7 +1,7 @@
 ---
 name: implement-ticket
 description: >
-  Use when a Jira ticket has an implementation plan (`## Plan` in
+  Use when a ticket (PROJ-123, #9) has an implementation plan (`## Plan` in
   `.handoff.local.md`) with a pending or in-progress task — implementing the
   ticket, resuming the implementation or closing the last task.
 ---

@@ -17,7 +17,7 @@ run with no LLM; call each one with `bash`. Settings come from
 
 ## Modes
 
-| Mode | How it starts | Jira writes |
+| Mode | How it starts | Ticket writes |
 |---|---|---|
 | Manual (default) | a person calls the QA skill | before a send-back and before publishing, show the comment and ask; taking the QA does not ask |
 | Automatic | the request has `--auto` (chat agent, CI queue) | comments and moves without asking |
@@ -45,7 +45,7 @@ Nobody answers questions. Where this skill or the profile says to ask:
 ## Rules
 
 - Production is read-only. The QA environment is shared: create the minimum,
-  marked `qa-<TICKET>`, and undo it at the end.
+  marked `qa-<SLUG>`, and undo it at the end.
 - Nothing that writes into the customer's systems (ERP, third-party portals,
   FTP, RPA) nor into a real third party. The profile says what those are; a
   step that depends on them becomes "validate in production".
@@ -107,7 +107,7 @@ steps below with these changes (`<tracker>` is
 
 ## 1. Gate
 
-`bash <skills>/qa-core/scripts/gate.sh <TICKET>` prints one line. In automatic
+`bash <skills>/qa-core/scripts/gate.sh <KEY>` prints one line. In automatic
 mode, add `--auto`: the gate only accepts Ready for QA and stops when the QA
 field holds another person or an open ticket blocks this one.
 
@@ -115,12 +115,12 @@ field holds another person or an open ticket blocks this one.
 |---|---|
 | `GO` | take the QA and go to step 2 |
 | `STOP <reason>` | say the reason and stop, without writing to Jira. `STOP qa-not-needed` in manual mode: say the reason and ask whether the person wants to go on. `STOP local-only` in manual mode: if the person wants, go on with the profile's local QA |
-| `SEND_BACK <gaps>` | `bash <skills>/qa-core/scripts/send-back.sh <TICKET> devreport "<gaps>"` and stop. The gaps are the text after `SEND_BACK`, as printed |
-| `LOCAL_ONLY <reason>` | `bash <skills>/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`. Automatic: stop. Manual: if the person wants, go on with the profile's local QA |
+| `SEND_BACK <gaps>` | `bash <skills>/qa-core/scripts/send-back.sh <KEY> devreport "<gaps>"` and stop. The gaps are the text after `SEND_BACK`, as printed |
+| `LOCAL_ONLY <reason>` | `bash <skills>/qa-core/scripts/send-back.sh <KEY> local-only "<reason>"`. Automatic: stop. Manual: if the person wants, go on with the profile's local QA |
 | `ERROR <reason>` (exit 3) | Jira or the DevReport checker failed: say why and stop, without writing. Never treat it as `SEND_BACK` |
 
 Taking the QA:
-`bash -c '. <skills>/qa-core/scripts/jira.sh && jira_take_qa <TICKET> [accountId]'`.
+`bash -c '. <skills>/qa-core/scripts/jira.sh && jira_take_qa <KEY> [accountId]'`.
 It moves the ticket to QA and, when `JIRA_QA_FIELD` is set, puts the person in
 it. In manual mode, the `accountId` is the requester's (`atlassianUserInfo`);
 in automatic mode, the one the request brings. With none, the Jira credential
@@ -186,7 +186,7 @@ stop.
    regression is limited to the flow and screens the fix touched, plus the
    latest script's "What must not have changed". The other TCs are "not run
    (lean retest)" in the report, one by one, and do not affect the verdict: no
-   failure is APPROVED, with the caveat of what was left out; the Jira comment
+   failure is APPROVED, with the caveat of what was left out; the comment
    says the retest was lean. On a ticket that did not come back from QA,
    `lean` is ignored and QA is full. Automatic mode has no lean retest.
 4. List the acceptance criteria of the description and link each one to a TC.
@@ -194,7 +194,7 @@ stop.
    derive it from the acceptance criterion and mark it "inferred expected
    result".
 5. Write criteria and TCs in the QA record,
-   `<scratchpad>/qa-<TICKET>/qa-<TICKET>.md`. The report comes from it.
+   `<scratchpad>/qa-<SLUG>/qa-<SLUG>.md`. The report comes from it.
 
 ## 3. Deployed version
 
@@ -239,7 +239,7 @@ version was not checked.
 5. Before asking or sending back, look for the data through another screen,
    the database or the profile's tool. If you cannot (a scenario QA does not
    have, a failing recipe, a script that does not say the data):
-   `bash <skills>/qa-core/scripts/send-back.sh <TICKET> test-data "<what was missing>"`
+   `bash <skills>/qa-core/scripts/send-back.sh <KEY> test-data "<what was missing>"`
    and stop.
 
 ## 5. Execution
@@ -270,7 +270,7 @@ Environment of each TC:
   locally is INCONCLUSIVE, with the reason.
 - If no central TC runs in QA (the ticket can only be tested on the developer
   machine):
-  `bash <skills>/qa-core/scripts/send-back.sh <TICKET> local-only "<reason>"`.
+  `bash <skills>/qa-core/scripts/send-back.sh <KEY> local-only "<reason>"`.
   The label takes the ticket out of the automatic queue. Automatic: stop.
   Manual: if the person wants, go on with local QA.
 
@@ -309,14 +309,14 @@ During execution:
   screenshot. Wait for a condition, not for time. On failure, read `console`
   and `network` and keep the error line.
 - Always a headless session:
-  `playwright-cli -s=qa-<TICKET> open --config <scratchpad>/pw-hires.json`,
+  `playwright-cli -s=qa-<SLUG> open --config <scratchpad>/pw-hires.json`,
   with the file
   `{"browser":{"launchOptions":{"headless":true},"contextOptions":{"viewport":{"width":1600,"height":900},"deviceScaleFactor":2}}}`.
   The login comes from the profile. At the end,
-  `playwright-cli -s=qa-<TICKET> close`.
+  `playwright-cli -s=qa-<SLUG> close`.
 - A screenshot at the moment that proves the item (message, final state,
   changed data), and one before the action when the before matters:
-  `playwright-cli -s=qa-<TICKET> screenshot <ref> --hires --filename=<scratchpad>/qa-<TICKET>/shots/qa-<TICKET>-NN-<what-it-proves>.png`.
+  `playwright-cli -s=qa-<SLUG> screenshot <ref> --hires --filename=<scratchpad>/qa-<SLUG>/shots/qa-<SLUG>-NN-<what-it-proves>.png`.
   The `<ref>` is the element that proves it (modal, grid, cited rows), with no
   side menu or empty area; with no `<ref>`, the whole screen. An absence step
   (a button or menu that does not show) also shows the user or role. Cite the
@@ -364,7 +364,7 @@ QA is shared: what you change, every team sees.
 | A config key of a test tenant, with the previous value noted and restored | A config key that applies to every tenant |
 | An event or queue item in a test tenant, with the step 5 control | Publishing an event to the broker |
 | A CD sync to the latest QA tag (step 3) | `kubectl exec` in the pod |
-| Test data in the QA database, marked `qa-<TICKET>` | Writing to another tenant's data |
+| Test data in the QA database, marked `qa-<SLUG>` | Writing to another tenant's data |
 
 ## 6. Verdict
 
@@ -380,15 +380,15 @@ QA is shared: what you change, every team sees.
 
 1. Undo the test data and keys you changed, through the profile. Check it.
 2. Write the QA Report in Jira wiki markup at
-   `<scratchpad>/qa-<TICKET>/report.wiki`, with the template below and the
-   `ste-writing` skill. Screenshots go in `<scratchpad>/qa-<TICKET>/shots/`,
-   named `qa-<TICKET>-NN-<what-it-proves>.png`, each cited as `!name.png!`
+   `<scratchpad>/qa-<SLUG>/report.wiki`, with the template below and the
+   `ste-writing` skill. Screenshots go in `<scratchpad>/qa-<SLUG>/shots/`,
+   named `qa-<SLUG>-NN-<what-it-proves>.png`, each cited as `!name.png!`
    alone in its paragraph, with an empty line before and after, followed by an
    italic caption that says what to look at (no `|thumbnail`, which becomes a
    200 px card).
 3. Manual: show the report and ask "Publish and move", "Adjust the report" or
-   "Do not touch Jira". Automatic: publish.
-4. `bash <skills>/qa-core/scripts/publish-report.sh <TICKET> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.
+   "Do not touch the ticket". Automatic: publish.
+4. `bash <skills>/qa-core/scripts/publish-report.sh <KEY> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.
    It attaches the screenshots, comments, fixes the image widths and moves:
    approved → Ready for Release; rejected → Ready for Dev; inconclusive stays
    in QA. Exits: 1, nothing written (an image that is not `.png`, a missing
@@ -428,7 +428,7 @@ h3. TC1: <description> (/)
 *Result:* <what happened>
 *Evidence:* <query described in words + real result cut to the lines that prove it>
 
-!qa-<TICKET>-01-<what-it-proves>.png!
+!qa-<SLUG>-01-<what-it-proves>.png!
 
 _<what to look at in the screenshot>_
 

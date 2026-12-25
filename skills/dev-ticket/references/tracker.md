@@ -17,8 +17,10 @@ After the first `read`, use the names it returns, because `#9` changes its meani
 | Field | Jira | GitHub | Use it for |
 |---|---|---|---|
 | `id` | `PROJ-123` | `owner/repo#9` | `<ref>` of the next commands |
-| `key` | `PROJ-123` | `#9` | `# Spec — <TICKET>`; commit messages and PR title, in the format of `git-conventions` (GitHub: at the end, `(#9)`) |
-| `slug` | `PROJ-123` | `9` | branch, `docs/specs/<TICKET>.md`, `cleanup-worktrees.sh` |
+| `key` | `PROJ-123` | `#9` | `# Spec — <KEY>`; commit messages and PR title, in the format of `git-conventions` (GitHub: at the end, `(#9)`) |
+| `slug` | `PROJ-123` | `9` | branch, `docs/specs/<SLUG>.md`, `qa-<SLUG>`, `cleanup-worktrees.sh` |
+
+`<KEY>` and `<SLUG>` in a skill are these two fields. The number in a branch, a folder or a file never has the `#`.
 
 ## Operations
 
@@ -50,6 +52,14 @@ The map is in `pipeline.env`: `PIPE_*` for Jira, `GITHUB_STATUS_LABELS` for GitH
 `status`. As a target in Jira, `done` is only a name in `PIPE_TO_DONE`: Cancelled reads as `done`, but the script never moves a ticket to it.
 With no such transition, it exits with 1. On GitHub, `done` closes the issue, and `status` also repairs `ambiguous`.
 
+## Writes with no operation
+
+| Write | Jira (MCP server) | GitHub |
+|---|---|---|
+| Description of an epic | `editJiraIssue` | `gh issue edit <n> --repo <owner/repo> --body-file <file>` |
+| Child ticket, with its estimate | `createJiraIssue`, then `editJiraIssue` as in `take` below | `gh issue create --repo <owner/repo> --title <title> --body-file <file>`, with `Part of #<epic>` in the file. Then `gh api repos/<owner/repo>/issues/<n>/labels -f 'labels[]=estimate:4h'`, which creates a missing label |
+| Reviewer field, when the project has one | `atlassianUserInfo`, then `editJiraIssue` | none |
+
 ## Exit codes
 
 | Exit | Meaning | Do |
@@ -71,6 +81,6 @@ credential (`JIRA_BASE`, `JIRA_EMAIL`, `JIRA_API_TOKEN`).
 | `read` | `getJiraIssue`, with comments, paging until the last one |
 | `take` | `editJiraIssue` with `{"timetracking": {"originalEstimate": "4h"}}`; `atlassianUserInfo` for the `assignee`; then the status |
 | `comment` | `addCommentToJiraIssue`, in markdown |
-| `comment --spec` | find the comment that starts with `# Spec — <TICKET>` (page through all of them). Edit it when it exists. Never create a second one |
+| `comment --spec` | find the comment that starts with `# Spec — <KEY>` (page through all of them). Edit it when it exists. Never create a second one |
 | `status` | `getTransitionsForJiraIssue` and `transitionJiraIssue`, one at a time. For `done`, only a name in `PIPE_TO_DONE`. Ready for QA always leaves through QA. Read the status at the end |
 | `link-pr` | none: the DevReport has the link |

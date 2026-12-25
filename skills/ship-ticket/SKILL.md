@@ -1,6 +1,10 @@
 ---
 name: ship-ticket
-description: Use when a Jira ticket is in Ready for Release (ready to merge) and its pull requests must go to the base branches — "ship PROJ-123", "merge the ticket's PRs", "release the library and bump the services", "drop the ticket's SNAPSHOT".
+description: >
+  Use when a ticket (PROJ-123, #9) is in Ready for Release (ready to merge)
+  and its pull requests must go to the base branches — "ship the ticket", "merge the
+  ticket's PRs", "release the library and bump the services", "drop the
+  ticket's SNAPSHOT".
 ---
 
 # Ship a ticket
@@ -34,10 +38,10 @@ Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
    - **library**: anything another repository of the ticket consumes by
      version (generated API client, plugin, `*-common`);
    - **service**: the rest.
-   - For each service, `git grep -n '<TICKET>-SNAPSHOT\|-SNAPSHOT'` in
+   - For each service, `git grep -n '<SLUG>-SNAPSHOT\|-SNAPSHOT'` in
      `build.gradle`, `package.json`, `pom.xml` and `gradle.properties` of the
      branch lists the pending **bump**.
-4. PR approval only blocks when the DevReport says `Human review: required`.
+4. PR approval only blocks when the DevReport says `Human review: needed`.
    Then each PR needs an approval from someone who is not the author.
 
 Done when: there is a table repo → PR → destination → library/service →
@@ -91,12 +95,12 @@ the developer's clone:
   `mvn -U compile`).
 - Check the release artifact has what the ticket uses: grep the new operation
   in the `.d.ts` of `npm pack`, or compile.
-- Commit `build: <TICKET> bump <library> to <version>` (GitHub issue:
+- Commit `build: <KEY> bump <library> to <version>` (GitHub issue:
   `build: bump <library> to <version> (#<number>)`), then a new
   release-footer commit at the end of the branch (the non-interactive recipe
   of `git-conventions`) and push.
 
-Done when: `git grep '<TICKET>-SNAPSHOT'` on the branch finds nothing and the
+Done when: `git grep '<SLUG>-SNAPSHOT'` on the branch finds nothing and the
 last commit of the branch is the release-footer commit. For a GitHub issue, use
 `git grep -E '(^|[^0-9A-Za-z.-]|[^A-Z]-)<number>-SNAPSHOT'`: it does not take
 `1.0.9-SNAPSHOT` or `BILL-9-SNAPSHOT` for the issue 9.

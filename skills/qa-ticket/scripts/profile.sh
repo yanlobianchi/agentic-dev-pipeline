@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # QA profile of the ticket's team: links the Jira project to a profile in <profiles>/<team>.md, with no LLM.
 # The only place that makes this link: the qa-ticket skill uses it, and so does an automatic queue dispatcher.
-# Usage: bash profile.sh <TICKET|PROJECT>
+# Usage: bash profile.sh <KEY|PROJECT>
 # Output: file=<path> and one key=value per field of the profile frontmatter (exit 0).
 #   No profile for the project: exit 1. Project in two profiles or no profiles folder: ERROR (exit 3).
 #   No argument: exit 2.
@@ -13,7 +13,7 @@ _cfg="${PIPELINE_CONFIG:-$HOME/.config/agentic-dev-pipeline/pipeline.env}"
 # shellcheck disable=SC1090
 [ -z "${QA_PROFILES_DIR:-}" ] && [ -f "$_cfg" ] && QA_PROFILES_DIR=$(. "$_cfg"; echo "${QA_PROFILES_DIR:-}")
 PROFILES="$(cd "${QA_PROFILES_DIR:-$DIR/../profiles}" 2>/dev/null && pwd -P)" || { echo "ERROR no profiles folder"; exit 3; }
-[ -n "${1:-}" ] || { echo "usage: profile.sh <TICKET|PROJECT|--all>" >&2; exit 2; }
+[ -n "${1:-}" ] || { echo "usage: profile.sh <KEY|PROJECT|--all>" >&2; exit 2; }
 project="${1%%-*}"
 
 # Only the block between the two leading "---"; the profile body does not count. Strips the CR (Windows file), a comment

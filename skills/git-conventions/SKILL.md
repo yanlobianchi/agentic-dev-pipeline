@@ -1,6 +1,12 @@
 ---
 name: git-conventions
-description: Use when creating or naming a branch for a ticket, writing or suggesting a commit message, committing changes, marking a breaking change, downtime or a recreate deploy, or getting a service branch ready for devcheck or QA (the release-footer commit) — "create a branch for PROJ-123", "commit message for this", "is this a BREAKING CHANGE?", "ready for review".
+description: >
+  Use when creating or naming a branch for a ticket (PROJ-123, #9), writing
+  or suggesting a commit message, committing changes, marking a breaking
+  change, downtime or a recreate deploy, or getting a service branch ready
+  for devcheck or QA (the release-footer commit) — "create a branch",
+  "commit message for this", "is this a BREAKING CHANGE?", "ready for
+  review".
 ---
 
 # Branch and commit conventions
@@ -15,7 +21,7 @@ differs.
 ## Branches
 
 ```
-<type>/<TICKET>[-short-slug]
+<type>/<SLUG>[-short-slug]
 ```
 
 | type | when |
@@ -25,9 +31,8 @@ differs.
 | `bugfix` | a bug fix outside the hotfix flow |
 | `refactor` | no change in behavior |
 
-- `TICKET` is the Jira key, `PROJECT-NUMBER`, always in capitals. For a GitHub
-  issue it is the number: `feature/9-short-slug` in the branch. In the
-  commit message, see "GitHub issue" below.
+- `<SLUG>` is the ticket key, `PROJECT-NUMBER`, always in capitals. For a
+  GitHub issue it is the number: `feature/9-short-slug`.
 - No ticket (rare, infrastructure only): a short descriptive slug instead,
   e.g. `hotfix/stuck-requests`.
 - The type is always the full word (`feature`, not `feat`), even when the
@@ -47,16 +52,16 @@ differs.
 
 ## Commit messages
 
-Conventional Commits, with the Jira key right after the type:
+Conventional Commits, with the ticket key right after the type. A GitHub issue
+has its own format, below.
 
 ```
-<type>[(scope)]: <TICKET> <description in the imperative>
+<type>[(scope)]: <KEY> <description in the imperative>
 ```
 
 ```
-feat: PROJ-224 add CSV export to the billing report
-fix: PROJ-160 keep the retry count after a restart
-ci: PROJ-826 run the quality gate on pull requests
+feat: <KEY> add CSV export to the billing report
+ci: <KEY> run the quality gate on pull requests
 ```
 
 | type | use |
@@ -71,7 +76,7 @@ ci: PROJ-826 run the quality gate on pull requests
 | `style` | formatting and lint, no logic |
 | `docs` | documentation |
 
-- The Jira key comes with no `#` and no parentheses, right after `type:`. The
+- This key comes with no `#` and no parentheses, right after `type:`. The
   scope in parentheses is a module or area (`fix(deps): ...`), not the key.
 - Description in the repository's language, lowercase, imperative, no final
   period.
@@ -110,7 +115,7 @@ recreated says so in a footer: its own line after an empty line, starting
 with the word in capitals and `:`.
 
 ```
-feat: PROJ-229 remove the organization guard
+feat: <KEY> remove the organization guard
 
 BREAKING CHANGE: remove the guard
 a user can no longer log in without an organization
@@ -143,7 +148,7 @@ old one, as a rolling update does for a few minutes.
 - a process that may have only one instance.
 
 ```
-fix: PROJ-123 change the billing topic consumer
+fix: change the billing topic consumer (#9)
 
 RECREATE: two versions cannot consume the topic at the same time
 ```
@@ -206,15 +211,15 @@ that prompts `[y/n]` through `/dev/tty` runs non-interactively with a pty:
 3. No ticket from the person: ask for the key before the branch or commit;
    never invent one.
 4. Apply this convention, adjusted to what the history shows when it differs
-   (e.g. `dev-feature-<TICKET>` branches, or a legacy `re #NUMBER` key). For a
+   (e.g. `dev-feature-<SLUG>` branches, or a legacy `re #NUMBER` key). For a
    GitHub issue, never a format with a closing keyword before the number.
 
 ## Creating a branch for a ticket
 
 1. Confirm the ticket and the type with the person when not given.
 2. `git checkout develop` (or `main`) `&& git pull`.
-3. `git checkout -b <type>/<TICKET>`.
-4. Commit with `<type>: <TICKET> <description>` (GitHub issue:
+3. `git checkout -b <type>/<SLUG>`.
+4. Commit with `<type>: <KEY> <description>` (GitHub issue:
    `<type>: <description> (#<number>)`), with a footer when it applies.
 5. Before devcheck or QA: review the footers and make the release-footer
    commit in each service repository.

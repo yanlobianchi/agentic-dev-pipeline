@@ -34,16 +34,16 @@ One file per repository, in a temporary folder outside the repositories. A brief
 
 ```bash
 { awk '/^## /{p=/^## (Acceptance criteria|Design|Root cause|Fix|Regression test|Limits)/} p' <spec>
-  awk '/^##/{p=/^#### T(2|4) /} p' <plan>; } > <temp>/<TICKET>-<repository>.md
+  awk '/^##/{p=/^#### T(2|4) /} p' <plan>; } > <temp>/<SLUG>-<repository>.md
 ```
 
 Then delete from it what concerns only the other repositories. A contract shared by two repositories stays, with the same text, in both briefs.
 
 ## 3. Start the agents
-One agent per repository, all in parallel, with the role agent of the table when the session has it. Name: `<role>-<ticket>` (e.g. `library-proj999`). Each one starts with an empty context: it must not inherit this conversation, which holds the whole plan and is paid again by every agent. A start tool that copies the conversation by default has an option to turn the copy off: use it. Follow the tasks and their "Depends on" in the session's task list, when it has one. Prompt, in this form and nothing else:
+One agent per repository, all in parallel, with the role agent of the table when the session has it. Name: `<role>-<SLUG>`, in lowercase. Each one starts with an empty context: it must not inherit this conversation, which holds the whole plan and is paid again by every agent. A start tool that copies the conversation by default has an option to turn the copy off: use it. Follow the tasks and their "Depends on" in the session's task list, when it has one. Prompt, in this form and nothing else:
 
 ```
-Ticket: <TICKET>. Repository: <absolute path>.
+Ticket: <id of tracker.sh read>. Repository: <absolute path>.
 Read and follow: <skills>/team-ticket/teammate.md and <skills>/team-ticket/roles/<role>.md
 Brief: <absolute path>.
 Your tasks, in this order: <T..>. Dependencies: <T.. waits for T.. of <agent>, one per pair> | none.

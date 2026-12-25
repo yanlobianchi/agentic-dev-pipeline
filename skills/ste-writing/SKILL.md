@@ -1,6 +1,10 @@
 ---
 name: ste-writing
-description: Use when writing text a person will read outside the chat — a Jira ticket description or comment, a spec, a DevReport, a QA report, an analysis or incident report, a status message — or when asked for simpler, shorter, less wordy text or for ASD-STE100.
+description: >
+  Use when writing text a person will read outside the chat — a ticket
+  description or comment, a spec, a DevReport, a QA report, an analysis or
+  incident report, a status message — or when asked for simpler, shorter,
+  less wordy text or for ASD-STE100.
 ---
 
 # ASD-STE100 writing

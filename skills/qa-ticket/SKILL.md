@@ -1,6 +1,10 @@
 ---
 name: qa-ticket
-description: Use when a Jira ticket in Ready for QA or QA needs its QA, for any team — "QA <TICKET>", "test this ticket in QA", "check the DevReport checklist" — including building test data, testing the screen, or choosing between local, database, API and the QA environment.
+description: >
+  Use when a ticket (PROJ-123, #9) in Ready for QA or QA needs its QA, for
+  any team — "QA this ticket", "check the DevReport checklist" —
+  including building test data, testing the screen, or choosing between
+  local, database, API and the QA environment.
 ---
 
 # Ticket QA
@@ -24,12 +28,12 @@ stop. An optional `lean` after the key asks for a lean retest
 ## Profile
 
 Before "Before testing" of `qa-core`, run
-`bash <skills>/qa-ticket/scripts/profile.sh <TICKET>`.
+`bash <skills>/qa-ticket/scripts/profile.sh <KEY>`.
 
 | Output | Do |
 |---|---|
 | `file=<path>` and the fields (exit 0) | read the whole file and follow it |
-| exit 1 (no profile for the project) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <PROJECT>". Automatic: stop with that reason, without writing to Jira |
+| exit 1 (no profile for the project) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <PROJECT>". Automatic: stop with that reason, without writing to the ticket |
 | `ERROR` (exit 3) | say the reason and stop |
 
 Profiles live in `QA_PROFILES_DIR` (default `profiles/` next to this skill;
@@ -46,7 +50,7 @@ sections:
 | Alternative environment (only with `alternative`) | 3 and 5 |
 | Modules by QA type (optional) | read only the module of the QA type, decided in step 2 |
 
-Frontmatter fields: `profile` (name), `projects` (Jira projects, space
+Frontmatter fields: `profile` (name), `projects` (project keys, space
 separated), `login` (`automatic` or `manual`), `environment`, `alternative`
 (an alternative QA environment; empty when there is none), `slots` and
 `chat-space`. The last two are for the automatic queue; `slots: 0` keeps the
@@ -84,22 +88,22 @@ profile out of it.
 
 - `login: automatic`: follow the profile's "Login and screen" section.
 - `login: manual` in automatic mode: nobody logs in. Stop with the reason
-  "manual login in the profile", without writing to Jira.
+  "manual login in the profile", without writing to the ticket.
 - `login: manual` in manual mode: the person logs in once in a
   `playwright-cli` window; the skill saves the session and goes on headless.
   1. `cd <scratchpad>` (`playwright-cli` writes its `.playwright-cli/` folder
      where it opens) and
-     `playwright-cli -s=qa-<TICKET> open --headed <application URL>`.
+     `playwright-cli -s=qa-<SLUG> open --headed <application URL>`.
   2. Say in one line: "Log in in the window I opened (<URL>); I go on alone
      when the application opens."
   3. Wait in the background (an `until` loop over
-     `playwright-cli -s=qa-<TICKET> eval "location.href"`) until the URL
+     `playwright-cli -s=qa-<SLUG> eval "location.href"`) until the URL
      leaves the profile's login screens and is on the application path. After
      10 minutes, ask whether the person will log in now or stops.
-  4. `playwright-cli -s=qa-<TICKET> state-save <scratchpad>/qa-<TICKET>/session.json`
-     and `playwright-cli -s=qa-<TICKET> close`.
+  4. `playwright-cli -s=qa-<SLUG> state-save <scratchpad>/qa-<SLUG>/session.json`
+     and `playwright-cli -s=qa-<SLUG> close`.
   5. To test, open the headless session as in `qa-core` ("Screen and
-     screenshots"), `state-load <scratchpad>/qa-<TICKET>/session.json` and
+     screenshots"), `state-load <scratchpad>/qa-<SLUG>/session.json` and
      `goto <URL>`. If the session expires, repeat from step 1.
 
 ## Screen

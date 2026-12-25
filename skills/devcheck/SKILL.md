@@ -1,13 +1,13 @@
 ---
 name: devcheck
 description: >
-  Use when doing the devcheck of someone else's ticket, the complete review
-  before QA (also called peer review) — "devcheck PROJ-123", "peer review
-  PROJ-123", "start the review", "validate the ticket before QA", "merge into
-  the QA branch", "review the PR before QA", or "what is the devcheck
-  process". Checks the implementation against the request, the impact on other
-  services, the commit convention and the quality gates, merges into the QA
-  branch, deploys the QA version and moves the ticket.
+  Use when doing the devcheck of someone else's ticket (PROJ-123, #9), the
+  complete review before QA (also called peer review) — "devcheck this
+  ticket", "peer review", "start the review", "validate the ticket before
+  QA", "merge into the QA branch", "review the PR before QA", or "what is
+  the devcheck process". Checks the implementation against the request, the
+  impact on other services, the commit convention and the quality gates,
+  merges into the QA branch, deploys the QA version and moves the ticket.
 ---
 
 # Devcheck
@@ -29,9 +29,9 @@ merge.
 1. Read the ticket and take the review, without asking:
    `<tracker> read <ref>`, then `<tracker> status <id> peer-review`
    (`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh`; contract in
-   `<skills>/dev-ticket/references/tracker.md`). When the Jira project has a
-   reviewer field, put the requester in it (`atlassianUserInfo`,
-   `editJiraIssue`). The `assignee` stays the code's author.
+   `<skills>/dev-ticket/references/tracker.md`). When the project has a
+   reviewer field, put the requester in it ("Writes with no operation" of the
+   contract). The `assignee` stays the code's author.
 2. Read and understand what the ticket asked, and find the **DevReport**
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
@@ -59,7 +59,7 @@ merge.
    blocks — the same one an automated reviewer can use: a review rule change
    goes there, not here. This step only adds what needs access the rubric
    does not have:
-   - **Spec**: with no `docs/specs/<TICKET>.md` on the branch, use the
+   - **Spec**: with no `docs/specs/<SLUG>.md` on the branch, use the
      trusted comment with `kind: spec`.
    - **Credentials**: at the root of the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
@@ -135,7 +135,7 @@ Only reached when steps 1–3 passed with no blocking finding.
     the dependents' QA branch — **never** on the ticket's original branch.
 - Commit and push those changes directly on the QA branch.
 - A worktree the review creates (e.g. `--detach` on the QA branch for the
-  merge) carries the ticket key in its folder name (`<repo>-<TICKET>-qa`):
+  merge) carries the `slug` in its folder name (`<repo>-<SLUG>-qa`):
   that is how Step 5's cleanup finds it. `<repo>` is the folder name of the
   main clone.
 
@@ -197,7 +197,7 @@ or the report says why it does not.
 - A human-review ticket: the report says the flag, its default value and who
   approved each PR.
 - In both cases, last, remove the ticket worktrees:
-  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <TICKET> <clone of each repository>`.
+  `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
@@ -231,11 +231,11 @@ interface for two hosts:
 ### Usage
 
 ```bash
-bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/PROJ-224   # Step 1.3
+bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/<SLUG>     # Step 1.3
 bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
 bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/PROJ-300 --destination develop \
-  --title "feat: PROJ-300 description" --description "PR details"
+bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination develop \
+  --title "<title, per git-conventions>" --description "PR details"
 bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
 bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
 ```

@@ -1,10 +1,10 @@
 ---
 name: plan-ticket
 description: >
-  Use when a Jira ticket has an approved spec and no implementation plan yet,
-  when the implementation got stuck on a task (⛔) and the plan must be
-  redone, or when the ticket came back from self-review, devcheck or QA
-  with blockers to fix.
+  Use when a ticket (PROJ-123, #9) has an approved spec and no
+  implementation plan yet, when the implementation got stuck on a task (⛔)
+  and the plan must be redone, or when the ticket came back from
+  self-review, devcheck or QA with blockers to fix.
 ---
 
 # Ticket implementation plan
@@ -90,7 +90,7 @@ three passes: **requirements** (every AC covered, nothing outside the spec),
 
 A `## Plan` section in the same `.handoff.local.md` as `## Spec` (the
 ticket's main repository, not the worktree). It is working state: it does
-not go to Jira nor to `docs/specs/`. Show the developer a 3-5 line summary
+not go to the ticket nor to `docs/specs/`. Show the developer a 3-5 line summary
 and go on to `implement-ticket`, without waiting for approval.
 
 ## Replan and fix
@@ -112,12 +112,12 @@ and go on to `implement-ticket`, without waiting for approval.
 ## Template
 
 ```markdown
-## Plan — PROJ-123
+## Plan — <KEY>
 Spec: <source> · Updated on: YYYY-MM-DD
 
 | Repository | Branch | Base | Baseline | Done when |
 |---|---|---|---|---|
-| billing-api | feature/PROJ-123 | develop | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
+| billing-api | feature/<SLUG> | develop | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
 
 ### Assumptions
 | # | Assumption | Basis | How to validate | Status |
