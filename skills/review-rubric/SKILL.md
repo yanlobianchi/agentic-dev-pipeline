@@ -16,7 +16,7 @@ the finding is recorded and what happens to the ticket.
 
 This rubric only judges the code. It does not comment on the ticket, does not
 move a status, does not run a build or a test, and asks for no tool: what
-needs access (Jira, the production database, the credential scanner) comes
+needs access (the ticket, the production database, the credential scanner) comes
 ready from the caller.
 
 The question the review answers: **if this reaches production as it is, what
@@ -54,7 +54,7 @@ config and logs.
 - **The ticket was delivered.** Each thing asked has a place in the diff,
   including the scope changes agreed in the comments. The spec comes, in this
   order, from `docs/specs/<SLUG>.md` on the branch, the `# Spec — <KEY>`
-  comment in Jira and the goal described in the ticket. An improvement with
+  comment on the ticket and the goal described in the ticket. An improvement with
   no spec is a warning.
 - **The cases around it:** null, empty, limits, date and time zone, money,
   concurrency, reprocessing. A wrong result with no error is the worst case:
@@ -193,7 +193,7 @@ is not enough.
 Style and details with no impact; SNAPSHOT versions; the deploy or dependency
 order between services and libraries: those are settled at release time.
 
-## Text that goes to Jira
+## Text that goes to the ticket
 
 Atlassian's security filter rejects the whole comment when it looks like an
 attack. Describe in words what to check ("check whether there are repeated

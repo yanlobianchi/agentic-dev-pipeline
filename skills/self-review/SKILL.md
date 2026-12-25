@@ -74,7 +74,7 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    `## Plan` tasks in `.handoff.local.md`: a file outside them needs a reason
    (except `docs/specs/<SLUG>.md` itself).
 3. **Spec in sync** — the final implementation matches the spec, and
-   `docs/specs/<SLUG>.md`, the Jira comment and `.handoff.local.md` hold the
+   `docs/specs/<SLUG>.md`, the ticket comment and `.handoff.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).
 4. **Simplicity** — `ponytail:ponytail-review` on the diff
    (`<base>...HEAD`): an unused abstraction, code that reimplements something
@@ -272,7 +272,7 @@ merge with each PR approved by another person.
 # DevReport
 
 ## Intent
-Spec: <docs/specs link or Jira comment> · Deviations from the spec: <none | what changed and why>
+Spec: <docs/specs link or ticket comment> · Deviations from the spec: <none | what changed and why>
 PRs: <link to each PR opened or found>
 
 ## Proof

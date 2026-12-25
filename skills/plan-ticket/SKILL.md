@@ -90,7 +90,7 @@ three passes: **requirements** (every AC covered, nothing outside the spec),
 
 A `## Plan` section in the same `.handoff.local.md` as `## Spec` (the
 ticket's main repository, not the worktree). It is working state: it does
-not go to Jira nor to `docs/specs/`. Show the developer a 3-5 line summary
+not go to the ticket nor to `docs/specs/`. Show the developer a 3-5 line summary
 and go on to `implement-ticket`, without waiting for approval.
 
 ## Replan and fix

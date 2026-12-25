@@ -18,7 +18,7 @@ replace it with the absolute path.
 Every read and write of the ticket goes through
 `bash <skills>/dev-ticket/scripts/tracker.sh`, below `<tracker>`. Read
 `<skills>/dev-ticket/references/tracker.md` first: operations, stages, exit
-codes, and what to do in Jira with no credential.
+codes, and what to do with no credential.
 
 ## Read the state
 
@@ -77,10 +77,10 @@ later through `dev-ticket`.
 ## Go on
 
 After each station, read the state again and run the next row, without
-asking permission between stations. The stops are the empty Original
-Estimate when taking the ticket and the stations' own stops: the spec gate,
-a technology or architecture choice in the plan, the `self-review` questions
-(manual QA, human review, PR destination).
+asking permission between stations. The stops are the empty estimate when
+taking the ticket and the stations' own stops: the spec gate, a technology
+or architecture choice in the plan, the `self-review` questions (manual QA,
+human review, PR destination).
 
 Stop after a `self-review` with no blockers and tell the developer: the next
 step is the devcheck, done by another person.

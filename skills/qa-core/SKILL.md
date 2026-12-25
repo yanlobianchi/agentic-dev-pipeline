@@ -17,7 +17,7 @@ run with no LLM; call each one with `bash`. Settings come from
 
 ## Modes
 
-| Mode | How it starts | Jira writes |
+| Mode | How it starts | Ticket writes |
 |---|---|---|
 | Manual (default) | a person calls the QA skill | before a send-back and before publishing, show the comment and ask; taking the QA does not ask |
 | Automatic | the request has `--auto` (chat agent, CI queue) | comments and moves without asking |
@@ -186,7 +186,7 @@ stop.
    regression is limited to the flow and screens the fix touched, plus the
    latest script's "What must not have changed". The other TCs are "not run
    (lean retest)" in the report, one by one, and do not affect the verdict: no
-   failure is APPROVED, with the caveat of what was left out; the Jira comment
+   failure is APPROVED, with the caveat of what was left out; the comment
    says the retest was lean. On a ticket that did not come back from QA,
    `lean` is ignored and QA is full. Automatic mode has no lean retest.
 4. List the acceptance criteria of the description and link each one to a TC.
@@ -387,7 +387,7 @@ QA is shared: what you change, every team sees.
    italic caption that says what to look at (no `|thumbnail`, which becomes a
    200 px card).
 3. Manual: show the report and ask "Publish and move", "Adjust the report" or
-   "Do not touch Jira". Automatic: publish.
+   "Do not touch the ticket". Automatic: publish.
 4. `bash <skills>/qa-core/scripts/publish-report.sh <KEY> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.
    It attaches the screenshots, comments, fixes the image widths and moves:
    approved → Ready for Release; rejected → Ready for Dev; inconclusive stays

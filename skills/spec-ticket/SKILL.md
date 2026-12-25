@@ -70,8 +70,9 @@ ticket type, with a "Done when" that holds an executable command.
 - **Epic**: refine the whole solution like a complex improvement and end in
   **deliverables** — child tickets that reach production on their own, each
   with its own acceptance criteria, estimate, order and dependencies. Propose
-  the list; **create the children in Jira only with the developer's explicit
-  OK**, each with the approved estimate in Original Estimate. Each child goes
+  the list; **create the children only with the developer's explicit OK**
+  ("Writes with no operation" of the contract), each with the approved
+  estimate. Each child goes
   through `spec-ticket` later (lighter), starting from the epic spec.
 
 ## Step 3 — Write the spec
@@ -125,8 +126,7 @@ description; otherwise `.handoff.local.md`. The other destinations mirror it.
    comment.
 3. Epic description: read it, keep everything before the `Spec — <KEY>`
    heading intact and replace only the section from it on (or append it when
-   missing); save with `editJiraIssue`, or with
-   `gh issue edit <n> --repo <owner/repo> --body-file <file>` on GitHub. Never
+   missing); save it per "Writes with no operation" of the contract. Never
    delete the original text.
 4. `docs/specs/<SLUG>.md` (Improvement; Task with service code): on the
    ticket branch (`git-conventions`), commit
@@ -149,7 +149,7 @@ answer):
 
 ```markdown
 # Spec — <KEY> — <title>
-Type: Improvement · Jira: <link> · Updated on: YYYY-MM-DD
+Type: Improvement · Ticket: <link> · Updated on: YYYY-MM-DD
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
 ## Out of scope
@@ -167,7 +167,7 @@ Type: Improvement · Jira: <link> · Updated on: YYYY-MM-DD
 
 ```markdown
 # Spec — <KEY> — <title>
-Type: Bug · Jira: <link> · Updated on: YYYY-MM-DD
+Type: Bug · Ticket: <link> · Updated on: YYYY-MM-DD
 ## Symptom
 ## Reproduction         — minimal steps/data
 ## Root cause           — with evidence (file:line, log, trace, query)

@@ -29,7 +29,7 @@ Before "Before testing" of `qa-core`, run
 | Output | Do |
 |---|---|
 | `file=<path>` and the fields (exit 0) | read the whole file and follow it |
-| exit 1 (no profile for the project) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <PROJECT>". Automatic: stop with that reason, without writing to Jira |
+| exit 1 (no profile for the project) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <PROJECT>". Automatic: stop with that reason, without writing to the ticket |
 | `ERROR` (exit 3) | say the reason and stop |
 
 Profiles live in `QA_PROFILES_DIR` (default `profiles/` next to this skill;
@@ -46,7 +46,7 @@ sections:
 | Alternative environment (only with `alternative`) | 3 and 5 |
 | Modules by QA type (optional) | read only the module of the QA type, decided in step 2 |
 
-Frontmatter fields: `profile` (name), `projects` (Jira projects, space
+Frontmatter fields: `profile` (name), `projects` (project keys, space
 separated), `login` (`automatic` or `manual`), `environment`, `alternative`
 (an alternative QA environment; empty when there is none), `slots` and
 `chat-space`. The last two are for the automatic queue; `slots: 0` keeps the
@@ -84,7 +84,7 @@ profile out of it.
 
 - `login: automatic`: follow the profile's "Login and screen" section.
 - `login: manual` in automatic mode: nobody logs in. Stop with the reason
-  "manual login in the profile", without writing to Jira.
+  "manual login in the profile", without writing to the ticket.
 - `login: manual` in manual mode: the person logs in once in a
   `playwright-cli` window; the skill saves the session and goes on headless.
   1. `cd <scratchpad>` (`playwright-cli` writes its `.playwright-cli/` folder

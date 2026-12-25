@@ -29,9 +29,9 @@ merge.
 1. Read the ticket and take the review, without asking:
    `<tracker> read <ref>`, then `<tracker> status <id> peer-review`
    (`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh`; contract in
-   `<skills>/dev-ticket/references/tracker.md`). When the Jira project has a
-   reviewer field, put the requester in it (`atlassianUserInfo`,
-   `editJiraIssue`). The `assignee` stays the code's author.
+   `<skills>/dev-ticket/references/tracker.md`). When the project has a
+   reviewer field, put the requester in it ("Writes with no operation" of the
+   contract). The `assignee` stays the code's author.
 2. Read and understand what the ticket asked, and find the **DevReport**
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
@@ -235,7 +235,7 @@ bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch 
 bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
 bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
 bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination develop \
-  --title "feat: PROJ-300 description" --description "PR details"
+  --title "feat: <KEY> description" --description "PR details"
 bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
 bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
 ```

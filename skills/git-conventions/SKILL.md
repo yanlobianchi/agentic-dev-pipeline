@@ -25,9 +25,8 @@ differs.
 | `bugfix` | a bug fix outside the hotfix flow |
 | `refactor` | no change in behavior |
 
-- `TICKET` is the Jira key, `PROJECT-NUMBER`, always in capitals. For a GitHub
-  issue it is the number: `feature/9-short-slug` in the branch. In the
-  commit message, see "GitHub issue" below.
+- `<SLUG>` is the ticket key, `PROJECT-NUMBER`, always in capitals. For a
+  GitHub issue it is the number: `feature/9-short-slug`.
 - No ticket (rare, infrastructure only): a short descriptive slug instead,
   e.g. `hotfix/stuck-requests`.
 - The type is always the full word (`feature`, not `feat`), even when the
@@ -47,16 +46,16 @@ differs.
 
 ## Commit messages
 
-Conventional Commits, with the Jira key right after the type:
+Conventional Commits, with the ticket key right after the type. A GitHub issue
+has its own format, below.
 
 ```
 <type>[(scope)]: <KEY> <description in the imperative>
 ```
 
 ```
-feat: PROJ-224 add CSV export to the billing report
-fix: PROJ-160 keep the retry count after a restart
-ci: PROJ-826 run the quality gate on pull requests
+feat: <KEY> add CSV export to the billing report
+ci: <KEY> run the quality gate on pull requests
 ```
 
 | type | use |
@@ -71,7 +70,7 @@ ci: PROJ-826 run the quality gate on pull requests
 | `style` | formatting and lint, no logic |
 | `docs` | documentation |
 
-- The Jira key comes with no `#` and no parentheses, right after `type:`. The
+- The key comes with no `#` and no parentheses, right after `type:`. The
   scope in parentheses is a module or area (`fix(deps): ...`), not the key.
 - Description in the repository's language, lowercase, imperative, no final
   period.
@@ -110,7 +109,7 @@ recreated says so in a footer: its own line after an empty line, starting
 with the word in capitals and `:`.
 
 ```
-feat: PROJ-229 remove the organization guard
+feat: <KEY> remove the organization guard
 
 BREAKING CHANGE: remove the guard
 a user can no longer log in without an organization
@@ -143,7 +142,7 @@ old one, as a rolling update does for a few minutes.
 - a process that may have only one instance.
 
 ```
-fix: PROJ-123 change the billing topic consumer
+fix: change the billing topic consumer (#9)
 
 RECREATE: two versions cannot consume the topic at the same time
 ```
