@@ -89,7 +89,7 @@ Why: the same input always gives the same answer, the scripts are tested
 with fake binaries and no network, an automatic queue can call them without a
 model, and the skill text only says what to do with each output.
 
-Writes are guarded the same way: `DRY_RUN=1` turns every Jira write into a
+Writes are guarded the same way: `DRY_RUN=1` turns every ticket write into a
 `[dry-run]` line; a script that fails half-way says exactly what it already
 wrote, so it is never blindly re-run (no duplicated comments or
 attachments).

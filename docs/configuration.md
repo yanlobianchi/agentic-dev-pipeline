@@ -162,5 +162,5 @@ one per stack you use.
 ## Dry run
 
 `DRY_RUN=1 claude` (or the variable in a pod's environment) runs a whole QA
-session without writing to Jira: every write becomes a `[dry-run]` line on
+session without writing to the ticket: every write becomes a `[dry-run]` line on
 stderr and the report stays in a file.
