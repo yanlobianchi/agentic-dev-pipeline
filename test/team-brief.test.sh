@@ -15,7 +15,7 @@ cmd=$(awk '/^## 2\. /{f=1} f && /^```$/ {exit} p {print} f && /^```bash$/ {p=1}'
 brief() { # <type> <expected headings, one per line>
   local run=$cmd got
   run=${run//<spec>/$T/$1.md}; run=${run//<plan>/$T/plan.md}
-  run=${run//<temp>\/<TICKET>-<repository>.md/$T/brief.md}; run=${run//T(2|4)/T(1)}
+  run=${run//<temp>\/<SLUG>-<repository>.md/$T/brief.md}; run=${run//T(2|4)/T(1)}
   rm -f "$T/brief.md"; bash -c "$run"
   got=$(sed -nE 's/^##+ (.*)/\1/p' "$T/brief.md" | sed -E 's/ +—.*//')
   if [ "$got" = "$2" ] && grep -q '^- Verify:' "$T/brief.md"; then echo "ok   $1 brief"
