@@ -2,7 +2,7 @@
 name: ship-ticket
 description: >
   Use when a ticket (PROJ-123, #9) is in Ready for Release (ready to merge)
-  and its pull requests must go to the base branches — "ship it", "merge the
+  and its pull requests must go to the base branches — "ship the ticket", "merge the
   ticket's PRs", "release the library and bump the services", "drop the
   ticket's SNAPSHOT".
 ---

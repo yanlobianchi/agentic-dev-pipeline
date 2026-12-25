@@ -76,7 +76,7 @@ ci: <KEY> run the quality gate on pull requests
 | `style` | formatting and lint, no logic |
 | `docs` | documentation |
 
-- The key comes with no `#` and no parentheses, right after `type:`. The
+- This key comes with no `#` and no parentheses, right after `type:`. The
   scope in parentheses is a module or area (`fix(deps): ...`), not the key.
 - Description in the repository's language, lowercase, imperative, no final
   period.

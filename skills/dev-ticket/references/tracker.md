@@ -57,7 +57,7 @@ With no such transition, it exits with 1. On GitHub, `done` closes the issue, an
 | Write | Jira (MCP server) | GitHub |
 |---|---|---|
 | Description of an epic | `editJiraIssue` | `gh issue edit <n> --repo <owner/repo> --body-file <file>` |
-| Child ticket, with its estimate | `createJiraIssue`, then `editJiraIssue` as in `take` below | `gh issue create --repo <owner/repo>`, with `Part of #<epic>` in the body. Then `gh api repos/<owner/repo>/issues/<n>/labels -f 'labels[]=estimate:4h'`, which creates a missing label |
+| Child ticket, with its estimate | `createJiraIssue`, then `editJiraIssue` as in `take` below | `gh issue create --repo <owner/repo> --title <title> --body-file <file>`, with `Part of #<epic>` in the file. Then `gh api repos/<owner/repo>/issues/<n>/labels -f 'labels[]=estimate:4h'`, which creates a missing label |
 | Reviewer field, when the project has one | `atlassianUserInfo`, then `editJiraIssue` | none |
 
 ## Exit codes

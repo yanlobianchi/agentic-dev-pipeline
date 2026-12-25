@@ -235,7 +235,7 @@ bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch 
 bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
 bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
 bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination develop \
-  --title "feat: <KEY> description" --description "PR details"
+  --title "<title, per git-conventions>" --description "PR details"
 bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
 bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
 ```

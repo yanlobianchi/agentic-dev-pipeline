@@ -73,8 +73,8 @@ ticket type, with a "Done when" that holds an executable command.
   with its own acceptance criteria, estimate, order and dependencies. Propose
   the list; **create the children only with the developer's explicit OK**
   ("Writes with no operation" of the contract), each with the approved
-  estimate. Each child goes
-  through `spec-ticket` later (lighter), starting from the epic spec.
+  estimate. Each child goes through `spec-ticket` later (lighter), starting
+  from the epic spec.
 
 ## Step 3 — Write the spec
 

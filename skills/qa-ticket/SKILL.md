@@ -2,7 +2,7 @@
 name: qa-ticket
 description: >
   Use when a ticket (PROJ-123, #9) in Ready for QA or QA needs its QA, for
-  any team — "test this ticket in QA", "check the DevReport checklist" —
+  any team — "QA this ticket", "check the DevReport checklist" —
   including building test data, testing the screen, or choosing between
   local, database, API and the QA environment.
 ---

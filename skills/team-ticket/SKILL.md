@@ -43,7 +43,7 @@ Then delete from it what concerns only the other repositories. A contract shared
 One agent per repository, all in parallel, with the role agent of the table when the session has it. Name: `<role>-<SLUG>`, in lowercase. Each one starts with an empty context: it must not inherit this conversation, which holds the whole plan and is paid again by every agent. A start tool that copies the conversation by default has an option to turn the copy off: use it. Follow the tasks and their "Depends on" in the session's task list, when it has one. Prompt, in this form and nothing else:
 
 ```
-Ticket: <KEY>. Repository: <absolute path>.
+Ticket: <id of tracker.sh read>. Repository: <absolute path>.
 Read and follow: <skills>/team-ticket/teammate.md and <skills>/team-ticket/roles/<role>.md
 Brief: <absolute path>.
 Your tasks, in this order: <T..>. Dependencies: <T.. waits for T.. of <agent>, one per pair> | none.
