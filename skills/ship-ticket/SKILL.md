@@ -41,7 +41,7 @@ Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
    - For each service, `git grep -n '<SLUG>-SNAPSHOT\|-SNAPSHOT'` in
      `build.gradle`, `package.json`, `pom.xml` and `gradle.properties` of the
      branch lists the pending **bump**.
-4. PR approval only blocks when the DevReport says `Human review: required`.
+4. PR approval only blocks when the DevReport says `Human review: needed`.
    Then each PR needs an approval from someone who is not the author.
 
 Done when: there is a table repo → PR → destination → library/service →
