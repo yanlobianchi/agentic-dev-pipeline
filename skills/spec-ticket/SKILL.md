@@ -67,8 +67,12 @@ ticket type, with a "Done when" that holds an executable command.
      integration boundary (external service, message broker), never "just in
      case"; names and boundaries from the business domain, one context per
      service. With `mattpocock-skills`, also use `domain-modeling` and
-     `codebase-design`, with no `CONTEXT.md` or ADR in the repository without
-     the developer's OK.
+     `codebase-design`, with no `CONTEXT.md` in the repository without the
+     developer's OK. An ADR comes only from the item below.
+- **Any type, with a choice of architecture or technology** that is expensive
+  to reverse, or that other tickets must follow: before the options, read
+  `<skills>/spec-ticket/references/decision.md` (the decision that already
+  exists, the matrix, the ADR).
 - **Epic**: refine the whole solution like a complex improvement and end in
   **deliverables** — child tickets that reach production on their own, each
   with its own acceptance criteria, estimate, order and dependencies. Propose
@@ -157,7 +161,7 @@ Type: Improvement · Ticket: <link> · Updated on: YYYY-MM-DD
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
 ## Out of scope
-## Options considered   — complex/technical only: 2-3 options, pros/cons, design pattern (if any), developer decision
+## Options considered   — complex/technical only: 2-3 options, pros/cons, design pattern (if any), developer decision; with an ADR: only its path and the decision
 ## Design               — where it changes, approach, discarded alternative and why; why it does not reuse what exists
 ## Impact               — endpoints/events/database/libraries; BREAKING CHANGE/DOWNTIME/RECREATE?
                           Human review: yes | no (yes = large behavior change or customer impact;
