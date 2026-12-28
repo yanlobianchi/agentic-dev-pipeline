@@ -34,6 +34,7 @@ Before "Before testing" of `qa-core`, run
 |---|---|
 | `file=<path>` and the fields (exit 0) | read the whole file and follow it |
 | exit 1, or no `file=` (no team profile) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <project>". Automatic: stop with that reason, without writing to the ticket |
+| `qa=off` in every repository of the ticket | say that the project has no QA and stop |
 | `ERROR` (exit 3) | say the reason and stop |
 
 Profiles live in `QA_PROFILES_DIR` (default `profiles/` next to this skill;
@@ -54,8 +55,8 @@ Frontmatter fields: `profile` (name), `projects` (project keys and
 GitHub `owner/repo`, space separated), `login` (`automatic` or `manual`),
 `environment`, `alternative` (an alternative QA environment; empty when there
 is none), `slots` and `chat-space`. The last two are for the automatic queue;
-`slots: 0` keeps the profile out of it. The branch fields, `qa` and the section `## Domain rules`
-are in "Profile" of `git-conventions`.
+`slots: 0` keeps the profile out of it. The branch fields, `qa` and the
+section `## Domain rules` are in "Profile" of `git-conventions`.
 
 ## Never
 

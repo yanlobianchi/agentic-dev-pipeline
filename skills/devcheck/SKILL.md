@@ -180,7 +180,7 @@ or the report says why it does not.
     merge into the QA branch (Step 4) is still required — it puts the change
     in the version.
   - **No `**Manual QA:**` line** → treat it as needed.
-  - If during the review you find the ticket **needs** manual QA although the
+  - With QA on, if during the review you find the ticket **needs** manual QA although the
     developer marked "not needed" (an impact the tests do not cover, a change
     bigger than the DevReport suggests), explain why in the report and send it
     back to **Ready for Dev**, asking for the DevReport QA section with

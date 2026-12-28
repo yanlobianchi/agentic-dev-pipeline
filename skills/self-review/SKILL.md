@@ -170,8 +170,8 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
   with what must be fixed before the next self-review. The ticket status does
   not change. Next: `plan-ticket`, fix mode.
 
-- **No blockers**: first ask the developer whether the ticket needs **manual
-  QA** and **human review** (see the decisions below). Then open the PRs
+- **No blockers**: first decide with the developer **manual QA** and **human
+  review** (see the decisions below). Then open the PRs
   (below) and post a comment identified as the **DevReport** — the PR
   contract (template below), as markdown, with
   `bash <skills>/dev-ticket/scripts/tracker.sh comment <id> <file>`. Whoever cannot fill in Intent and
@@ -232,7 +232,7 @@ DevReport.
 `qa: off` in every repository of the ticket (`git-conventions`, "Profile") →
 do not ask: write `**Manual QA:** not needed — qa: off in the profile`.
 
-Before posting the DevReport, ask the developer, with the session's question
+Otherwise, before posting the DevReport, ask the developer, with the session's question
 tool when it has one, whether the ticket needs manual QA. The decision is
 theirs, but recommend based on what the earlier steps saw:
 

@@ -207,7 +207,7 @@ and devcheck does not report its absence there.
    commit and push the branch again (`--force-with-lease`, only on the ticket
    branch).
 2. Say in one line which footers the commits have and why.
-3. `bash <skills>/git-conventions/scripts/release-footer.sh [--base <ref>]`
+3. `bash <skills>/git-conventions/scripts/release-footer.sh --base origin/<PR destination>`
    (`--dry-run` prints the message first). It needs a clean tree and a branch
    with an upstream (push the branch first), and makes an empty commit:
    `[skip ci] RELEASE_FOOTERS_CONFIRMED: reviewed by <name> (<email>) on <branch>@<upstream>`,

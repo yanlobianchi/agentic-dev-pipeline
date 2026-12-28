@@ -136,6 +136,7 @@ refuse "a command as a branch" 'base-branch' '---\nbase-branch: main;id\n---\n'
 refuse "an option as a branch" 'base-branch' '---\nbase-branch: --force\n---\n'
 refuse "a branch that git refuses" 'qa-branch' '---\nqa-branch: qa..x\n---\n'
 refuse "a field two times" 'qa' '---\nqa: on\nqa: off\n---\n'
+refuse "a qa with an = at the end" 'qa' '---\nqa: off=\n---\n'
 refuse "no frontmatter" 'frontmatter' 'qa: off\n'
 rm "$C/$REPO_FILE"
 

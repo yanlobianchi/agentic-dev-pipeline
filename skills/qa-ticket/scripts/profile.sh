@@ -46,8 +46,9 @@ block() { echo "file=$1"; frontmatter "$1" | fields; }
 
 # The branch names go into the commands of the stations: only a plain name passes.
 check() { # check <file>, key=value on stdin
-  local k v
-  while IFS='=' read -r k v; do
+  local line k v
+  while read -r line; do
+    k=${line%%=*} v=${line#*=}   # not IFS='=': read drops an "=" at the end
     [ -n "$v" ] || continue
     case "$k" in
       qa) [[ "$v" =~ ^(on|off)$ ]] ;;
