@@ -179,6 +179,8 @@ s 'a normal rule' acme/app; check "scan of the text of another project needs the
 echo 'Zeta Health' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
 s 'see acme/app#9' acme/app; check "scan refuses the name of the project" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'
 for x in 'the acme module' 'ticket ZETACARE-123' 'class AcmeApp'; do s "$x" acme/app "$T/raw.md"; check "scan refuses the owner, a ticket and the name with no space: $x" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'; done
+for x in 'the parcel-tracker app' 'a ParcelTracker class'; do s "$x" acme/parcel-tracker; check "scan refuses a repository name of two words alone: $x" '[ $rc = 1 ]'; done
+s 'the app starts' acme/app; check "a repository name of one word alone is ordinary text" '[ $rc = 0 ]'
 s 'the zeta
 health case' acme/app; check "scan finds a term in two lines" '[ $rc = 1 ]'
 s 'token:

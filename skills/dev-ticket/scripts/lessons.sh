@@ -6,8 +6,8 @@
 #        lessons.sh list                                 prints each lesson of the standard input as JSON, with an id
 #        lessons.sh scan [<owner/repo> [<lessons>]]      checks any text in the standard input, and prints the rules that it breaks
 # scan with the name of a project: the text leaves that project. So the local list is necessary, and the name, its owner, the tickets in the
-# headings of <lessons> and 6 words in sequence of the file
-# <lessons> are refused. The file is the raw text, so a lesson that check refuses counts too.
+# headings of <lessons> and 6 words in sequence of the file <lessons> are refused. The file is the raw text, so a lesson that check refuses counts too.
+# The repository alone is a term only when its name has two words: one word, such as app or billing, is ordinary text.
 # <ticket.json> is the output of tracker.sh read: the lessons come from its trusted comments and from each <text>.
 # commit and pr check each lesson first: a refused one never enters the file. A message names the rule, never the value.
 # Exit: 0 done, or no lesson · 1 a lesson was refused · 2 wrong use · 3 a setting, git or the git host failed
@@ -144,7 +144,7 @@ case "$cmd" in
     SCAN='[]'
     if [ $# -ge 1 ]; then
       [ "$TERMS" != '[]' ] || die 3 "set LESSONS_DENYLIST (docs/configuration.md): with no list, nobody checks the names, and this text leaves $1"
-      TERMS=$(jq -c --arg t "$1" '. + [$t, ($t | split("/")[0])]' <<<"$TERMS")
+      TERMS=$(jq -c --arg t "$1" '. + [$t, ($t | split("/") | .[0], (.[1] // "" | select(test("[-_.]"))))]' <<<"$TERMS")
       [ $# = 1 ] || TERMS=$(jq -c --rawfile l "$2" '. + [$l | split("\n")[] | scan("^#+ +Lessons .*— *(\\S+)")[]] | unique' <<<"$TERMS") || die 2 "no such file: $2"
       [ $# = 1 ] || SCAN=$(jq -Rsc '[.]' "$2") || die 2 "no such file: $2"
     fi
