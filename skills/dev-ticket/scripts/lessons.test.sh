@@ -11,6 +11,7 @@ if [ $# = 0 ]; then   # the two halves are independent: run them at the same tim
   [ $ra$rb = 00 ] && { echo "all passed"; exit 0; } || { echo "FAIL"; exit 1; }
 fi
 T="$(mktemp -d)"; trap 'rm -rf "${T:?}"' EXIT
+. "$DIR/../../../test/fake-home.sh"
 export HOME="$T" PIPELINE_CONFIG=/dev/null GIT_CONFIG_NOSYSTEM=1
 unset LESSONS_DENYLIST GIT_HOST GIT_HOST_OWNER
 git config --global user.name t; git config --global user.email t@t; git config --global init.defaultBranch main

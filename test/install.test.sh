@@ -3,6 +3,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
+. "$ROOT/test/fake-home.sh"
 export HOME="$T" CLAUDE_HOME="$T/.claude" PIPELINE_CONFIG_DIR="$T/cfg"
 fails=0
 check() { if (eval "$2"); then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
