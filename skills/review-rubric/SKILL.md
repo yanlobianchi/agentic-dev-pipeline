@@ -79,14 +79,12 @@ config and logs.
   what changed and who consumes it. A removed or renamed field, a changed
   type, a moved route or a new required field, with nothing agreed on the
   ticket, breaks whoever is on the other side.
-- **Credentials.** Open each candidate the credential scanner lists (in the
-  PR and in each commit of the branch). An environment variable, a vault, a
-  value encrypted with a key outside the repository, a local test database
-  credential and an obvious placeholder are fine. A literal production value
-  is a security finding, even if a later commit removed it, because it stays
-  in the history; from another environment, a warning. A file restricted by
-  `.aiignore` goes to human review (`not_assessable`), without reading its
-  content. Never write the value: say its type and where it is.
+- **Credentials.** The credential scanner lists candidates (in the PR and in
+  each commit of the branch) → read `references/security.md`, next to this
+  file, and open each candidate. A literal production value is a security
+  finding, even if a later commit removed it, because it stays in the history;
+  from another environment, a warning. Do not read a file that `.aiignore`
+  restricts. Never write the value: say its type and where it is.
 - **Complexity.** A linear search (`find`, `contains`, `any` on a `List`)
   inside a loop over data that grows with it (items of a batch, lines of a
   file) is a hidden quadratic; the fix is a `Map`/`Set` built before the

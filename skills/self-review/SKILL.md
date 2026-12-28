@@ -83,24 +83,16 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` lists
-   candidates in the added lines of the diff and of the branch history (a
-   secret added and then removed is still published by the push). Read each
-   one. A `restricted <file>` line is a changed `.aiignore` file: the agent
-   does not read it; the developer checks it and says so in the DevReport
-   (Reviewer focus). Accepted forms: `${VAR}`, `System.getenv`, a vault, a
-   Kubernetes Secret, a value encrypted with a key outside the repository, the
-   conventional credential of a local test database (H2, Testcontainers,
-   docker-compose), an obvious placeholder. Still a finding: a literal
-   fallback (`${X:password}`, `getenv('X') ?: 'password'`), Base64 or other
-   obfuscation, a URL with `user:password@`, a literal `Authorization` header,
-   JAAS with `password=`, a private key. A finding is a blocker; a secret only
-   in the history needs a history rewrite (a destructive action): ask the
-   developer first.
+   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>`. It prints a
+   line → read `<skills>/review-rubric/references/security.md` and judge each
+   one. A finding is a blocker.
 
 With no spec, only items 1, 4 and 5 apply.
 
 ## Step 3 — Quality gates
+
+The ticket changes a library and a service that uses it → read
+`<skills>/self-review/references/library-snapshot.md`.
 
 For each service or repository of the ticket, run what its `CLAUDE.md` and
 `AGENTS.md`, whichever exist, and CI define:
@@ -130,34 +122,6 @@ pre-existing or incidental (a date-sensitive test that breaks by calendar
 coincidence). Report both, clearly separating what belongs to this ticket. A
 failure already in the plan's "Baseline" (recorded by `implement-ticket`) is
 pre-existing.
-
-### Ticket that changes a library and the service that uses it (snapshot)
-
-The service is tested and goes to its PR with the library built from the
-ticket branch, published as a snapshot. Do not wait for the library merge.
-
-1. In the library, on the ticket branch with everything committed, publish the
-   snapshot with the command from its `CLAUDE.md` or `AGENTS.md` (e.g.
-   `./gradlew publish` or `uploadArchives`; for npm, the library's snapshot
-   script). Read the version it publishes first
-   (`./gradlew -q properties | grep ^version`): versioning plugins often
-   derive it from the branch and ignore `-Pversion`.
-2. Check what reached the registry through its search API (for Nexus:
-   `GET /service/rest/v1/search/assets?repository=<snapshots>&name=<artifact>&maven.baseVersion=<version>`).
-   A registry directory listing always answers 200 and proves nothing.
-3. In the service, change the version in the build file and run Step 3 with
-   `--refresh-dependencies` (otherwise Gradle uses the cached jar).
-4. If publishing fails with **500 on `maven-metadata.xml`**, the jar and the
-   pom may still be uploaded while `-SNAPSHOT` does not resolve. Use the
-   timestamped version of the published jar in the service
-   (`<version without -SNAPSHOT>-<yyyyMMdd.HHmmss>-<n>`, from the jar name in
-   the search of item 2) and comment in the build file why it is there.
-   Publishing again only creates another timestamp. With no snapshot command
-   or no registry credential, it is missing infrastructure: tell the
-   developer what is missing.
-5. In the DevReport (Risk), say the service is on the snapshot and that the
-   library's final version (from its merge) enters the service before the
-   service's own merge.
 
 ## Step 4 — Result
 
