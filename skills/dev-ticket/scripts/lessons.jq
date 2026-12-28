@@ -1,7 +1,7 @@
 # Reads the sections "Lessons (v1)" of a text (markdown or Jira wiki markup) and checks them. Contract: ../references/lessons.md.
 # Usage: jq -Rs --argjson terms '["<term of the local list>"]' -f lessons.jq < text
 # Output: [{level, problems: [..], lessons: [{head, station, trigger, context, symptom, decision, evidence, problems: [..]}]}]
-# With --argjson scan '[<text of a lesson>, ..]': checks any text, and gives only the names of the rules. null: the sections, as above.
+# With a list of texts in $scan[0] (a slurped file): checks any text, and gives only the names of the rules. null: the sections, as above.
 # A problem names the rule and never has the value: the output can go to a log.
 def fields: ["context", "symptom", "decision", "evidence"];
 def title: .[:1] as $c | ($c | ascii_upcase) + .[1:];
@@ -24,13 +24,13 @@ def leaks:
     (if $t | test("/(home|Users)/[^/\\s]|[A-Za-z]:\\\\+Users\\\\") then "home path" else empty end),
     (if $t | test("[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|[0-9]{11,}") or ($t | cnpj or phone) then "personal number" else empty end),
     (ascii_downcase as $raw | " \(words) " as $v | if any($terms[]; ascii_downcase as $x | (words | gsub("^ | $"; "")) as $n
-        | if ($n | length) < 2 then $raw | contains($x) else $v | test(if ($n | length) < 4 then " \($n) " else $n end; "i") end) then "local list" else empty end) ];
-# scan: each line alone, and the whole text for what can break in two lines: a name, or 6 words in sequence of a lesson
+        | if ($n | length) < 2 then $raw | contains($x) else ($n | gsub(" "; "")) as $one   # a name with no space, as in a class
+          | ($v | test(if ($n | length) < 4 then " \($n) " else $n end; "i")) or (($one | length) > 5 and ($v | contains($one))) end) then "local list" else empty end) ];
+# scan: gsub is slow in a long text, so the lessons go line by line. The text: each line alone, and the whole text for what can break in two lines: a name, or 6 words in sequence of a lesson
 def scan:
-  (" \(words) ") as $t
+  (words | split(" ") | map(select(. != ""))) as $w | ([$scan[0][] | " \(split("\n") | map(words | split(" ")[] | select(. != "")) | join(" ")) "]) as $lessons
   | [ (split("\n")[] | leaks[]), (leaks[] | select(. == "local list")),
-      (if any($scan[]; (words | split(" ") | map(select(. != ""))) as $w | any(range(($w | length) - 5); . as $i | $t | contains(" \($w[$i:$i + 6] | join(" ")) ")))
-       then "text of a lesson" else empty end) ] | unique;
+      (if any(range(($w | length) - 5); " \($w[.:. + 6] | join(" ")) " as $six | any($lessons[]; contains($six))) then "text of a lesson" else empty end) ] | unique;
 def verify:
   (.head | split("·") | map(gsub("^\\s+|\\s+$"; ""))) as $h
   | .station = ($h[0] // "") | .trigger = ($h[1] // "")
@@ -53,7 +53,7 @@ def code($open):
     else reduce (gsub("`[^`]*`"; "") | [match("(?<!\\\\)\\{(noformat|code)(:[^}]*)?\\}"; "g").captures[0].string][]) as $tag ($open;
       if . == null then $tag elif . == $tag then null else . end) end;
 
-gsub("\r"; "") | if $scan then scan else split("\n")
+gsub("\r"; "") | if $scan[0] then scan else split("\n")
 | reduce .[] as $line ({code: null, hidden: false, open: false, wiki: false, blank: false, sections: []};
     .code as $was | .code = ($line | code($was))
     | if .code != $was or .code then

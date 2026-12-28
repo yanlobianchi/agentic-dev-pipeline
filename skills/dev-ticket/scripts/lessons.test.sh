@@ -152,6 +152,7 @@ leak 'local list' 'first name co'
 leak 'local list' 'Acme-Health'
 leak 'local list' '**Acme** Health'
 leak 'local list' 'acm_api'
+leak 'local list' 'the AcmeHealthClient class'
 leak 'local list' 'zeta+co'
 c "$(section "$(lesson 'qa · escaped' 'an acmatic word')")"; check "a short term matches only a whole word; with a list there is no warning" '[ $rc = 0 ] && [ ! -s "$T/err" ]'
 c "$(section "$(lesson 'qa · escaped' "a b" 'Acme
@@ -169,12 +170,15 @@ section "$(lesson 'qa · escaped' '**One**   case.')" > "$T/again.md"; l list < 
 section "$(lesson 'qa · escaped' 'password: hunter2x'; lesson)" > "$T/mix.md"; l list < "$T/mix.md"
 check "list leaves out a refused lesson, and says so with no value" '[ $rc = 1 ] && [ "$(wc -l < "$T/out")" = 1 ] && grep -q credential "$T/err" && ! grep -q hunter2x "$T/out" "$T/err"'
 s() { printf '%s\n' "$1" > "$T/text"; shift; l scan "$@" < "$T/text"; }
-lesson 'qa · escaped' 'the merge closed the issue before the QA of the team' > "$T/raw.md"
+{ printf '# Lessons (v1) — ZETACARE-123\n\n'; lesson 'qa · escaped' 'the merge closed the issue before the QA of the team'; } > "$T/raw.md"
+for ((i = 1; i <= 150; i++)); do lesson 'qa · escaped' "case $i $(printf 'word%.0s ' {1..50})" "$(printf 'more%.0s ' {1..55})" "$(printf 'text%.0s ' {1..55})" "$(printf 'long%.0s ' {1..55})"; done > "$T/lines"; { echo '# Lessons (v1) — a/b#1'; cat "$T/lines"; } > "$T/long.md"
+l list < "$T/long.md"; check "list reads a log that is bigger than one argument can be" '[ $rc = 0 ] && [ "$(wc -c < "$T/long.md")" -gt 131072 ] && [ "$(wc -l < "$T/out")" = 150 ]'
 s 'a normal rule'; check "scan accepts normal text" '[ $rc = 0 ] && [ ! -s "$T/out" ]'
 s 'write to maria@example.com'; check "scan refuses the values that check refuses, and does not print them" '[ $rc = 1 ] && [ "$(cat "$T/out")" = e-mail ] && ! grep -q maria "$T/out" "$T/err"'
 s 'a normal rule' acme/app; check "scan of the text of another project needs the local list" '[ $rc = 3 ] && grep -q LESSONS_DENYLIST "$T/err"'
 echo 'Zeta Health' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
 s 'see acme/app#9' acme/app; check "scan refuses the name of the project" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'
+for x in 'the acme module' 'ticket ZETACARE-123' 'class AcmeApp'; do s "$x" acme/app "$T/raw.md"; check "scan refuses the owner, a ticket and the name with no space: $x" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'; done
 s 'the zeta
 health case' acme/app; check "scan finds a term in two lines" '[ $rc = 1 ]'
 s 'token:
@@ -183,6 +187,7 @@ s 'A **merge** closed the
 issue, before noon' acme/app "$T/raw.md"; check "five words in sequence of a lesson are accepted" '[ $rc = 0 ]'
 s 'Now: the merge closed the
 issue - before it' acme/app "$T/raw.md"; check "six words in sequence of a lesson are refused, also in two lines" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "text of a lesson" ]'
+l scan acme/app "$T/long.md" < "$T/raw.md"; check "scan compares with a long log" '[ $rc -le 1 ]'
 unset LESSONS_DENYLIST
 
 else

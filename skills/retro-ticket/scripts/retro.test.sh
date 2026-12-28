@@ -103,7 +103,8 @@ begin; V=maria@example.com RULE=e-mail; one; echo "++ $V" > "$W/docs/new.md"; o;
 begin; one; printf '\0\1' > "$W/docs/a.bin"; o; refused "a binary file" "binary"
 begin; one; echo maria@example.com > "$W/docs/não.md"; o; refused "a file name with other characters, which git quotes" "file name"
 begin; one; echo maria@example.com > "$W/docs/[x].md"; o; refused "a file name that is a pattern" "file name"
-begin; one 'a rule'; sed -i 's|^#!/bin/sh|&\necho "maria@""example.com" > docs/made-by-the-tests.md; echo "maria@""example.com" >> skills/x/SKILL.md|' "$W/test/run-all.sh"; o
+begin; one 'a rule'; sed -i 's|^#!/bin/sh|&\necho "maria@""example.com" > docs/made-by-the-tests.md; echo "maria@""example.com" >> skills/x/SKILL.md|' "$W/test/run-all.sh"; touch "$W/test/a.test.sh"; echo x > "$W/test/a.test.sh"
+echo "$(ids | sed -n 1p) changed skills/x/SKILL.md" > "$T/outcomes"; echo "$(ids | sed -n 2p) changed test/run-all.sh" >> "$T/outcomes"; echo '- **Proof:** `test/run-all.sh` · test: a.test.sh fails before' >> "$T/pr.md"; o
 check "what the tests write after the leak check is not published" '[ $rc = 0 ] && ! git -C "$T/r/me/kit.git" log -p "$(cat "$PRS.head")" | grep -q "^+maria@"'
 begin; git checkout -q -f main; { printf '# Lessons (v1) — acme/app#9\n\n'; lesson 'password: hunter2x and the clinic closes its day at nine in the evening'; } > docs/lessons/9.md; git add -A; git commit -qm bad; git push -q
 one 'say that the clinic closes its day at nine'; o; refused "the words of a lesson that the check refused" "text of a lesson"
@@ -130,6 +131,11 @@ begin; one; printf '\n0123456789ab covered\n' >> "$T/outcomes"; o; refused "an i
 begin; one; printf '\n%s project\n' "$(ids | sed -n 2p)" >> "$T/outcomes"; o; refused "the same lesson two times" "two times"
 begin; one; sed -i 's/covered/maybe/' "$T/outcomes"; o; refused "an unknown outcome" "unknown outcome"
 begin; one; : > "$T/outcomes"; o; refused "a retro with no outcome" "no outcome"
+begin; one; echo x >> "$W/test/run-all.sh"; o; refused "a change of the gate itself with no outcome" "test/run-all.sh"
+begin; one; V=maria@example.com; echo "$V" > "$W/docs/a.md"; git -C "$W" add -A; git -C "$W" commit -qm one; rm "$W/docs/a.md"; git -C "$W" add -A; git -C "$W" commit -qm two; o
+check "a commit of the agent does not go to the branch, with what it had" '[ $rc = 0 ] && [ "$(git -C "$T/r/me/kit.git" rev-list --count "main..$(cat "$PRS.head")")" = 1 ] && ! git -C "$T/r/me/kit.git" log -p "$(cat "$PRS.head")" | grep -q "^+maria@"'
+begin; one; git -C "$W" checkout -q -b mine; o; check "open does not accept a worktree with a branch" '[ $rc = 2 ] && nothing'
+begin; one; W=$T/kit; git -C "$W" checkout -q --detach; o; check "open does not accept the clone with no branch" '[ $rc = 2 ] && nothing'
 begin; one; W=$T/kit; o; check "open does not accept the clone in the place of the worktree" '[ $rc = 2 ] && nothing && kit'
 r; check "no operation: the usage" '[ $rc = 2 ] && grep -q "^usage" "$T/err"'
 fi

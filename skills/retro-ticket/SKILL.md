@@ -41,8 +41,9 @@ must prevent the case, not only of the station that found it.
 | A script can decide it | `changed`: the script, with a test that fails first. No new text |
 | Judgment is necessary | `changed`: the smallest text, in one place |
 
-Three changed files at most, and tests and docs do not count. Start with the case that
-occurred most; the others stay pending, with no outcome.
+Three changed files at most; `*.test.sh` and docs do not count. Start with
+the case that occurred most. The others stay pending, with no outcome. All of
+them stay pending → no PR: `git -C <worktree> worktree remove --force .`
 
 ## 3. Prove each change
 
@@ -64,6 +65,8 @@ Read each answer yourself. No way to run an agent with no context → do not
 change a text: leave the lesson pending and tell the developer.
 
 ## 4. Open the PR
+
+Keep the two files below outside the worktree and the project.
 
 1. `<outcomes>`, a file with one line for each lesson that you decided:
    `<id> changed <file>`, or `<id> covered` (also `project`,

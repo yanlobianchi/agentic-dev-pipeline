@@ -28,7 +28,7 @@ static "the skills have 140000 bytes at most" 'n=$(cat skills/*/SKILL.md | wc -c
 static "the lessons of this repository are valid" '
   ok=1; for f in docs/lessons/*.md; do [ ! -e "$f" ] || bash skills/dev-ticket/scripts/lessons.sh check "$f" 2> /dev/null || ok=0; done; [ $ok = 1 ]'
 static "a test that replaces HOME sources test/fake-home.sh" '
-  ! grep -rlE --include="*.test.sh" "export .*\bHOME=" skills adapters test | xargs grep -LE "^\. .*test/fake-home\.sh" | grep .'
+  ! grep -rlE --include="*.test.sh" "(^|[^_A-Z])HOME=" skills adapters test | xargs grep -LE "^\. .*test/fake-home\.sh" | grep .'
 static "scripts are executable" '! find skills adapters -name "*.sh" ! -perm -u+x | grep .'
 if command -v shellcheck > /dev/null; then
   static "shellcheck (errors)" 'find skills adapters test install.sh -name "*.sh" -print0 | xargs -0 shellcheck -S error'

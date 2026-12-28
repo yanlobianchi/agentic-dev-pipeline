@@ -3,6 +3,7 @@
 # Usage: bash skills/qa-core/scripts/jira.test.sh   → OK or FAIL (n)
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+. "$DIR/../../../test/fake-home.sh"
 T="$(mktemp -d)"; trap 'rm -rf "${T:?}"' EXIT
 mkdir -p "$T/bin"; cp "$DIR/fake-curl.sh" "$T/bin/curl"; chmod +x "$T/bin/curl"
 export CALLS="$T/calls" TICKET_JSON="$T/ticket.json" PIPELINE_CONFIG=/dev/null JIRA_QA_FIELD=customfield_10060
