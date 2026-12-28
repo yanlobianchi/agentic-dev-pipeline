@@ -49,18 +49,18 @@ status is saved there. It follows the plan to the letter, task by task, and
    check `git diff --cached`; message per `git-conventions`; no `--no-verify`.
 6. **Push** the ticket branch, after
    `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<plan base>`
-   with no finding (exit 0, or each candidate read and accepted per
-   `<skills>/review-rubric/references/security.md`). A green test
-   means commit and push: the worktree may disappear, and the release-footer
-   commit needs an upstream.
+   with no finding (exit 0, or each candidate read and accepted as a safe
+   form: read `<skills>/review-rubric/references/security.md` first). A green
+   test means commit and push: the worktree may disappear, and the
+   release-footer commit needs an upstream.
 7. Write the Evidence in the task (command, output read, hash) and mark ✅.
 
 An assumption-validation task: run its Verify, write the result in the
 Evidence and in the assumption Status. Confirmed → ✅; fallen → "Stuck".
 
-A ticket with a library and a service: the service task publishes the
-library snapshot per `<skills>/self-review/references/library-snapshot.md`,
-without asking. Only a snapshot, never a release.
+A ticket with a library and a service: the service task publishes the library
+snapshot, without asking. Only a snapshot, never a release. Before you publish,
+and when it fails, read `<skills>/self-review/references/library-snapshot.md`.
 
 ## Stuck
 

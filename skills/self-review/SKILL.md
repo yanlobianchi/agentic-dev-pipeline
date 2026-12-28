@@ -121,9 +121,8 @@ coincidence). Report both, clearly separating what belongs to this ticket. A
 failure already in the plan's "Baseline" (recorded by `implement-ticket`) is
 pre-existing.
 
-**The ticket changes a library and the service that uses it** → before the
-gates of the service, follow
-`<skills>/self-review/references/library-snapshot.md`.
+**The ticket changes a library and the service that uses it** → first
+read `<skills>/self-review/references/library-snapshot.md`.
 
 ## Step 4 — Result
 
