@@ -47,11 +47,12 @@ It prints the title and the status of each ADR. Nothing printed: there is no ADR
 1. Write what is necessary. An option that does not comply goes out, with the reason in one line.
 2. Before you fill a cell, take from the context the one or two criteria that decide.
 3. Two or three options in the columns, the five criteria in the rows.
-4. A cell is a fact about that option, with its source: a path, a measurement, a link to official docs or a row of `context.md`. No source → end the cell with
-   `assumption`.
+4. A cell is a fact about that option. **Every cell ends with its source in parentheses**: a path, a measurement, a link to official docs or a row of `context.md`.
+   No source → `(assumption)`.
 5. **No score, weight, sum or symbol for good and bad.** They hide who chose the weight.
 
-A cell that decides is an `assumption` → the plan validates it first (Step 2 of `plan-ticket`).
+A cell that decides is an `assumption` → the plan validates it first (Step 2 of `plan-ticket`). A row of the context that decides is `unknown` → the Decision says so,
+and the gate asks for it again.
 
 ## 4. ADR
 

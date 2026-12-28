@@ -54,8 +54,8 @@ integration pattern, data model) or an "Ask first" item of `CLAUDE.md` or
 column or table, changing the persistence mapping, a destructive action such
 as rewriting history or force-pushing) → stop and show the developer 2-3
 options with pros, cons and a recommendation, as in Step 2 of `spec-ticket`.
-A choice that is expensive to reverse, or that other tickets must follow: read
-`<skills>/spec-ticket/references/decision.md` first.
+Is the choice expensive to reverse, or must other tickets follow it? Read
+`<skills>/spec-ticket/references/decision.md` before the options.
 The decision enters the spec through Step 6 of `spec-ticket`.
 
 A local, reversible choice that follows the repository's pattern is not a

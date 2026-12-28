@@ -47,7 +47,7 @@ hasnt "the working tree stays out" "Only in the working tree"
 cd "$(dirname "$REF")/../../.." || exit 1
 for s in spec-ticket plan-ticket; do
   text=$(tr -s ' \n' '  ' < "skills/$s/SKILL.md")
-  [[ $text == *'expensive to reverse, or that other tickets must follow'*'spec-ticket/references/decision.md'* ]] \
+  [[ $text == *'expensive to reverse, or must other tickets follow it?'*'spec-ticket/references/decision.md'*'before the options'* ]] \
     && ok "$s has the trigger before the path" || bad "$s: no trigger with the path"
 done
 grep -q 'ADR files of the spec' skills/self-review/SKILL.md && ok "self-review: the ADR is in the scope" || bad "self-review: the ADR is out of scope"

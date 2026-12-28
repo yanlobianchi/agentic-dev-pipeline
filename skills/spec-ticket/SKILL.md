@@ -53,8 +53,11 @@ ticket type, with a "Done when" that holds an executable command.
   model, or has a rule with many variations) — on top of the item above:
   1. Research how the code already solves a similar problem, and primary
      sources (official docs).
-  2. Build 2-3 options with pros and cons (complexity, maintenance, risk,
-     effort) and a recommendation. **Always show them to the developer**,
+  2. **Is the choice expensive to reverse, or must other tickets follow it?**
+     Read `<skills>/spec-ticket/references/decision.md` before the options: a
+     decision can exist already, and a new one needs a matrix and an ADR.
+     No decision covers it → build 2-3 options with pros and cons (complexity,
+     maintenance, risk, effort) and a recommendation. **Always show them to the developer**,
      even when they already have an approach: theirs joins the comparison.
   3. Design patterns (Strategy, Template Method, Adapter, Chain of
      Responsibility…): consider them when there are many variations or
@@ -68,11 +71,7 @@ ticket type, with a "Done when" that holds an executable command.
      case"; names and boundaries from the business domain, one context per
      service. With `mattpocock-skills`, also use `domain-modeling` and
      `codebase-design`, with no `CONTEXT.md` in the repository without the
-     developer's OK. An ADR comes only from the item below.
-- **Any type, with a choice of architecture or technology** that is expensive
-  to reverse, or that other tickets must follow: before the options, read
-  `<skills>/spec-ticket/references/decision.md` (the decision that already
-  exists, the matrix, the ADR).
+     developer's OK. An ADR comes only from item 2.
 - **Epic**: refine the whole solution like a complex improvement and end in
   **deliverables** — child tickets that reach production on their own, each
   with its own acceptance criteria, estimate, order and dependencies. Propose
