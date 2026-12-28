@@ -75,4 +75,19 @@ out=$(QA_PROFILES_DIR="$T/formats" bash "$DIR/profile.sh" TB-1 2>&1); rc=$?
 out=$(QA_PROFILES_DIR="$T/does-not-exist" bash "$DIR/profile.sh" EX-1 2>&1); rc=$?
 [ "$rc" = 3 ] && grep -q '^ERROR no profiles folder' <<<"$out" && ok "no profiles folder: ERROR (exit 3)" || bad "no folder: rc=$rc output: $out"
 
+# A GitHub repository in projects: the id of the ticket is owner/repo#9
+mkdir -p "$T/github"
+printf -- '---\nprofile: shop\nprojects: SHOP my-org/my-shop\n---\n' > "$T/github/shop.md"
+printf -- '---\nprofile: api\nprojects: my-org/my-shop-api\n---\n' > "$T/github/api.md"
+github() { QA_PROFILES_DIR="$T/github" bash "$DIR/profile.sh" "$@" 2>&1; }
+name() { sed -n 's/^profile=//p'; }
+[ "$(github my-org/my-shop#9 | name)" = shop ] && [ "$(github my-org/my-shop-api#12 | name)" = api ] &&
+  ok "finds the team by a GitHub id, with hyphens in the owner and in the repository" || bad "GitHub id: $(github my-org/my-shop#9)"
+[ "$(github SHOP-9 | name)" = shop ] && ok "the same team has a Jira project too" || bad "SHOP-9: $(github SHOP-9)"
+[ "$(github My-Org/My-Shop#9 | name)" = shop ] && ok "GitHub names have no case difference" || bad "case: $(github My-Org/My-Shop#9)"
+out=$(github other/my-shop#9); rc=$?
+[ "$rc" = 1 ] && grep -q 'no profile for other/my-shop' <<<"$out" && ok "another owner: no profile (exit 1)" || bad "other owner: rc=$rc output: $out"
+out=$(github '#9'); rc=$?
+[ "$rc" = 2 ] && grep -q '^usage' <<<"$out" && ok "#9 does not say the repository: usage (exit 2)" || bad "#9: rc=$rc output: $out"
+
 [ "$failures" = 0 ] && echo "ok: profile.sh" || { echo "FAIL ($failures)"; exit 1; }

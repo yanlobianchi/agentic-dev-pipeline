@@ -13,8 +13,12 @@ _cfg="${PIPELINE_CONFIG:-$HOME/.config/agentic-dev-pipeline/pipeline.env}"
 # shellcheck disable=SC1090
 [ -z "${QA_PROFILES_DIR:-}" ] && [ -f "$_cfg" ] && QA_PROFILES_DIR=$(. "$_cfg"; echo "${QA_PROFILES_DIR:-}")
 PROFILES="$(cd "${QA_PROFILES_DIR:-$DIR/../profiles}" 2>/dev/null && pwd -P)" || { echo "ERROR no profiles folder"; exit 3; }
-[ -n "${1:-}" ] || { echo "usage: profile.sh <KEY|PROJECT|--all>" >&2; exit 2; }
-project="${1%%-*}"
+nocase=
+case "${1:-}" in
+  ''|'#'*) echo "usage: profile.sh <KEY|PROJECT|owner/repo#9|--all>" >&2; exit 2 ;;
+  */*) project="${1%%#*}" nocase=-i ;;
+  *) project="${1%%-*}" ;;
+esac
 
 # Only the block between the two leading "---"; the profile body does not count. Strips the CR (Windows file), a comment
 # after a space ("value  # note") and trailing spaces.
@@ -39,7 +43,7 @@ fi
 found=()
 for p in "$PROFILES"/*.md; do
   [ -f "$p" ] || continue
-  frontmatter "$p" | sed -n 's/^projects:[[:space:]]*//p' | tr -s '[:space:]' '\n' | grep -qxF "$project" && found+=("$p")
+  frontmatter "$p" | sed -n 's/^projects:[[:space:]]*//p' | tr -s '[:space:]' '\n' | grep -qxF $nocase -- "$project" && found+=("$p")
 done
 case ${#found[@]} in
   0) echo "no profile for $project" >&2; exit 1 ;;
