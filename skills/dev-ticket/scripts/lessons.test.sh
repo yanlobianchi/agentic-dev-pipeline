@@ -162,6 +162,29 @@ c "$(section "$(lesson 'qa · escaped' 'a class in C and Java')")"; check "a ter
 : > "$T/empty"; export LESSONS_DENYLIST="$T/empty"; c "$(section "$(lesson)")"; check "an empty list gives the warning" '[ $rc = 0 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
 unset LESSONS_DENYLIST
 
+# ---- list and scan: what retro-ticket uses (docs/specs/13.md)
+{ echo '# Lessons (v1) — acme/app#9'; echo; lesson 'qa · escaped' 'one case'; echo; echo '# Lessons (v1) — acme/app#10'; echo; lesson 'plan · stuck' 'other case'; } > "$T/two.md"
+l list < "$T/two.md"; cp "$T/out" "$T/ids"; check "list prints each lesson with an id, of more than one file" '[ $rc = 0 ] && [ "$(jq -r .context "$T/out" | xargs)" = "one case other case" ] && [ "$(jq -r .id "$T/out" | grep -cE "^[0-9a-f]{12}$")" = 2 ] && [ "$(jq -r .id "$T/out" | sort -u | wc -l)" = 2 ]'
+section "$(lesson 'qa · escaped' '**One**   case.')" > "$T/again.md"; l list < "$T/again.md"; check "the same text in another form has the same id" '[ -s "$T/out" ] && [ "$(jq -r .id "$T/out")" = "$(head -1 "$T/ids" | jq -r .id)" ]'
+section "$(lesson 'qa · escaped' 'password: hunter2x'; lesson)" > "$T/mix.md"; l list < "$T/mix.md"
+check "list leaves out a refused lesson, and says so with no value" '[ $rc = 1 ] && [ "$(wc -l < "$T/out")" = 1 ] && grep -q credential "$T/err" && ! grep -q hunter2x "$T/out" "$T/err"'
+s() { printf '%s\n' "$1" > "$T/text"; shift; l scan "$@" < "$T/text"; }
+cp "$T/ids" "$T/lessons.jsonl"; echo '{"context":"the merge closed the issue before the QA of the team","symptom":"s","decision":"d","evidence":"e"}' >> "$T/lessons.jsonl"
+s 'a normal rule'; check "scan accepts normal text" '[ $rc = 0 ] && [ ! -s "$T/out" ]'
+s 'write to maria@example.com'; check "scan refuses the values that check refuses, and does not print them" '[ $rc = 1 ] && [ "$(cat "$T/out")" = e-mail ] && ! grep -q maria "$T/out" "$T/err"'
+s 'a normal rule' acme/app; check "scan of the text of another project needs the local list" '[ $rc = 3 ] && grep -q LESSONS_DENYLIST "$T/err"'
+echo 'Zeta Health' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
+s 'see acme/app#9' acme/app; check "scan refuses the name of the project" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'
+s 'the zeta
+health case' acme/app; check "scan finds a term in two lines" '[ $rc = 1 ]'
+s 'token:
+missing' acme/app; check "a word at the end of a line is not a credential" '[ $rc = 0 ]'
+s 'A **merge** closed the
+issue, before noon' acme/app "$T/lessons.jsonl"; check "five words in sequence of a lesson are accepted" '[ $rc = 0 ]'
+s 'Now: the merge closed the
+issue - before it' acme/app "$T/lessons.jsonl"; check "six words in sequence of a lesson are refused, also in two lines" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "text of a lesson" ]'
+unset LESSONS_DENYLIST
+
 else
 # ---- commit and pr: a clone of acme/app with the ticket branch, and a fake gh that keeps the PRs in a file
 mkdir "$T/bin"; cat > "$T/bin/gh" <<'GH'

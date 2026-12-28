@@ -7,10 +7,11 @@
 # GIT_HOST and GIT_HOST_OWNER come from the environment or pipeline.env; --owner overrides the owner.
 # Every list prints one line per item, tab-separated: "#<id>  <state>  <source> -> <destination>  <title>  <url>".
 set -euo pipefail
+_host=${GIT_HOST:-}
 _cfg="${PIPELINE_CONFIG:-$HOME/.config/agentic-dev-pipeline/pipeline.env}"
 # shellcheck disable=SC1090
 [ -f "$_cfg" ] && . "$_cfg"
-HOST="${GIT_HOST:-github}"
+HOST="${_host:-${GIT_HOST:-github}}"   # the environment wins
 OWNER="${GIT_HOST_OWNER:-}"
 BB_API="${BITBUCKET_API_BASE:-https://api.bitbucket.org/2.0}"
 
