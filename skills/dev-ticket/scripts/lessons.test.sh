@@ -106,4 +106,94 @@ export LESSONS_DENYLIST="$T/no-list"; c "$(section "$(lesson)")"; check "a list 
 : > "$T/empty"; export LESSONS_DENYLIST="$T/empty"; c "$(section "$(lesson)")"; check "an empty list gives the warning" '[ $rc = 0 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
 unset LESSONS_DENYLIST
 
+# ---- commit and pr: a clone of acme/app with the ticket branch, and a fake gh that keeps the PRs in a file
+mkdir "$T/bin"; cat > "$T/bin/gh" <<'GH'
+#!/usr/bin/env bash
+echo "$*" >> "$PRS.calls"
+case "$1 $2" in
+  "pr list") [ -s "$PRS" ] && echo '[{"number":7,"state":"OPEN","headRefName":"b","baseRefName":"main","title":"t","url":"https://example.com/pull/7"}]' || echo '[]' ;;
+  "pr create") [ -z "${GH_FAIL:-}" ] || exit 1; printf '%s\n' "$@" >> "$PRS"; echo "https://example.com/pull/7" ;;
+  *) exit 1 ;;
+esac
+GH
+chmod +x "$T/bin/gh"; export PATH="$T/bin:$PATH" PRS="$T/prs"
+new() { # new: a remote with main, and a clone on the branch feature/9-x with one commit
+  rm -rf "$T/acme" "$T/c" "$PRS" "$PRS.calls"; git init -q --bare "$T/acme/app.git"; git clone -q "$T/acme/app.git" "$T/c" 2> /dev/null; cd "$T/c" || exit 1
+  echo a > a; git add a; git commit -qm a; git push -q origin main; git remote set-head origin main
+  git checkout -qb feature/9-x; echo b > b; git add b; git commit -qm "feat: b (#9)"; git push -qu origin feature/9-x
+}
+ticket() { # ticket <github|jira> [comment file, trusted, kind]...: the output of tracker.sh read
+  local t=$1 cs='[]'; shift
+  while [ $# -gt 0 ]; do cs=$(jq --rawfile b "$1" --argjson t "$2" --arg k "$3" '. + [{body: $b, trusted: $t, kind: $k}]' <<<"$cs"); shift 3; done
+  if [ "$t" = jira ]; then jq '{tracker: "jira", id: "BILL-9", key: "BILL-9", slug: "BILL-9", comments: .}' <<<"$cs"
+  else jq '{tracker: "github", id: "acme/app#9", key: "#9", slug: "9", comments: .}' <<<"$cs"; fi > "$T/t.json"
+}
+F=docs/lessons/9.md
+count() { grep -c '^- \*\*Lesson' "$1"; }
+one() { section "$(lesson "${1:-plan · stuck}" "${2:-one context}")" > "$T/s.md"; }
+clean() { [ -z "$(git status --porcelain)" ] && [ "$(git worktree list | wc -l)" = 1 ]; }
+heads() { git ls-remote --heads origin | wc -l; }
+
+# AC4: before the merge, the lesson goes to the ticket branch, and so to its PR
+new; ticket github; one; echo other > other; git add other; l commit "$T/t.json" "$T/s.md"
+check "commit records a lesson on the ticket branch" '[ $rc = 0 ] && [ "$(git log -1 --format=%s)" = "docs: record the lessons of the ticket (#9)" ] && [ "$(count $F)" = 1 ]'
+check "the commit has only the lessons file" '[ "$(git show --format= --name-only)" = "$F" ] && [ "$(git diff --cached --name-only)" = other ]'
+check "the file names the ticket and passes the check" 'head -1 $F | grep -qx "# Lessons (v1) — acme/app#9" && bash "$S" check $F 2> /dev/null'
+check "the lesson is in the diff of the PR of the ticket" 'git diff --name-only origin/main...HEAD | grep -qx "$F"'
+l commit "$T/t.json" "$T/s.md"; check "the same lesson does not enter two times" '[ $rc = 0 ] && [ "$(count $F)" = 1 ] && [ "$(git log --oneline -- $F | wc -l)" = 1 ]'
+one 'self-review · escaped' two; l commit "$T/t.json" "$T/s.md"; check "a second lesson goes at the end of the same file" '[ $rc = 0 ] && [ "$(count $F)" = 2 ] && tail -4 $F | grep -q two && bash "$S" check $F 2> /dev/null'
+new; ticket jira; one; l commit "$T/t.json" "$T/s.md"
+check "a Jira ticket: file and message with its key" '[ $rc = 0 ] && [ -f docs/lessons/BILL-9.md ] && [ "$(git log -1 --format=%s)" = "docs: BILL-9 record the lessons of the ticket" ]'
+for b in main develop master release hotfix; do
+  new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit refuses the shared branch $b" '[ $rc = 3 ] && [ ! -e $F ] && clean'
+done
+new; ticket github; one; git checkout -q --detach; l commit "$T/t.json" "$T/s.md"; check "commit refuses a detached HEAD" '[ $rc = 3 ] && [ ! -e $F ]'
+new; ticket github; one; mkdir -p sub; cd sub; l commit "$T/t.json" "$T/s.md"; cd ..; check "commit works from a folder of the repository" '[ $rc = 0 ] && [ -f $F ]'
+new; ticket github; one; printf '#!/bin/sh\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit; l commit "$T/t.json" "$T/s.md"
+check "a commit that fails leaves nothing behind" '[ $rc = 3 ] && [ ! -e $F ] && clean'
+
+# A refused lesson does not enter the file or a commit; the good one does
+new; ticket github; section "$(lesson 'plan · stuck' good; lesson 'plan · stuck' 'password: s3cr3tReal')" > "$T/s.md"; l commit "$T/t.json" "$T/s.md"
+check "a refused lesson does not enter the commit, and the exit is 1" '[ $rc = 1 ] && [ "$(count $F)" = 1 ] && ! git log -p | grep -q s3cr3tReal && ! grep -q s3cr3tReal "$T/out" "$T/err" && grep -q credential "$T/err"'
+new; ticket github; one 'plan · stuck' 'password: s3cr3tReal'; l commit "$T/t.json" "$T/s.md"; check "only a refused lesson: no file and no commit" '[ $rc = 1 ] && [ ! -e $F ] && [ "$(git log -1 --format=%s)" = "feat: b (#9)" ]'
+
+# AC5: the reports of the other stations
+printf '# Devcheck\n\n%s\n\n## Result\nok\n' "$REAL" > "$T/r.md"; wiki "$T/r.md" > "$T/r.wiki"
+new; ticket github "$T/r.md" true ''; l commit "$T/t.json"; check "commit takes the lessons of a report in markdown" '[ $rc = 0 ] && [ "$(count $F)" = 3 ]'; cp $F "$T/from-md"
+new; ticket jira "$T/r.wiki" true ''; l commit "$T/t.json"; check "the same report in wiki markup gives the same lessons" '[ $rc = 0 ] && diff <(tail -n +2 "$T/from-md") <(tail -n +2 docs/lessons/BILL-9.md) > "$T/out"'
+l commit "$T/t.json" "$T/r.md"; check "a lesson of the file and of the comment is the same lesson" '[ $rc = 0 ] && [ "$(count docs/lessons/BILL-9.md)" = 3 ]'
+{ echo '# Spec — #9 — t'; cat "$T/r.md"; } > "$T/spec.md"; printf '# Doc\n```\n%s\n```\n' "$REAL" > "$T/code.md"
+new; ticket github "$T/r.md" false '' "$T/spec.md" true spec "$T/code.md" true ''; l commit "$T/t.json"
+check "an untrusted comment, a spec and a code block give no lesson" '[ $rc = 0 ] && [ ! -e $F ] && clean'
+
+# AC6: after the merge, one PR from the base branch
+new; ticket github "$T/r.md" true ''; one 'ship · workaround' 'ship context'; git checkout -q main; l pr "$T/t.json" main "$T/s.md"
+B=feature/9-lessons
+check "pr puts the lessons of the reports and of ship in one PR" '[ $rc = 0 ] && grep -q "pull/7" "$T/out" && [ "$(grep -c "^pr create" "$PRS.calls")" = 1 ] && [ "$(git show "origin/$B:$F" 2> /dev/null | grep -c "^- .*Lesson")" = 4 ]'
+check "the PR goes from the lessons branch to the base, and names the ticket" 'grep -qx -- "$B" "$PRS" && grep -qx main "$PRS" && grep -q "Part of acme/app#9" "$PRS" && grep -q "(#9)" "$PRS"'
+check "the PR has only the lessons file" '[ "$(git diff --name-only origin/main "origin/$B")" = "$F" ]'
+check "pr does not merge, and does not touch the clone" '! grep -q "pr merge" "$PRS.calls" && [ ! -e $F ] && [ "$(git branch --show-current)" = main ] && clean'
+l pr "$T/t.json" main "$T/s.md"; check "a second run opens no second PR and no commit" '[ $rc = 0 ] && grep -q "pull/7" "$T/out" && [ "$(grep -c "^pr create" "$PRS.calls")" = 1 ] && [ "$(git rev-list --count origin/main.."origin/$B")" = 1 ]'
+one 'ship · escaped' 'a later lesson'; l pr "$T/t.json" main "$T/s.md"; check "a later lesson goes to the same PR" '[ $rc = 0 ] && [ "$(grep -c "^pr create" "$PRS.calls")" = 1 ] && [ "$(git show "origin/$B:$F" | grep -c "^- .*Lesson")" = 5 ]'
+new; ticket github; one 'ship · workaround'; GH_FAIL=1 l pr "$T/t.json" main "$T/s.md"; check "a PR that fails: exit 3, and the message says that the branch is there" '[ $rc = 3 ] && grep -q "$B" "$T/err"'
+l pr "$T/t.json" main "$T/s.md"; check "the next run opens the PR of that branch" '[ $rc = 0 ] && [ -s "$PRS" ] && [ "$(git rev-list --count origin/main.."origin/$B")" = 1 ]'
+new; ticket github "$T/r.md" true ''; l commit "$T/t.json"; git push -q; git checkout -q main; git merge -q --no-ff -m m feature/9-x; git push -q; rm -f "$PRS.calls"
+l pr "$T/t.json" main; check "the lessons that went with the ticket need no other PR" '[ $rc = 0 ] && [ ! -e "$PRS.calls" ] && [ "$(heads)" = 2 ]'
+new; ticket github; one 'ship · stuck' 'password: s3cr3tReal'; l pr "$T/t.json" main "$T/s.md"; check "pr with only a refused lesson: no branch and no PR" '[ $rc = 1 ] && [ ! -e "$PRS.calls" ] && [ "$(heads)" = 2 ]'
+l pr "$T/t.json" no-branch "$T/s.md"; check "a base that does not exist: exit 3" '[ $rc = 3 ] && clean'
+
+# AC7: no lesson
+printf '# Devcheck\n\napproved\n' > "$T/none.md"
+new; ticket github "$T/none.md" true ''; l commit "$T/t.json"; check "commit with no lesson: no file and no commit" '[ $rc = 0 ] && [ ! -e docs ] && clean && [ "$(git log -1 --format=%s)" = "feat: b (#9)" ]'
+l pr "$T/t.json" main; check "pr with no lesson: no branch and no PR" '[ $rc = 0 ] && [ ! -e "$PRS.calls" ] && [ "$(heads)" = 2 ] && clean'
+echo '{}' > "$T/t.json"; l commit "$T/t.json"; check "a file that is not a ticket is a usage error" '[ $rc = 2 ]'
+jq -n '{tracker: "github", id: "a/b#9", key: "#9", slug: "../9", comments: []}' > "$T/t.json"; one; l commit "$T/t.json" "$T/s.md"; check "a slug cannot leave the folder" '[ $rc = 2 ] && clean'
+
+# AC8: the other gates of the branch
+new; ticket github; one; bash "$DIR/../../git-conventions/scripts/release-footer.sh" --base origin/main > /dev/null; l commit "$T/t.json" "$T/s.md"
+check "after the release-footer commit, commit asks for a new one" '[ $rc = 0 ] && grep -q "release-footer" "$T/out"'
+git push -q; out=$(bash "$DIR/../../git-conventions/scripts/release-footer.sh" --base origin/main); check "release-footer.sh works after the lessons commit" 'grep -q RELEASE_FOOTERS_CONFIRMED <<<"$out" && git log -1 --format=%s | grep -q RELEASE_FOOTERS_CONFIRMED'
+new; ticket github; one; l commit "$T/t.json" "$T/s.md"; check "with no release-footer commit, commit does not ask for one" '! grep -q release-footer "$T/out"'
+check "scan-credentials.sh accepts the branch with the lessons file" 'bash "$DIR/../../devcheck/scripts/scan-credentials.sh" origin/main'
+
 [ "$failures" = 0 ] && echo "all passed" || { echo "$failures failed"; exit 1; }
