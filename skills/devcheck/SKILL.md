@@ -65,8 +65,8 @@ merge.
      trusted comment with `kind: spec`.
    - **Credentials**: at the root of the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
-     (the branch diff and history). Candidates and `restricted <file>` lines
-     follow the rubric; the accepted forms are in Step 2b of `self-review`.
+     (the branch diff and history). It prints a line → judge each one with the
+     rubric and `<skills>/review-rubric/references/security.md`.
    - **Simplicity**: `ponytail:ponytail-review` on the ticket diff.
    - **Complexity**: the `n` measured in production comes from a read-only
      production query, when you have that access.

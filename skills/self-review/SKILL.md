@@ -83,20 +83,10 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` lists
-   candidates in the added lines of the diff and of the branch history (a
-   secret added and then removed is still published by the push). Read each
-   one. A `restricted <file>` line is a changed `.aiignore` file: the agent
-   does not read it; the developer checks it and says so in the DevReport
-   (Reviewer focus). Accepted forms: `${VAR}`, `System.getenv`, a vault, a
-   Kubernetes Secret, a value encrypted with a key outside the repository, the
-   conventional credential of a local test database (H2, Testcontainers,
-   docker-compose), an obvious placeholder. Still a finding: a literal
-   fallback (`${X:password}`, `getenv('X') ?: 'password'`), Base64 or other
-   obfuscation, a URL with `user:password@`, a literal `Authorization` header,
-   JAAS with `password=`, a private key. A finding is a blocker; a secret only
-   in the history needs a history rewrite (a destructive action): ask the
-   developer first.
+   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` reads the added
+   lines of the diff and of the branch history. It prints a line → judge each
+   one with `<skills>/review-rubric/references/security.md`. A finding is a
+   blocker.
 
 With no spec, only items 1, 4 and 5 apply.
 
