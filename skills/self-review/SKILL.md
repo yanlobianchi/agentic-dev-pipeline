@@ -83,14 +83,16 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` (the branch diff
-   and history). It prints a line → read
-   `<skills>/review-rubric/references/security.md` and judge each one. A
-   finding is a blocker.
+   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>`. It prints a
+   line → read `<skills>/review-rubric/references/security.md` and judge each
+   one. A finding is a blocker.
 
 With no spec, only items 1, 4 and 5 apply.
 
 ## Step 3 — Quality gates
+
+The ticket changes a library and a service that uses it → read
+`<skills>/self-review/references/library-snapshot.md`.
 
 For each service or repository of the ticket, run what its `CLAUDE.md` and
 `AGENTS.md`, whichever exist, and CI define:
@@ -120,9 +122,6 @@ pre-existing or incidental (a date-sensitive test that breaks by calendar
 coincidence). Report both, clearly separating what belongs to this ticket. A
 failure already in the plan's "Baseline" (recorded by `implement-ticket`) is
 pre-existing.
-
-**The ticket changes a library and the service that uses it** → first
-read `<skills>/self-review/references/library-snapshot.md`.
 
 ## Step 4 — Result
 

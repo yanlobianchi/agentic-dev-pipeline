@@ -136,7 +136,7 @@ place.
 
 A `SKILL.md` is read in every ticket that goes through its station. Text for a
 case that is rare goes to a file in `references/` of the skill that owns it, and
-the skill keeps only the case and the path. Three files are like this today: the
+the skill keeps only one line: the case, and "read" with the path. Examples: the
 forms of a credential (`review-rubric`), the library snapshot (`self-review`)
 and the unusual cases of a ship (`ship-ticket`).
 

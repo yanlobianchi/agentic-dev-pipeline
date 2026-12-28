@@ -83,8 +83,8 @@ config and logs.
   each commit of the branch) → read `references/security.md`, next to this
   file, and open each candidate. A literal production value is a security
   finding, even if a later commit removed it, because it stays in the history;
-  from another environment, a warning. Never write the value: say its type and
-  where it is.
+  from another environment, a warning. Do not read a file that `.aiignore`
+  restricts. Never write the value: say its type and where it is.
 - **Complexity.** A linear search (`find`, `contains`, `any` on a `List`)
   inside a loop over data that grows with it (items of a batch, lines of a
   file) is a hidden quadratic; the fix is a `Map`/`Set` built before the

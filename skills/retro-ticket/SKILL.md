@@ -39,14 +39,14 @@ must prevent the case, not only of the station that found it.
 | The present text or script already prevents it | `covered` |
 | A rule exists and did not work | `changed`: correct, move or shorten that rule. Do not write a second one |
 | A script can decide it | `changed`: the script, with a test that fails first. No new text |
-| Judgment is necessary, only in an unusual case | `changed`: a row in a file of `skills/<station>/references/`. The `SKILL.md` has only one line: the case and the path |
+| Judgment is necessary, only in an unusual case | `changed`: a row in a file of `skills/<station>/references/`. The `SKILL.md` has only one line: "<case> → read `<path>`" |
 | Judgment is necessary | `changed`: the smallest text, in one place |
 
 Three changed files at most; `*.test.sh` and docs do not count. Start with
 the case that occurred most. The others stay pending, with no outcome. All of
 them stay pending → no PR: `git -C <worktree> worktree remove --force .`
 
-In a reference that you change, also take out a row whose tool or step is
+In a reference that you change, take out a row whose tool or step is
 gone, or that a script now decides.
 
 ## 3. Prove each change

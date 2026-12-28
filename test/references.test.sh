@@ -28,6 +28,19 @@ clean; echo 'Read `references/a.md`.' >> "$T/core/skills/y/SKILL.md"
 refuses "a relative path that exists only in another skill" "skills/y/references/a.md"
 clean; echo 'Read `<skills>/x/references/gone.md`.' >> "$T/core/skills/x/references/a.md"
 refuses "a wrong path in a reference" "skills/x/references/gone.md"
+while IFS= read -r p; do
+  clean; echo "Read \`$p\`." >> "$T/core/skills/y/SKILL.md"; refuses "a path in another form: $p" "skills/y/SKILL.md:2"
+done <<'S'
+skills/x/references/a.md
+../x/references/a.md
+./references/a.md
+x/references/a.md
+<skills>/x/references/sub/gone.md
+S
+clean; echo 'Read `<skills>/x/references/a.b.md`.' >> "$T/core/skills/y/SKILL.md"; echo text > "$T/core/skills/x/references/a.b.md"
+passes "a name with two dots"
+mkdir "$T/bin"; printf '#!/bin/sh\nexit 2\n' > "$T/bin/grep"; chmod +x "$T/bin/grep"
+clean; PATH="$T/bin:$PATH" refuses "a grep that fails" "grep failed"
 clean; rm -r "$T/core/skills"; refuses "no skills" "no skill"
 
 # The limits: the last size that passes and the first that does not

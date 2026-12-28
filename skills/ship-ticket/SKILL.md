@@ -146,6 +146,6 @@ Done when: each PR is MERGED and each destination build is green.
 
 ## Unusual cases
 
-`merge-pr` or a build fails, a hotfix, a merge that makes no version, or a
-request to ask before the deploy → read
-`<skills>/ship-ticket/references/unusual.md` before you go on.
+`merge-pr` or a build fails, a hotfix, a merge with no version, or a request
+to ask before the deploy → read
+`<skills>/ship-ticket/references/unusual.md`.

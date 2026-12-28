@@ -117,7 +117,7 @@ field holds another person or an open ticket blocks this one.
 | `STOP <reason>` | say the reason and stop, without writing to Jira. `STOP qa-not-needed` in manual mode: say the reason and ask whether the person wants to go on. `STOP local-only` in manual mode: if the person wants, go on with the profile's local QA |
 | `SEND_BACK <gaps>` | `bash <skills>/qa-core/scripts/send-back.sh <KEY> devreport "<gaps>"` and stop. The gaps are the text after `SEND_BACK`, as printed |
 | `LOCAL_ONLY <reason>` | `bash <skills>/qa-core/scripts/send-back.sh <KEY> local-only "<reason>"`. Automatic: stop. Manual: if the person wants, go on with the profile's local QA |
-| `ERROR <reason>` (exit 3) | Jira or the DevReport checker failed: say why and stop, without writing. Never treat it as `SEND_BACK` |
+| `ERROR <reason>` (exit 3) | Jira or the DevReport checker failed: say why and stop, without writing. Never treat it as `SEND_BACK`: the ticket may be right |
 
 Taking the QA:
 `bash -c '. <skills>/qa-core/scripts/jira.sh && jira_take_qa <KEY> [accountId]'`.
@@ -395,8 +395,8 @@ QA is shared: what you change, every team sees.
    approved → Ready for Release; rejected → Ready for Dev; inconclusive stays
    in QA. Exits: 1, nothing written (an image that is not `.png`, a missing
    screenshot, no path to the target or unreadable Jira); 3, Jira failed, and
-   the message says what was written. "Nothing was written": correct the cause
-   (a missing screenshot: take it or remove the citation) and run it again.
+   the message says what was written. "Nothing was written": run it again (a
+   missing screenshot: first take it or remove the citation).
    Otherwise do not run it again, because the attachments and the report would
    be posted twice: finish by hand what is missing.
 
