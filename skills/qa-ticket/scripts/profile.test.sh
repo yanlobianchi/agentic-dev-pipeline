@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Test of profile.sh, with profiles in a temporary folder: a new team only creates a file and the script returns the
-# queue data as key=value.
+# queue data as key=value. The file of the repository comes from a temporary git remote.
 # Usage: bash skills/qa-ticket/scripts/profile.test.sh   → OK or FAIL (n)
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -89,5 +89,70 @@ out=$(github other/my-shop#9); rc=$?
 [ "$rc" = 1 ] && grep -q 'no profile for other/my-shop' <<<"$out" && ok "another owner: no profile (exit 1)" || bad "other owner: rc=$rc output: $out"
 out=$(github '#9'); rc=$?
 [ "$rc" = 2 ] && grep -q '^usage' <<<"$out" && ok "#9 does not say the repository: usage (exit 2)" || bad "#9: rc=$rc output: $out"
+
+# --repo: the file of the repository, from the default branch of origin
+R="$T/remote.git" W="$T/writer" C="$T/clone" REPO_FILE=.pipeline-profile.md
+g() { git -c user.email=t@e -c user.name=t "$@" > /dev/null 2>&1; }
+publish() { shift; printf -- "$1" > "$W/$REPO_FILE"; g -C "$W" add -A; g -C "$W" commit -m x; g -C "$W" push origin HEAD:trunk; }
+g init --bare -b trunk "$R"; g clone "$R" "$W"; g -C "$W" commit --allow-empty -m first; g -C "$W" push origin HEAD:trunk
+g clone "$R" "$C"
+printf -- '---\nprofile: team\nprojects: TM\nlogin: manual\nbase-branch: develop\nqa-branch: qa-team\nrelease-branch: main\nqa: on\n---\n' > "$T/profiles/team.md"
+
+[ "$(profile TM-1 --repo "$C" 2>&1)" = "$(profile TM-1)" ] && ok "--repo with no repository file: the output of the team file" || bad "no repository file: $(profile TM-1 --repo "$C" 2>&1)"
+out=$(profile NONE-1 --repo "$C" 2>&1); rc=$?
+[ "$rc" = 1 ] && grep -q 'no profile for NONE' <<<"$out" && ok "no file at all: exit 1" || bad "no file at all: rc=$rc output: $out"
+out=$(QA_PROFILES_DIR="$T/does-not-exist" bash "$DIR/profile.sh" TM-1 --repo "$C" 2>/dev/null); rc=$?
+[ "$rc" = 1 ] && [ -z "$out" ] && ok "--repo with no profiles folder: no team file, not an ERROR" || bad "--repo, no folder: rc=$rc output: $out"
+
+publish -- '---\nbase-branch: trunk   # a comment\n# a line of comment\nqa-branch:\nqa: off\n---\n## Domain rules\n- login: a rule, not a field\n'
+out=$(profile TM-1 --repo "$C" 2>&1); rc=$?
+[ "$rc" = 0 ] && grep -qxF 'base-branch=trunk' <<<"$out" && grep -qxF 'qa=off' <<<"$out" && [ "$(grep -c '^base-branch=\|^qa=' <<<"$out")" = 2 ] &&
+  ok "a field of the repository file replaces the one of the team, and the clone gets the new commit of origin" || bad "precedence: rc=$rc output: $out"
+grep -qxF 'release-branch=main' <<<"$out" && grep -qxF 'login=manual' <<<"$out" && grep -qxF "file=$T/profiles/team.md" <<<"$out" &&
+  ok "a field that the repository file does not have comes from the team" || bad "team fields: $out"
+[ "$(grep '^qa-branch=' <<<"$out")" = qa-branch=qa-team ] && ok "an empty field of the repository file counts as absent" || bad "empty field: $out"
+ref=$(sed -n 's/^repo-file=//p' <<<"$out")
+git -C "$C" show "$ref" 2>/dev/null | grep -q '^## Domain rules' && ok "repo-file= is a name that git show reads" || bad "repo-file: $ref"
+out=$(profile NONE-1 --repo "$C" 2>&1); rc=$?
+[ "$rc" = 0 ] && grep -qxF 'qa=off' <<<"$out" && ! grep -q '^file=' <<<"$out" && [ -z "$(grep -x '' <<<"$out")" ] &&
+  ok "only the repository file: exit 0 and no file=" || bad "only the repository file: rc=$rc output: $out"
+
+publish -- '---\nqa: on\n---\n'
+g -C "$C" checkout -b feature/9; printf -- '---\nqa: off\n---\n' > "$C/$REPO_FILE"; g -C "$C" add -A; g -C "$C" commit -m off; g -C "$C" push origin feature/9
+[ "$(profile NONE-1 --repo "$C" | grep '^qa=')" = qa=on ] && ok "a ticket branch cannot turn off its QA" || bad "ticket branch: $(profile NONE-1 --repo "$C" 2>&1)"
+printf -- '---\nqa: off\nlogin: x\n---\n' > "$C/$REPO_FILE"
+[ "$(profile NONE-1 --repo "$C" | grep '^qa=')" = qa=on ] && ok "the working tree does not count" || bad "working tree: $(profile NONE-1 --repo "$C" 2>&1)"
+g -C "$C" remote set-head origin -d
+[ "$(profile NONE-1 --repo "$C" | grep '^qa=')" = qa=on ] && ok "a clone with no origin/HEAD asks origin for the default branch" || bad "no origin/HEAD: $(profile NONE-1 --repo "$C" 2>&1)"
+
+refuse() { # refuse <what> <text of the ERROR> <file>
+  publish -- "$3"; out=$(profile TM-1 --repo "$C" 2>/dev/null); rc=$?
+  [ "$rc" = 3 ] && [[ "$out" == ERROR*"$2"* ]] && [ "$(wc -l <<<"$out")" = 1 ] && ok "repository file with $1: ERROR (exit 3)" || bad "$1: rc=$rc output: $out"
+}
+refuse "a field of the team (login)" login '---\nlogin: automatic\n---\n'
+refuse "a field of the team (environment)" environment '---\nqa: on\nenvironment: prod\n---\n'
+refuse "a qa that is not on or off" 'qa' '---\nqa: maybe\n---\n'
+refuse "a command as a branch" 'base-branch' '---\nbase-branch: main;id\n---\n'
+refuse "an option as a branch" 'base-branch' '---\nbase-branch: --force\n---\n'
+refuse "a branch that git refuses" 'qa-branch' '---\nqa-branch: qa..x\n---\n'
+refuse "a field two times" 'qa' '---\nqa: on\nqa: off\n---\n'
+refuse "no frontmatter" 'frontmatter' 'qa: off\n'
+rm "$C/$REPO_FILE"
+
+publish -- '---\r\nqa: off\r\n---\r\n'
+[ "$(profile NONE-1 --repo "$C" | grep '^qa=')" = qa=off ] && ok "the repository file accepts CRLF" || bad "CRLF: $(profile NONE-1 --repo "$C" 2>&1 | cat -A)"
+g -C "$C" remote set-head origin trunk; g -C "$C" remote set-url origin "$T/no-access.git"
+out=$(profile NONE-1 --repo "$C" 2>"$T/err"); rc=$?
+[ "$rc" = 0 ] && grep -qxF 'qa=off' <<<"$out" && grep -q '^warning' "$T/err" && ok "origin does not answer: the local copy, with a warning" || bad "offline: rc=$rc output: $out $(cat "$T/err")"
+g -C "$C" remote set-head origin -d
+out=$(profile TM-1 --repo "$C" 2>/dev/null); rc=$?
+[ "$rc" = 3 ] && [[ "$out" == ERROR* ]] && ok "no default branch to read: ERROR (exit 3), not the team file alone" || bad "no default branch: rc=$rc output: $out"
+out=$(profile TM-1 --repo "$T/empty" 2>/dev/null); rc=$?
+[ "$rc" = 3 ] && [[ "$out" == ERROR* ]] && ok "--repo that is not a repository: ERROR (exit 3)" || bad "not a repository: rc=$rc output: $out"
+profile TM-1 --repo > /dev/null 2>&1; [ $? = 2 ] && ok "--repo with no folder: usage (exit 2)" || bad "--repo with no folder"
+
+sed 's/^qa: on/qa: maybe/' "$T/profiles/team.md" > "$T/x" && mv "$T/x" "$T/profiles/team.md"
+out=$(profile TM-1); rc=$?
+[ "$rc" = 3 ] && [[ "$out" == ERROR*qa* ]] && ok "an invalid qa in the team file: ERROR (exit 3)" || bad "invalid team field: rc=$rc output: $out"
 
 [ "$failures" = 0 ] && echo "ok: profile.sh" || { echo "FAIL ($failures)"; exit 1; }
