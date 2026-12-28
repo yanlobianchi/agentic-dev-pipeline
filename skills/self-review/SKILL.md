@@ -170,8 +170,8 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
   with what must be fixed before the next self-review. The ticket status does
   not change. Next: `plan-ticket`, fix mode.
 
-- **No blockers**: first ask the developer whether the ticket needs **manual
-  QA** and **human review** (see the decisions below). Then open the PRs
+- **No blockers**: first decide with the developer **manual QA** and **human
+  review** (see the decisions below). Then open the PRs
   (below) and post a comment identified as the **DevReport** — the PR
   contract (template below), as markdown, with
   `bash <skills>/dev-ticket/scripts/tracker.sh comment <id> <file>`. Whoever cannot fill in Intent and
@@ -204,14 +204,14 @@ Only with no blockers. For each repository and branch of the ticket, with
 through its REST API; see "Setup" in `devcheck`):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
-   never on `main`/`master`/`develop`/`release`/`hotfix` or the QA branch.
+   never on a shared branch (`git-conventions`).
 2. `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <branch>`.
    An open PR already exists → do not open another; use its link.
 3. Destination: **always ask the developer**, with the session's question tool
    when it has one, because it varies per project. Options = the branches on
-   the remote (`git ls-remote --heads origin hotfix develop master main`),
-   with the suggestion from the base in `## Plan`; otherwise by type: urgent
-   bug → `hotfix`; improvement → `develop`; neither exists → `main`/`master`.
+   the remote among `<base-branch>`, `<release-branch>` and `<hotfix-branch>`
+   (`git-conventions`, "Profile"), with the suggestion from the base in
+   `## Plan`; otherwise by type, as in Step 4 of `plan-ticket`.
    Repositories of the same ticket may have different destinations — ask once,
    listing each repository.
 4. `bash <skills>/devcheck/scripts/githost.sh create-pr --repo <repo> --source <branch> --destination <destination>
@@ -229,7 +229,10 @@ DevReport.
 
 ### Manual QA decision
 
-Before posting the DevReport, ask the developer, with the session's question
+`qa: off` in every repository of the ticket (`git-conventions`, "Profile") →
+do not ask: write `**Manual QA:** not needed — qa: off in the profile`.
+
+Otherwise, before posting the DevReport, ask the developer, with the session's question
 tool when it has one, whether the ticket needs manual QA. The decision is
 theirs, but recommend based on what the earlier steps saw:
 
@@ -246,8 +249,8 @@ QA**, ask for (or propose) a short reason — it goes into the DevReport so the
 devcheck reviewer can agree or disagree.
 
 Effect on the flow: in the devcheck, a ticket with **no manual QA** goes
-straight to **Ready for Release** after the merge into the QA branch,
-instead of **Ready for QA**.
+straight to **Ready for Release** after the merge into the QA branch (none
+with `qa: off`), instead of **Ready for QA**.
 
 ### Human review decision
 

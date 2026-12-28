@@ -17,8 +17,8 @@ replace it with the absolute path.
 
 The step each ticket goes through before QA. The reviewer is normally not
 the author of the code: it is a complete review — implementation, impact on
-other services, quality, and the merge into the QA branch (`QA_BRANCH` in
-`pipeline.env`).
+other services, quality, and the merge into the QA branch (`<qa-branch>` in
+"Profile" of `git-conventions`).
 
 Always follow the 5 steps below, in order. Any blocker found in steps 1–3
 stops the flow: report it on the ticket and send the status back, with no
@@ -36,7 +36,9 @@ merge.
    comment left by `self-review`. Note the `**Manual QA:**` line (`needed` /
    `not needed`) — it sets the final status in Step 5 — and the
    `**Human review:**` line (`needed` / `not needed`), which turns on Step
-   2.5. With manual QA needed (or no such line), check the QA section now,
+   2.5. Read the profile of each repository (`git-conventions`, "Profile"):
+   `qa: off` in all of them wins over the line, and the ticket has no QA.
+   Otherwise, with manual QA needed (or no such line), check the QA section now,
    before the merge: write the whole latest DevReport comment, unedited, to a
    file (with the session's file tool) and run
    `bash <skills>/devcheck/scripts/check-devreport-qa.sh < <file>`. Exit 1,
@@ -117,7 +119,8 @@ follows the same blocking rule.
 
 ## Step 4 — Merge into QA
 
-Only reached when steps 1–3 passed with no blocking finding.
+Only reached when steps 1–3 passed with no blocking finding. Skip this step,
+with its deploy, for a repository with `qa: off`.
 
 - Merge each ticket branch **directly** into the QA branch — **no** pull
   request and **without deleting** the original branch.
@@ -149,7 +152,7 @@ A library has no deploy.
 - Apps of the ticket = the apps built from a ticket repository, or from a
   dependent that got the library bump on the QA branch.
 - For each app,
-  `bash <skills>/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit>`:
+  `QA_BRANCH=<qa-branch> bash <skills>/qa-core/scripts/deployed-version.sh <context> <namespace> <deployment> <clone> <merge commit>`:
   - `DEPLOYED` → done.
   - `OUT` → the new version is not running yet: wait for the CD sync (or
     trigger it with the team's command, e.g. `argocd app sync <app>`) and
@@ -170,12 +173,14 @@ or the report says why it does not.
 
 - **No blockers**: add a report comment with the review result and move the
   status by the DevReport's manual QA decision (Step 1.2):
+  - **`qa: off` in every repository** → **Ready for Release**. A doubt that
+    only QA could answer goes in the report.
   - **Manual QA needed** (QA section checked in Step 1.2) → **Ready for QA**.
   - **Manual QA not needed** → **Ready for Release**, skipping manual QA. The
     merge into the QA branch (Step 4) is still required — it puts the change
     in the version.
   - **No `**Manual QA:**` line** → treat it as needed.
-  - If during the review you find the ticket **needs** manual QA although the
+  - With QA on, if during the review you find the ticket **needs** manual QA although the
     developer marked "not needed" (an impact the tests do not cover, a change
     bigger than the DevReport suggests), explain why in the report and send it
     back to **Ready for Dev**, asking for the DevReport QA section with
@@ -234,7 +239,7 @@ interface for two hosts:
 bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/<SLUG>     # Step 1.3
 bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
 bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination develop \
+bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination <base-branch> \
   --title "<title, per git-conventions>" --description "PR details"
 bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
 bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs

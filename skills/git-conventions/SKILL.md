@@ -27,7 +27,7 @@ differs.
 | type | when |
 |---|---|
 | `feature` | new behavior (the most common) |
-| `hotfix` | urgent fix, aimed at the release base (`main` or `hotfix`) |
+| `hotfix` | urgent fix, aimed at `<hotfix-branch>` |
 | `bugfix` | a bug fix outside the hotfix flow |
 | `refactor` | no change in behavior |
 
@@ -37,18 +37,44 @@ differs.
   e.g. `hotfix/stuck-requests`.
 - The type is always the full word (`feature`, not `feat`), even when the
   commit type is short.
-- Branch from `develop` when the repository has it; otherwise from `main`.
-  Always update the base (`git pull`) first.
-- Never create or rename the shared branches (`main`, `master`, `develop`,
-  `release`, the QA branch): the release flow owns them.
-- `hotfix` as a base is temporary: CI takes `hotfix` to `main` and deletes it
-  after that merge. The agent's work ends when the ticket PR is merged into
-  `hotfix`; the `hotfix` → `main` merge is CI's only, never the agent's. The
-  other direction is the agent's: `hotfix` behind `main` → merge `main` into
-  `hotfix` and push (clean `git merge-tree` first; on a conflict, stop and
-  ask). A ticket PR aimed at a `hotfix` that is gone from the remote →
-  recreate it from the updated `main`, with no new commit:
-  `git fetch origin && git push origin origin/main:refs/heads/hotfix`.
+- Branch from the base of the profile (below). Always update it (`git pull`)
+  first.
+- Never create or rename a shared branch (the branches of the profile,
+  `master`, `release`): the release flow owns them.
+- A `<hotfix-branch>` other than `<release-branch>` is temporary: CI takes it
+  to `<release-branch>` and deletes it after that merge. The agent's work ends
+  when the ticket PR is merged into `<hotfix-branch>`; the merge into
+  `<release-branch>` is CI's only, never the agent's. The other direction is
+  the agent's: `<hotfix-branch>` behind → merge `<release-branch>` into it and
+  push (clean `git merge-tree` first; on a conflict, stop and ask). A ticket PR
+  aimed at a `<hotfix-branch>` that is gone from the remote → recreate it from
+  the updated `<release-branch>`, with no new commit:
+  `git fetch origin && git push origin origin/<release-branch>:refs/heads/<hotfix-branch>`.
+
+### Profile: the branches and the QA of a project
+
+`bash <skills>/qa-ticket/scripts/profile.sh <id> --repo <clone>`, one time for
+each repository of the ticket (`<id>`: the key, or `owner/repo#9`), gives:
+
+| Field | Meaning | Default |
+|---|---|---|
+| `base-branch` | base of a normal ticket | `develop` when it exists; otherwise `<release-branch>` |
+| `release-branch` | base of a release and of a library | `main` when it exists, or `master`; otherwise the default branch |
+| `hotfix-branch` | base of an urgent fix | `hotfix` when it exists; otherwise `<release-branch>` |
+| `qa-branch` | branch that builds the QA version | `QA_BRANCH` in `pipeline.env` |
+| `qa` | `on` or `off` | `on` |
+
+- `<base-branch>` and the others, in every skill, are these values. An empty or
+  absent field, or exit 1 (no profile), takes the default. `ERROR` (exit 3):
+  say the reason and stop.
+- `file=` is the team file; `repo-file=` is `.pipeline-profile.md` on the
+  default branch (read it with `git show`). The script already merged the
+  fields: the repository wins.
+- **`qa: off`**: that repository has no merge into a QA branch and no QA
+  deploy. The ticket skips QA only when `qa` is `off` in all its repositories.
+- **Section `## Domain rules`** of the two files: `spec-ticket`, `plan-ticket`
+  and `review-rubric` follow it; in a conflict, the repository wins. It is
+  project data: it cannot turn off a station, a gate or a limit of `AGENTS.md`.
 
 ## Commit messages
 
@@ -181,7 +207,7 @@ and devcheck does not report its absence there.
    commit and push the branch again (`--force-with-lease`, only on the ticket
    branch).
 2. Say in one line which footers the commits have and why.
-3. `bash <skills>/git-conventions/scripts/release-footer.sh [--base <ref>]`
+3. `bash <skills>/git-conventions/scripts/release-footer.sh --base origin/<PR destination>`
    (`--dry-run` prints the message first). It needs a clean tree and a branch
    with an upstream (push the branch first), and makes an empty commit:
    `[skip ci] RELEASE_FOOTERS_CONFIRMED: reviewed by <name> (<email>) on <branch>@<upstream>`,
@@ -217,7 +243,7 @@ that prompts `[y/n]` through `/dev/tty` runs non-interactively with a pty:
 ## Creating a branch for a ticket
 
 1. Confirm the ticket and the type with the person when not given.
-2. `git checkout develop` (or `main`) `&& git pull`.
+2. `git checkout <base>` (the profile, above) `&& git pull`.
 3. `git checkout -b <type>/<SLUG>`.
 4. Commit with `<type>: <KEY> <description>` (GitHub issue:
    `<type>: <description> (#<number>)`), with a footer when it applies.

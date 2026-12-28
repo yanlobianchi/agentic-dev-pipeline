@@ -13,12 +13,15 @@ set -uo pipefail
 ctx=${1:?} ns=${2:?} dep=${3:?} clone=${4:?} commit=${5:?}
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 _cfg="${PIPELINE_CONFIG:-$HOME/.config/agentic-dev-pipeline/pipeline.env}"
+# The environment wins over the file: a project can have its own QA branch
+_branch="${QA_BRANCH:-}" _rules="${IMAGE_TAG_RULES:-}"
 # shellcheck disable=SC1090
 [ -f "$_cfg" ] && . "$_cfg"
+QA_BRANCH="${_branch:-${QA_BRANCH:-}}" IMAGE_TAG_RULES="${_rules:-${IMAGE_TAG_RULES:-}}"
 . "$DIR/kube.sh"
 kube_args "$ctx"
-rules="${IMAGE_TAG_RULES:-}"
-[ -n "$rules" ] || [ -z "${QA_BRANCH:-}" ] || rules="*-$QA_BRANCH.*=$QA_BRANCH"
+rules="$IMAGE_TAG_RULES"
+[ -n "$rules" ] || [ -z "$QA_BRANCH" ] || rules="*-$QA_BRANCH.*=$QA_BRANCH"
 
 image=$(kubectl "${KUBE_ARGS[@]}" -n "$ns" get deploy "$dep" -o jsonpath='{.spec.template.spec.containers[0].image}' 2>/dev/null) &&
   [ -n "$image" ] || { echo "NOT_CHECKED kubectl: no image for $ns/$dep in $ctx"; exit 3; }

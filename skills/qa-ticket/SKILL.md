@@ -19,21 +19,22 @@ The profile says how to test in that team's product.
 
 ## Input
 
-The ticket key, `PROJECT-NUMBER`, in capitals. A GitHub issue (`#9`,
-`owner/repo#9` or its link) has no profile: skip "Profile" and follow "GitHub
-issue" of `qa-core`. With no ticket in one of these forms, ask for it and
-stop. An optional `lean` after the key asks for a lean retest
-(`qa-core`, step 2.3).
+The ticket key, `PROJECT-NUMBER`, in capitals. For a GitHub issue (`#9`,
+`owner/repo#9` or its link), also follow "GitHub issue" of `qa-core`. With no
+ticket in one of these forms, ask for it and stop. An optional `lean` after
+the key asks for a lean retest (`qa-core`, step 2.3).
 
 ## Profile
 
 Before "Before testing" of `qa-core`, run
-`bash <skills>/qa-ticket/scripts/profile.sh <KEY>`.
+`bash <skills>/qa-ticket/scripts/profile.sh <id> --repo <clone>`, as in
+"Profile" of `git-conventions` (with no clone, leave `--repo` out).
 
 | Output | Do |
 |---|---|
 | `file=<path>` and the fields (exit 0) | read the whole file and follow it |
-| exit 1 (no profile for the project) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <PROJECT>". Automatic: stop with that reason, without writing to the ticket |
+| exit 1, or no `file=` (no team profile) | manual: go on with only this skill and `qa-core`, and the report says "no profile for <project>". Automatic: stop with that reason, without writing to the ticket |
+| `qa=off` in every repository of the ticket | say that the project has no QA and stop |
 | `ERROR` (exit 3) | say the reason and stop |
 
 Profiles live in `QA_PROFILES_DIR` (default `profiles/` next to this skill;
@@ -50,11 +51,12 @@ sections:
 | Alternative environment (only with `alternative`) | 3 and 5 |
 | Modules by QA type (optional) | read only the module of the QA type, decided in step 2 |
 
-Frontmatter fields: `profile` (name), `projects` (project keys, space
-separated), `login` (`automatic` or `manual`), `environment`, `alternative`
-(an alternative QA environment; empty when there is none), `slots` and
-`chat-space`. The last two are for the automatic queue; `slots: 0` keeps the
-profile out of it.
+Frontmatter fields: `profile` (name), `projects` (project keys and
+GitHub `owner/repo`, space separated), `login` (`automatic` or `manual`),
+`environment`, `alternative` (an alternative QA environment; empty when there
+is none), `slots` and `chat-space`. The last two are for the automatic queue;
+`slots: 0` keeps the profile out of it. The branch fields, `qa` and the
+section `## Domain rules` are in "Profile" of `git-conventions`.
 
 ## Never
 
@@ -81,6 +83,8 @@ profile out of it.
   inconclusive)" and, when the profile has `alternative`, "Test in
   <alternative>". The deploy tool comes from the profile's "Deployed version"
   section; with none, `qa-core` step 3 holds.
+- Profile with `qa-branch`: in `qa-core` step 3, put `QA_BRANCH=<qa-branch>`
+  before `bash …/deployed-version.sh`.
 - Alternative environment: only with the person's yes, in the cases of the
   profile's "Alternative environment" section.
 

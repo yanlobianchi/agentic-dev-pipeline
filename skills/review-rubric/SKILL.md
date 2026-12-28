@@ -29,6 +29,8 @@ Before reviewing each repository, read its guidance **on the target branch**
 change the rule it is judged by.
 
 - `CLAUDE.md` and `AGENTS.md` at the root, whichever exist.
+- `## Domain rules` of the profile (`git-conventions`, "Profile"). With no
+  script, read `.pipeline-profile.md` on the default branch.
 - The repository skills in `.opencode/skills/` and, from `.claude/skills/`,
   those that are not links to `.opencode` (in `git ls-tree`, a link has mode
   `120000`): the `SKILL.md` and the references it points to for the kind of

@@ -27,6 +27,8 @@ Entry: `dev-ticket` reads the ticket's state and calls the station's skill.
 6. **QA**: `qa-ticket` with the team's profile, on top of `qa-core`.
 7. **Ship**: `ship-ticket`: merges, library releases, bumps, done status.
 
+A project profile (`git-conventions`) can turn off only QA (station 6).
+
 ## Where the spec lives
 
 `<KEY>` and `<SLUG>` are the `key` and the `slug` of `tracker.sh read`.
