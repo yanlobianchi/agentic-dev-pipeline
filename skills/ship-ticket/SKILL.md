@@ -60,7 +60,7 @@ Per library:
 
    | In the repository | Release | Follow |
    |---|---|---|
-   | CI config with a release job on `<release-branch>` (`.github/workflows`, `bitbucket-pipelines.yml`, `.gitlab-ci.yml`) | automatic on merge | `ci --repo <library>` until it succeeds |
+   | CI config with a release job on `<release-branch>` (`.github/workflows`, `bitbucket-pipelines.yml`, `.gitlab-ci.yml`) | automatic on merge | `ci --repo <library>` until it succeeds, in the background (step 4.4) |
    | `Jenkinsfile` | the `<release-branch>` job | the CI tool or its API |
    | only the build file with a release plugin (e.g. `net.researchgate.release`) | manual, in a clean clone in the scratchpad: `./gradlew release -Prelease.useAutomaticVersion=true -Prelease.releaseVersion=<version without -SNAPSHOT> -Prelease.newVersion=<next patch>-SNAPSHOT` (pass both: without them the plugin bumps the last number of a suffixed version, e.g. `1.2.3-X` → `1.2.3-Y-SNAPSHOT`) | `[Gradle Release Plugin]` commits + tag; `gradle.properties` of the base with the next patch |
 
@@ -86,7 +86,8 @@ it can go to step 4 while the release runs.
 
 In a temporary clone of the ticket branch
 (`git clone --reference <local clone> --branch <branch>`), without touching
-the developer's clone:
+the developer's clone. Never on `<base-branch>` or the QA branch, which keeps
+the QA version from devcheck:
 
 - npm: `npm install --package-lock-only --ignore-scripts <package>@<version> --save-exact`.
   The diff stays in `package.json` and `package-lock.json`.
@@ -143,19 +144,8 @@ Done when: each PR is MERGED and each destination build is green.
    - the notice of pending lessons, when the script prints one. Do not start
      the retro.
 
-## Common mistakes
+## Unusual cases
 
-| Situation | Do |
-|---|---|
-| PR with no approval on a ticket with no human review | Merge. Approval is only required for human review. |
-| `merge-pr` returns 400/403 "requires write access to the destination branch" | The developer cannot merge in that repository. Leave the PR open, name in the report who merges it, and go on with the rest of the ticket. |
-| Bump on `<base-branch>` or on the QA branch | The bump goes on the ticket branch. The QA branch keeps the QA version from devcheck. |
-| Expecting a service version from the merge into a `<base-branch>` other than `<release-branch>` | That merge makes no version. The service version comes from the `<release-branch>` release. |
-| Library release green and "done" | Done only with the package published and the tag on the remote (steps 2.4 and 2.5). |
-| Long `sleep` in the foreground | A background poll loop, and wait for the notification. |
-| Hotfix PR whose `<hotfix-branch>` was deleted after an earlier merge, now aimed at `<release-branch>` | It is the hotfix flow: merge there; that build makes the version. |
-| Hotfix PR aimed at a `<hotfix-branch>` behind `<release-branch>` | Merge into it and update it from `<release-branch>` (`git-conventions`). Follow by ancestry: `git tag --contains <PR merge commit>`. |
-| The destination build fails before compiling (a CI credential or shared library) | Not the ticket's failure. Retry once; if it repeats, tell the owner and ask the developer whether the transition waits for a green build. |
-| The `<release-branch>` build passes the tests and fails pushing the image (registry 5xx) | The CI may revert the release by itself and the tag does not stay. Retry once; if it repeats, wait for the registry. |
-| The spec or DevReport says to ask before the deploy | The `<release-branch>` release may write the tag to the deploy repository (GitOps); the deploy happens on the next CD sync. Ask the developer before the merge and say so in the question. |
-| `merge-pr` returns 400 "already closed" | Someone else merged it. Read `closed_by` and the merge commit in `get-pr` and go on to the destination build. |
+`merge-pr` or a build fails, a hotfix, a merge that makes no version, or a
+request to ask before the deploy → read
+`<skills>/ship-ticket/references/unusual.md` before you go on.

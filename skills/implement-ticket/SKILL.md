@@ -59,9 +59,8 @@ An assumption-validation task: run its Verify, write the result in the
 Evidence and in the assumption Status. Confirmed → ✅; fallen → "Stuck".
 
 A ticket with a library and a service: the service task publishes the
-library snapshot per the "Ticket that changes a library and the service that
-uses it" section of `self-review`, without asking. Only a snapshot, never a
-release.
+library snapshot per `<skills>/self-review/references/library-snapshot.md`,
+without asking. Only a snapshot, never a release.
 
 ## Stuck
 

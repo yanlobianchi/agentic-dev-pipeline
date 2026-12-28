@@ -395,7 +395,8 @@ QA is shared: what you change, every team sees.
    approved → Ready for Release; rejected → Ready for Dev; inconclusive stays
    in QA. Exits: 1, nothing written (an image that is not `.png`, a missing
    screenshot, no path to the target or unreadable Jira); 3, Jira failed, and
-   the message says what was written. "Nothing was written": run it again.
+   the message says what was written. "Nothing was written": correct the cause
+   (a missing screenshot: take it or remove the citation) and run it again.
    Otherwise do not run it again, because the attachments and the report would
    be posted twice: finish by hand what is missing.
 
@@ -440,21 +441,3 @@ h2. Failures
 h2. Not validated in QA
 <item, reason, what covers it; or "nothing">
 ```
-
-## Common mistakes
-
-| Mistake | Fix |
-|---|---|
-| Testing without running the gate | Step 1: the ticket may be out of Ready for QA or lack the QA section. |
-| Treating a gate `ERROR` as `SEND_BACK` | Stop: the ticket may be right, and the comment would go out empty. |
-| Testing without checking the deployed version | Step 3: `OUT` gives a false REJECTED. |
-| Assuming the tag has the right `-SNAPSHOT` library | Step 3: compare the image build with the snapshot. |
-| Doing everything on screen | The database or the API are enough for stored state. |
-| Deciding alone, in manual mode, that a TC runs locally | The choice is the person's: ask, with a recommendation. |
-| Taking down or changing a shared service to simulate a failure | Do it locally ("Changing the service in QA"). |
-| Copying production data into QA | Production only gives the scenario's shape. |
-| Waiting for a job with `sleep` | An `until` loop over the state query, in the background. |
-| Following a TC from a DevReport the fix changed | Step 2.2: the newest comment wins. |
-| Rejecting on the first failure | Reproduce it from scratch first. |
-| Forgetting the cleanup | Step 7.1, before the report. |
-| Publishing with a cited screenshot missing | `publish-report.sh` stops before writing; take the screenshot or remove the citation. |

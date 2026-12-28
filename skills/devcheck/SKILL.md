@@ -132,8 +132,8 @@ with its deploy, for a repository with `qa: off`.
 - **Library branches**: also merge into the QA branch.
   - If the library publishes a version from the QA branch, update that
     version in the dependent projects.
-  - If it does not, publish a snapshot by hand (`self-review`, snapshot
-    section).
+  - If it does not, publish a snapshot by hand
+    (`<skills>/self-review/references/library-snapshot.md`).
   - **Watch out**: a library version built from the QA branch is updated on
     the dependents' QA branch — **never** on the ticket's original branch.
 - Commit and push those changes directly on the QA branch.

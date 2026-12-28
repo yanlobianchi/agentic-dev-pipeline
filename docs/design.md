@@ -132,6 +132,18 @@ Each change has a proof: agents with no context fail before it and pass after
 it. `test/run-all.sh` limits the size of the skills, so a rule must earn its
 place.
 
+## References on demand
+
+A `SKILL.md` is read in every ticket that goes through its station. Text for a
+case that is rare goes to a file in `references/` of the skill that owns it, and
+the skill keeps only the case and the path. Three files are like this today: the
+forms of a credential (`review-rubric`), the library snapshot (`self-review`)
+and the unusual cases of a ship (`ship-ticket`).
+
+`retro-ticket` adds a row with its proof, and takes out a row that is obsolete.
+The version is the commit of the toolkit. `test/references.sh` checks the paths
+and the size of each file, so a move cannot hide growth.
+
 ## Safety
 
 - Production is read-only; QA is shared, so test data is marked
