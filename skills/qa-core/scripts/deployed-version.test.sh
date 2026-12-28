@@ -36,6 +36,16 @@ out=$(v reg/app:release-SNAPSHOT "$T/clone" "$C"); rc=$?
 [ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "tag release-SNAPSHOT: the remote release branch" || bad "SNAPSHOT (rc=$rc): $out"
 out=$(IMAGE_TAG_RULES='*-rc.*=release' v reg/app:5.1.0-rc.7 "$T/clone" "$C"); rc=$?
 [ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "IMAGE_TAG_RULES: -rc. checked against release" || bad "rule (rc=$rc): $out"
+# the environment wins over pipeline.env: a project whose QA branch is not the one of the machine
+printf 'QA_BRANCH=other\nIMAGE_TAG_RULES=\n' > "$T/branch.env"
+out=$(PIPELINE_CONFIG="$T/branch.env" v reg/app:2.0.0-qa.3 "$T/clone" "$B"); rc=$?
+[ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "QA_BRANCH of the environment wins over pipeline.env" || bad "QA_BRANCH precedence (rc=$rc): $out"
+printf 'IMAGE_TAG_RULES="*-rc.*=qa"\n' > "$T/rules.env"
+out=$(PIPELINE_CONFIG="$T/rules.env" IMAGE_TAG_RULES='*-rc.*=release' v reg/app:5.1.0-rc.7 "$T/clone" "$C"); rc=$?
+[ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "IMAGE_TAG_RULES of the environment wins over pipeline.env" || bad "rules precedence (rc=$rc): $out"
+printf 'QA_BRANCH=qa\n' > "$T/file.env"
+out=$(PIPELINE_CONFIG="$T/file.env" QA_BRANCH= v reg/app:2.0.0-qa.3 "$T/clone" "$B"); rc=$?
+[ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "with no QA_BRANCH in the environment, pipeline.env holds" || bad "QA_BRANCH of the file (rc=$rc): $out"
 out=$(v "reg/app:sha-${B:0:7}" "$T/clone" "$A"); rc=$?
 [ "$rc" = 0 ] && [[ "$out" == DEPLOYED* ]] && ok "tag with a commit hash: the ancestor is deployed" || bad "sha tag (rc=$rc): $out"
 out=$(v "reg/app:${A:0:9}" "$T/clone" "$B"); rc=$?
