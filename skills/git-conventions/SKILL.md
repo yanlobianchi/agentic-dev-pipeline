@@ -58,8 +58,8 @@ each repository of the ticket (`<id>`: the key, or `owner/repo#9`), gives:
 
 | Field | Meaning | Default |
 |---|---|---|
-| `base-branch` | base of a normal ticket | `develop` when it exists; otherwise the default branch |
-| `release-branch` | base of a release and of a library | the default branch |
+| `base-branch` | base of a normal ticket | `develop` when it exists; otherwise `<release-branch>` |
+| `release-branch` | base of a release and of a library | `main` when it exists, or `master`; otherwise the default branch |
 | `hotfix-branch` | base of an urgent fix | `hotfix` when it exists; otherwise `<release-branch>` |
 | `qa-branch` | branch that builds the QA version | `QA_BRANCH` in `pipeline.env` |
 | `qa` | `on` or `off` | `on` |
