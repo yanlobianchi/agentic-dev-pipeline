@@ -83,10 +83,10 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    "for later". **DRY**: duplicated logic (copied from another place or
    repeated inside the diff) is a blocker — extract it to a common place.
 5. **Credentials** —
-   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` reads the added
-   lines of the diff and of the branch history. It prints a line → judge each
-   one with `<skills>/review-rubric/references/security.md`. A finding is a
-   blocker.
+   `bash <skills>/devcheck/scripts/scan-credentials.sh <base>` (the branch diff
+   and history). It prints a line → read
+   `<skills>/review-rubric/references/security.md` and judge each one. A
+   finding is a blocker.
 
 With no spec, only items 1, 4 and 5 apply.
 

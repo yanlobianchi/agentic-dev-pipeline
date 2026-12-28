@@ -1,7 +1,7 @@
 # Security: credential candidates
 
 Read this file only when `scan-credentials.sh` prints a line. Open each candidate: a candidate is not a finding.
-Never write the value: say its type and where it is.
+Never write the value: say its type and where it is. In a review, `review-rubric` gives the severity of a finding.
 
 | Candidate | Verdict |
 |---|---|

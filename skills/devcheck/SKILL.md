@@ -65,8 +65,9 @@ merge.
      trusted comment with `kind: spec`.
    - **Credentials**: at the root of the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
-     (the branch diff and history). It prints a line → judge each one with the
-     rubric and `<skills>/review-rubric/references/security.md`.
+     (the branch diff and history). It prints a line → read
+     `<skills>/review-rubric/references/security.md` and judge each one
+     with the rubric.
    - **Simplicity**: `ponytail:ponytail-review` on the ticket diff.
    - **Complexity**: the `n` measured in production comes from a read-only
      production query, when you have that access.
@@ -132,8 +133,9 @@ with its deploy, for a repository with `qa: off`.
 - **Library branches**: also merge into the QA branch.
   - If the library publishes a version from the QA branch, update that
     version in the dependent projects.
-  - If it does not, publish a snapshot by hand
-    (`<skills>/self-review/references/library-snapshot.md`).
+  - If it does not, read
+    `<skills>/self-review/references/library-snapshot.md` and publish a
+    snapshot by hand.
   - **Watch out**: a library version built from the QA branch is updated on
     the dependents' QA branch — **never** on the ticket's original branch.
 - Commit and push those changes directly on the QA branch.
