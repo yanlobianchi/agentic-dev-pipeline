@@ -199,9 +199,9 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 
 ### Opening the PRs
 
-Only with no blockers. First, a trigger of
-`<skills>/dev-ticket/references/lessons.md` since the plan with no
-lesson yet → record it, so it goes in this PR.
+Only with no blockers. First, a `Workaround:` line in `.handoff.local.md` or a
+trigger of `<skills>/dev-ticket/references/lessons.md` with no lesson yet →
+record it, so it goes in this PR.
 
 For each repository and branch of the ticket, with
 `<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket

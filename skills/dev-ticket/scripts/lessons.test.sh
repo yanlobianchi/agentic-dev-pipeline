@@ -70,6 +70,20 @@ c "$(section "$(lesson 'qa · escaped' "$(printf 'é%.0s' {1..300})")")"; check 
 c "$(section "$(lesson; lesson; lesson; lesson)")"; bad "4 lessons in a report" "more than 3 lessons"
 c "$(section "free text
 $(lesson)")"; bad "text outside a lesson" "text outside a lesson"
+for x in 'Reviewed by a person' '### Versions' '---' '| a | b |' 'h3. Versions'; do
+  c "$(section "$(lesson)
+
+$x")"; bad "text after the last lesson: $x" "text outside a lesson"
+  c "$(section "$(lesson)
+$x
+")"; [ "$x" = 'Reviewed by a person' ] || bad "right after the lesson: $x" "text outside a lesson"
+done
+for x in … ... TODO tbd - n/a '`<x>`'; do c "$(section "$(lesson 'qa · escaped' "$x")")"; bad "a placeholder: $x" "Context: missing"; done
+for h in '### Lessons (v1)' '## Lessons (v1):' '## 5. Lessons (v1)' '## lessons (v1)' 'h3. Lessons (v1)'; do c "$h
+$(lesson)"; bad "a heading with another form: $h" "heading"; done
+for x in '{noformat}git log{noformat}' '{code}x{code}' '```git log```'; do c "$x
+
+$(section "$(lesson 'qa · idea')")"; bad "a code in one line does not hide the section: $x" "trigger"; done
 c "$(section '')"; bad "a section with no lesson" "no lesson"
 c "$(lesson | sed '1i ## Lessons (v2)')"; bad "an unknown version" "version"
 c "$(lesson | sed '1i ## Lessons')"; bad "no version" "version"
@@ -77,9 +91,10 @@ c "$(section "$(lesson; lesson 'qa · escaped' '')")"; bad "the message names th
 l check "$T/none.md"; check "a file that does not exist is a usage error" '[ $rc = 2 ]'
 
 # ---- check: AC3
-leak() { # leak <rule> <value>: in each field, and never printed
+leak() { # leak <rule> <value>: refused, and never printed
+  V=$2
   c "$(section "$(lesson 'qa · escaped' a b c "the output was $2 there")")"
-  check "refuses $1 and does not print it: ${2:0:12}..." '[ $rc = 1 ] && grep -q "Evidence: '"$1"'" "$T/out" && ! grep -qF -- "'"$2"'" "$T/out" "$T/err"'
+  check "refuses $1 and does not print it: ${2:0:12}..." '[ $rc = 1 ] && grep -q "Evidence: '"$1"'" "$T/out" && ! grep -qF -- "$V" "$T/out" "$T/err"'
 }
 leak credential 'password: s3cr3tReal'
 leak credential 'DB_PASSWORD=hunter2x'
@@ -91,6 +106,13 @@ leak credential 'postgresql://app:s3cr3t@db/x'
 leak credential 'Bearer abcdefghij0123456789'
 leak credential 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIi'
 leak credential '-----BEGIN RSA PRIVATE KEY-----'
+leak credential '**password:** hunter2x'
+leak credential 'pwd=hunter2x'
+leak credential 'DB_PWD: hunter2x'
+leak credential 'credential: hunter2x'
+leak credential 'AccountKey=abcd1234abcd=='
+leak credential 'curl -u admin:hunter2x host'
+leak credential '${DB_PASSWORD}, password: hunter2x'
 leak e-mail 'maria.silva@example.com'
 leak 'private address' '10.1.2.3'
 leak 'private address' '192.168.0.7'
@@ -102,8 +124,14 @@ leak 'personal number' '123.456.789-09'
 leak 'personal number' '12345678909'
 c "$(section "$(lesson 'qa · escaped' 'the token expired and the password field is empty' 'version 10.2.3 of the basic authentication' 'read the api key from the vault' 'commit ba27837, PR 26 and https://github.com/acme/app/pull/26')")"
 check "plain words, a version and a link are not a leak" '[ $rc = 0 ]'
-printf '# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
+for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql'; do
+  c "$(section "$(lesson 'qa · escaped' "$x")")"; check "ordinary text is not a leak: $x" '[ $rc = 0 ]'
+done
+printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
 leak 'local list' 'the ACME HEALTH system'
+leak 'local list' 'first name co'
+leak 'local list' 'Acme-Health'
+leak 'local list' '**Acme** Health'
 leak 'local list' 'acm_api'
 leak 'local list' 'zeta+co'
 c "$(section "$(lesson 'qa · escaped' 'an acmatic word')")"; check "a short term matches only a whole word; with a list there is no warning" '[ $rc = 0 ] && [ ! -s "$T/err" ]'
@@ -133,7 +161,7 @@ new() { # new: a remote with main, and a clone on the branch feature/9-x with on
 ticket() { # ticket <github|jira> [comment file, trusted, kind]...: the output of tracker.sh read
   local t=$1 cs='[]'; shift
   while [ $# -gt 0 ]; do cs=$(jq --rawfile b "$1" --argjson t "$2" --arg k "$3" '. + [{body: $b, trusted: $t, kind: $k}]' <<<"$cs"); shift 3; done
-  if [ "$t" = jira ]; then jq '{tracker: "jira", id: "BILL-9", key: "BILL-9", slug: "BILL-9", comments: .}' <<<"$cs"
+  if [ "$t" = jira ]; then git checkout -q -B feature/BILL-9-x; jq '{tracker: "jira", id: "BILL-9", key: "BILL-9", slug: "BILL-9", comments: .}' <<<"$cs"
   else jq '{tracker: "github", id: "acme/app#9", key: "#9", slug: "9", comments: .}' <<<"$cs"; fi > "$T/t.json"
 }
 F=docs/lessons/9.md
@@ -155,6 +183,17 @@ check "a Jira ticket: file and message with its key" '[ $rc = 0 ] && [ -f docs/l
 for b in main develop master release hotfix; do
   new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit refuses the shared branch $b" '[ $rc = 3 ] && [ ! -e $F ] && clean'
 done
+for b in feature/20-other qa homolog release/9 hotfix/2.9 feature/BILL-9-x feature/90; do
+  new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit refuses a branch that is not of the ticket 9: $b" '[ $rc = 3 ] && [ ! -e $F ] && clean'
+done
+for b in feature/9 bugfix/9-x dev-feature-9 9; do
+  new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit accepts the branch $b" '[ $rc = 0 ]'
+done
+new; ticket jira; one; git checkout -q -B feature/BILL-90; l commit "$T/t.json" "$T/s.md"; check "BILL-90 is not the branch of BILL-9" '[ $rc = 3 ]'
+new; ticket github; one; l commit "$T/t.json" "$T/s.md"; echo '- password: hunter2x' >> $F; one 'qa · escaped' two; l commit "$T/t.json" "$T/s.md"
+check "an edit by hand does not enter the commit" '[ $rc = 3 ] && ! git log -p | grep -q hunter2x && grep -q hunter2x $F'
+printf '\n## Notes\n' > "$T/notes"; git checkout -q $F; cat "$T/notes" >> $F; git commit -qam notes; l commit "$T/t.json" "$T/s.md"
+check "a file in another format is an error, and it does not change" '[ $rc = 3 ] && [ "$(count $F)" = 1 ] && clean'
 new; ticket github; one; git checkout -q --detach; l commit "$T/t.json" "$T/s.md"; check "commit refuses a detached HEAD" '[ $rc = 3 ] && [ ! -e $F ]'
 new; ticket github; one; mkdir -p sub; cd sub; l commit "$T/t.json" "$T/s.md"; cd ..; check "commit works from a folder of the repository" '[ $rc = 0 ] && [ -f $F ]'
 new; ticket github; one; printf '#!/bin/sh\nexit 1\n' > .git/hooks/pre-commit; chmod +x .git/hooks/pre-commit; l commit "$T/t.json" "$T/s.md"
@@ -176,7 +215,7 @@ check "an untrusted comment, a spec and a code block give no lesson" '[ $rc = 0 
 
 # AC6: after the merge, one PR from the base branch
 new; ticket github "$T/r.md" true ''; one 'ship · workaround' 'ship context'; git checkout -q main; l pr "$T/t.json" main "$T/s.md"
-B=feature/9-lessons
+B=feature/9-record-lessons
 check "pr puts the lessons of the reports and of ship in one PR" '[ $rc = 0 ] && grep -q "pull/7" "$T/out" && [ "$(grep -c "^pr create" "$PRS.calls")" = 1 ] && [ "$(git show "origin/$B:$F" 2> /dev/null | grep -c "^- .*Lesson")" = 4 ]'
 check "the PR goes from the lessons branch to the base, and names the ticket" 'grep -qx -- "$B" "$PRS" && grep -qx main "$PRS" && grep -q "Part of acme/app#9" "$PRS" && grep -q "(#9)" "$PRS"'
 check "the PR has only the lessons file" '[ "$(git diff --name-only origin/main "origin/$B")" = "$F" ]'
@@ -185,6 +224,9 @@ l pr "$T/t.json" main "$T/s.md"; check "a second run opens no second PR and no c
 one 'ship · escaped' 'a later lesson'; l pr "$T/t.json" main "$T/s.md"; check "a later lesson goes to the same PR" '[ $rc = 0 ] && [ "$(grep -c "^pr create" "$PRS.calls")" = 1 ] && [ "$(git show "origin/$B:$F" | grep -c "^- .*Lesson")" = 5 ]'
 new; ticket github; one 'ship · workaround'; GH_FAIL=1 l pr "$T/t.json" main "$T/s.md"; check "a PR that fails: exit 3, and the message says that the branch is there" '[ $rc = 3 ] && grep -q "$B" "$T/err"'
 l pr "$T/t.json" main "$T/s.md"; check "the next run opens the PR of that branch" '[ $rc = 0 ] && [ -s "$PRS" ] && [ "$(git rev-list --count origin/main.."origin/$B")" = 1 ]'
+new; ticket github; one 'ship · workaround'; l pr "$T/t.json" main "$T/s.md"; git checkout -q main; git merge -q --squash "origin/$B" > /dev/null; git commit -qm squash; git push -q; rm -f "$PRS"
+one 'ship · escaped' 'a later lesson'; l pr "$T/t.json" main "$T/s.md"
+check "after a squash merge, a later lesson gets a new branch with no conflict" '[ $rc = 0 ] && [ -s "$PRS" ] && git merge-tree --write-tree origin/main "origin/$B-2" > /dev/null && [ "$(git show "origin/$B-2:$F" | grep -c "^- .*Lesson")" = 2 ]'
 new; ticket github "$T/r.md" true ''; l commit "$T/t.json"; git push -q; git checkout -q main; git merge -q --no-ff -m m feature/9-x; git push -q; rm -f "$PRS.calls"
 l pr "$T/t.json" main; check "the lessons that went with the ticket need no other PR" '[ $rc = 0 ] && [ ! -e "$PRS.calls" ] && [ "$(heads)" = 2 ]'
 new; ticket github; one 'ship · stuck' 'password: s3cr3tReal'; l pr "$T/t.json" main "$T/s.md"; check "pr with only a refused lesson: no branch and no PR" '[ $rc = 1 ] && [ ! -e "$PRS.calls" ] && [ "$(heads)" = 2 ]'

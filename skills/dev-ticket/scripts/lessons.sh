@@ -19,7 +19,7 @@ usage() { sed -n 's/^# \(Usage: \| \{7\}\)lessons.sh/usage: lessons.sh/p' "${BAS
 
 TERMS='[]'
 if [ -n "${LESSONS_DENYLIST:-}" ]; then
-  TERMS=$(jq -Rsc 'split("\n") | map(gsub("^\\s+|\\s+$"; "") | select(. != "" and (startswith("#") | not)))' "$LESSONS_DENYLIST" 2> /dev/null) ||
+  TERMS=$(jq -Rsc 'ltrimstr("\ufeff") | split("\n") | map(gsub("^\\s+|\\s+$"; "") | select(. != "" and (startswith("#") | not)))' "$LESSONS_DENYLIST" 2> /dev/null) ||
     die 3 "cannot read the file of LESSONS_DENYLIST: $LESSONS_DENYLIST"
 fi
 parse() { jq -Rs --argjson terms "$TERMS" -f "$DIR/lessons.jq" || die 3 "could not read the text"; }
@@ -54,15 +54,18 @@ pending() { # pending <text of the lessons file>: the lessons of FOUND that are 
     | reduce .[] as $l ({k: $k, new: []}; ($l | key) as $x | if .k | index([$x]) then . else .k += [$x] | .new += [$l] end) | .new' <<<"$FOUND"
 }
 record() { # record <folder of the repository>: writes and commits the new lessons. NEW = how many
-  local dir=$1 path="$1/$FILE" old='' new
+  local dir=$1 path="$1/$FILE" old='' new text
   [ ! -f "$path" ] || old=$(cat "$path")
   new=$(pending "$old") || exit 3
   NEW=$(jq length <<<"$new")
   [ "$NEW" -gt 0 ] || return 0
+  [ -z "$(git -C "$dir" status --porcelain -- "$FILE")" ] || die 3 "$FILE has changes that this script did not make. Commit or restore it first."
+  text=$(if [ -n "$old" ]; then printf '%s\n' "$old"; else printf '# Lessons (v1) — %s\n\n' "$ID"; fi
+    jq -r '.[] | "- **Lesson:** \(.station) · \(.trigger)\n  - **Context:** \(.context)\n  - **Symptom:** \(.symptom)\n  - **Decision:** \(.decision)\n  - **Evidence:** \(.evidence)"' <<<"$new")
+  parse <<<"$text" | jq -e --argjson n "$NEW" --argjson old "$(parse <<<"$old")" 'length == 1 and (.[0].lessons | length) == $n + ([$old[].lessons[]] | length)' > /dev/null ||
+    die 3 "$FILE is not in the format of the contract: correct it first. Nothing was recorded."
   mkdir -p "${path%/*}" || die 3 "cannot write $FILE"
-  { if [ -n "$old" ]; then printf '%s\n' "$old"; else printf '# Lessons (v1) — %s\n\n' "$ID"; fi
-    jq -r '.[] | "- **Lesson:** \(.station) · \(.trigger)\n  - **Context:** \(.context)\n  - **Symptom:** \(.symptom)\n  - **Decision:** \(.decision)\n  - **Evidence:** \(.evidence)"' <<<"$new"
-  } > "$path"
+  printf '%s\n' "$text" > "$path"
   if ! { git -C "$dir" add -- "$FILE" && git -C "$dir" commit -q -m "$MESSAGE" -- "$FILE"; } >&2; then
     git -C "$dir" reset -q -- "$FILE"
     if [ -n "$old" ]; then printf '%s\n' "$old" > "$path"; else rm -f "$path"; rmdir -p "${path%/*}" 2> /dev/null; fi
@@ -82,13 +85,18 @@ ticket() { # ticket <ticket.json>
 }
 
 open_pr() { # open_pr <base>
-  local base=$1 branch="feature/$SLUG-lessons" start slug host pr
+  local base=$1 name="feature/$SLUG-record-lessons" branch start on_branch n=1 slug host pr
   git -C "$ROOT" fetch -q origin "+refs/heads/$base:refs/remotes/origin/$base" >&2 || die 3 "could not read the branch $base of origin"
   start="origin/$base"
   local on_base; on_base=$(pending "$(git -C "$ROOT" show "$start:$FILE" 2> /dev/null)") || exit 3
   if [ "$on_base" = '[]' ]; then echo "no new lesson: no PR"; return; fi
-  # The branch of an earlier run: go on from there
-  if git -C "$ROOT" fetch -q origin "+refs/heads/$branch:refs/remotes/origin/$branch" 2> /dev/null; then start="origin/$branch"; fi
+  # The branch of an earlier run: go on from there, but not from one whose lessons are already on the base (merged, also by squash)
+  branch=$name
+  while git -C "$ROOT" fetch -q origin "+refs/heads/$branch:refs/remotes/origin/$branch" 2> /dev/null; do
+    on_branch=$(parse < <(git -C "$ROOT" show "origin/$branch:$FILE" 2> /dev/null) | jq -c '[.[].lessons[]]') || exit 3
+    if [ "$(FOUND=$on_branch pending "$(git -C "$ROOT" show "origin/$base:$FILE" 2> /dev/null)")" != '[]' ]; then start="origin/$branch"; break; fi
+    n=$((n + 1)) branch="$name-$n"
+  done
   TMP=$(mktemp -d); trap 'git -C "$ROOT" worktree remove --force "$TMP/w" 2> /dev/null; rm -rf "${TMP:?}"' EXIT
   git -C "$ROOT" worktree add -q --detach "$TMP/w" "$start" >&2 || die 3 "could not make a temporary worktree"
   record "$TMP/w"
@@ -121,8 +129,10 @@ case "$cmd" in
     [ $# -ge 1 ] || usage
     ticket "$1"; shift
     branch=$(git symbolic-ref --short -q HEAD) || die 3 "no branch: check out the ticket branch"
-    default=$(git symbolic-ref --short -q refs/remotes/origin/HEAD)
-    case "$branch" in main|master|develop|release|hotfix|"${default#origin/}") die 3 "$branch is a shared branch: check out the ticket branch" ;; esac
+    # The branch has the slug (git-conventions). A number is only the issue: not 2.9, not BILL-9
+    own="(^|[^[:alnum:]])$SLUG([^0-9]|\$)"
+    [[ ! "$SLUG" =~ ^[0-9]+$ ]] || own="(^|[^[:alnum:].-]|[^A-Z]-)$SLUG([^[:alnum:].]|\$)"
+    [[ "$branch" =~ $own && "$branch" != release/* ]] || die 3 "$branch is not a branch of $ID: check out the ticket branch"
     collect "$@"
     footer=$(git log -1 --format=%s | grep -c RELEASE_FOOTERS_CONFIRMED)
     record "$ROOT"

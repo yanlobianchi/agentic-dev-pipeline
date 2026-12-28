@@ -32,7 +32,7 @@ One case gives one lesson, from the station that finds it. With two triggers, us
   - **Evidence:** commit ba27837 closed the issue at the merge
 ```
 
-In wiki markup (the QA Report): `h2. Lessons (v1)`, `* *Lesson:* qa · sent-back`, `** *Context:* …`.
+In wiki markup (the QA Report): `h2. Lessons (v1)`, `* *Lesson:* qa · sent-back`, `** *Context:* a context`.
 
 - The first line has the station where the case showed up (`spec`, `plan`, `implement`, `self-review`, `devcheck`, `qa`, `ship`) and the trigger.
 - Every field is necessary, with 300 characters at most. A report has 3 lessons at most.
@@ -46,14 +46,17 @@ In wiki markup (the QA Report): `h2. Lessons (v1)`, `* *Lesson:* qa · sent-back
 |---|---|
 | `spec-ticket`, `plan-ticket`, `self-review` | on the ticket branch: `<tracker> read <id> > <ticket.json>`, then `<lessons> commit <ticket.json> [<file with the section>]`. It also takes the lessons of the reports on the ticket. The next push of the branch publishes it |
 | `devcheck`, `qa-ticket` | put the section in the report, and run `<lessons> check <report>` before you publish it. `plan-ticket` or `ship-ticket` copies it to the file |
-| `ship-ticket`, after the merge | `<tracker> read <id> > <ticket.json>`, then `<lessons> pr <ticket.json> <base-branch> [<file with the section>]`. It opens a PR only for lessons that are not on the base. **Never merge that PR**: a person reads it first |
+| `ship-ticket`, after the merge | `<tracker> read <id> > <ticket.json>`, then `<lessons> pr <ticket.json> <destination of the ticket's PR> [<file with the section>]`. It opens a PR only for lessons that are not on the base. **Never merge that PR**: a person reads it first |
 
 `<tracker>` is in `tracker.md`. With no credential, write in `<ticket.json>` the fields `tracker`, `id`, `key` and `slug` of that contract, and give
 each section in a file.
 
+- A station notes a workaround as a line `Workaround: <what did not fit>` in `.handoff.local.md`. `self-review` records these lines. A case that comes after its PR
+  is open: `commit` and push, and the same PR takes it.
 - Never edit the lessons file by hand: the script checks each lesson before the commit.
 - Exit 1: the script refused a lesson, and recorded the others. Correct the text and run it again. If you cannot, leave the lesson out and tell the developer.
-  A lesson never delays the work of the station.
+  A lesson never delays the work of the station. For a refused lesson of a comment, give the corrected text in a file. The comment gives exit 1 again in each run.
+- To take a lesson out before the merge, take it out of the comment too. If not, the next run records it again.
 - Exit 3: a setting, git or the git host failed. The message says what to do.
 - The warning about `LESSONS_DENYLIST` goes in your summary to the developer: nobody checked the names.
 - `commit` can say that the release-footer commit is not the last one. Then make a new one (`git-conventions`). The PR of `ship-ticket` does not need one: it changes

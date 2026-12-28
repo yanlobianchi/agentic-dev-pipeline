@@ -103,6 +103,24 @@ too, such as `estimate:4h`. GitHub creates a missing label at its first use.
 | `QA_BRANCH` | `qa` | the branch devcheck merges into to build the QA version, when the profile has no `qa-branch` |
 | `IMAGE_TAG_RULES` | `*-$QA_BRANCH.*=$QA_BRANCH` | `"<glob>=<branch>"` pairs: which branch an image tag was built from |
 
+### Lessons log
+
+A station records a lesson in `docs/lessons/` of the project
+([contract](../skills/dev-ticket/references/lessons.md)). The git history is
+permanent, so `lessons.sh` checks each lesson before the commit.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `LESSONS_DENYLIST` | empty | path of a file with the names of customers and employers, one on each line. A line that starts with `#` is a comment. Keep the file out of git |
+
+- A term with 4 or more characters matches inside a word, in capitals or not. A
+  shorter one matches only a whole word. Write each form of a name, with and
+  without accents.
+- With no list, the script gives a warning and goes on. A path that does not
+  exist is an error.
+- The script does not know a name that is not in the list. Read each lesson
+  before you merge it.
+
 ### Profiles
 
 A profile gives the branches of a project, turns off its QA and holds its
@@ -122,24 +140,6 @@ default.
 base-branch: main
 qa: off
 ---
-
-### Lessons log
-
-A station records a lesson in `docs/lessons/` of the project
-([contract](../skills/dev-ticket/references/lessons.md)). The git history is
-permanent, so `lessons.sh` checks each lesson before the commit.
-
-| Setting | Default | Meaning |
-|---|---|---|
-| `LESSONS_DENYLIST` | empty | path of a file with the names of customers and employers, one on each line. A line that starts with `#` is a comment. Keep the file out of git |
-
-- A term with 4 or more characters matches inside a word, in capitals or not. A
-  shorter one matches only a whole word. Write each form of a name, with and
-  without accents.
-- With no list, the script gives a warning and goes on. A path that does not
-  exist is an error.
-- The script does not know a name that is not in the list. Read each lesson
-  before you merge it.
 
 ## Domain rules
 
