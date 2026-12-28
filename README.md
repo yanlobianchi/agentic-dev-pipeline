@@ -59,6 +59,7 @@ More in [docs/design.md](docs/design.md).
 | 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | What counts as a finding, with which facts, and what blocks. |
 | 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) on [`qa-core`](skills/qa-core/SKILL.md) | Gate, test script from the DevReport, deployed-version check, test data, execution, verdict, report with screenshots. Per-team knowledge lives in a [profile](skills/qa-ticket/profiles/example.md). |
 | 7 | [`ship-ticket`](skills/ship-ticket/SKILL.md) | Merges, library releases, dependency bumps, done status. |
+| — | [`retro-ticket`](skills/retro-ticket/SKILL.md) | On request: turns the recorded lessons of a project into one PR here, with a proof for each change. A person approves it. |
 | — | [`git-conventions`](skills/git-conventions/SKILL.md) | Branches, Conventional Commits with the ticket key, BREAKING CHANGE / DOWNTIME / RECREATE footers, release-footer commit. |
 | — | [`ste-writing`](skills/ste-writing/SKILL.md) | Simplified Technical English for reports and comments people read. |
 
@@ -77,6 +78,7 @@ writes at all). Automatic QA and screenshots in the report are for Jira only.
 | `qa-core/scripts/publish-report.sh` | attaches screenshots, posts the QA report, fixes image widths, moves the ticket |
 | `dev-ticket/scripts/tracker.sh` | one ticket interface for Jira (REST) and GitHub Issues (`gh`): read, take, comment, status, link a PR ([contract](skills/dev-ticket/references/tracker.md)) |
 | `dev-ticket/scripts/lessons.sh` | checks the lessons of a ticket and records them in `docs/lessons/` of the project: in the ticket's PR, or in a small PR after the merge ([contract](skills/dev-ticket/references/lessons.md)) |
+| `retro-ticket/scripts/retro.sh` | the lessons that no retro handled, and the checked PR of a retro in this repository |
 | `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
 | `devcheck/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
 | `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |

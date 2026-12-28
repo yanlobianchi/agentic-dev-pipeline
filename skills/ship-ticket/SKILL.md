@@ -128,7 +128,9 @@ Done when: each PR is MERGED and each destination build is green.
    (`PIPE_TO_DONE` in `pipeline.env`; on GitHub, it closes the issue). Check
    the stage after.
 2. Record the lessons of the reports and of this station, a new gotcha
-   included: `<skills>/dev-ticket/references/lessons.md` ("Record").
+   included: `<skills>/dev-ticket/references/lessons.md` ("Record"). Then
+   `bash <skills>/retro-ticket/scripts/retro.sh due <base-branch>`, in the
+   ticket's main repository. An error there does not delay the ship.
 3. Report to the developer (**REQUIRED SUB-SKILL:** `ste-writing` for the
    text):
    - version made per library;
@@ -137,7 +139,9 @@ Done when: each PR is MERGED and each destination build is green.
    - deviations, such as a tag created by hand or an unexpected version;
    - devcheck medium findings that are still open. They belong to the
      developer: list them, without fixing;
-   - the PR of the lessons, which a person merges.
+   - the PR of the lessons, which a person merges;
+   - the notice of pending lessons, when the script prints one. Do not start
+     the retro.
 
 ## Common mistakes
 

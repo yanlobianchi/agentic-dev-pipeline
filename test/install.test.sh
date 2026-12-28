@@ -15,7 +15,7 @@ check "dry run changes nothing" '[ ! -e "$T/.claude/skills/qa-core" ] && [ ! -e 
 bash "$ROOT/install.sh" --rules > "$T/out"
 check "links a skill" '[ "$(readlink "$T/.claude/skills/qa-core")" = "$ROOT/skills/qa-core" ]'
 expected="agents/backend.md agents/frontend-angular.md agents/library.md skills/dev-ticket skills/devcheck
-skills/git-conventions skills/implement-ticket skills/plan-ticket skills/qa-core skills/qa-ticket skills/review-rubric
+skills/git-conventions skills/implement-ticket skills/plan-ticket skills/qa-core skills/qa-ticket skills/retro-ticket skills/review-rubric
 skills/self-review skills/ship-ticket skills/spec-ticket skills/ste-writing skills/team-ticket"
 installed=$(cd "$T/.claude" && find skills agents -mindepth 1 -maxdepth 1 -type l | sort | xargs)
 check "installs exactly the expected names" '[ "$installed" = "$(xargs <<<"$expected")" ]'
