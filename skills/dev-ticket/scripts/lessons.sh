@@ -129,10 +129,9 @@ case "$cmd" in
     [ $# -ge 1 ] || usage
     ticket "$1"; shift
     branch=$(git symbolic-ref --short -q HEAD) || die 3 "no branch: check out the ticket branch"
-    # The branch has the slug (git-conventions). A number is only the issue: not 2.9, not BILL-9
-    own="(^|[^[:alnum:]])$SLUG([^0-9]|\$)"
-    [[ ! "$SLUG" =~ ^[0-9]+$ ]] || own="(^|[^[:alnum:].-]|[^A-Z]-)$SLUG([^[:alnum:].]|\$)"
-    [[ "$branch" =~ $own && "$branch" != release/* ]] || die 3 "$branch is not a branch of $ID: check out the ticket branch"
+    # The slug is the first number of the branch (git-conventions). A number is only the issue: not BILL-9
+    own="^([^0-9]*[^[:alnum:]])?$SLUG([^[:alnum:].]|\$)" key="[A-Z]-$SLUG" shared='^(qa|releases?)[/-]'
+    [[ "$branch" =~ $own && ! "$branch" =~ $shared ]] && { [[ ! "$SLUG" =~ ^[0-9]+$ || "$branch" == *GH-* ]] || [[ ! "$branch" =~ $key ]]; } || die 3 "$branch is not a branch of $ID: check out the ticket branch"
     collect "$@"
     footer=$(git log -1 --format=%s | grep -c RELEASE_FOOTERS_CONFIRMED)
     record "$ROOT"

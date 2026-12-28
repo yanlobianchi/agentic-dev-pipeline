@@ -84,6 +84,17 @@ $(lesson)"; bad "a heading with another form: $h" "heading"; done
 for x in '{noformat}git log{noformat}' '{code}x{code}' '```git log```'; do c "$x
 
 $(section "$(lesson 'qa · idea')")"; bad "a code in one line does not hide the section: $x" "trigger"; done
+i=0; for x in 'Output: {noformat}\nx\n{noformat}' '{noformat}\nx{noformat}' '{noformat}x\ny{noformat}' '{code:java}\n{noformat}\n{code}' '```\n{code}\n```' 'the text `{code}` opens a block'; do
+  i=$((i + 1)); c "$(printf "$x")
+
+$(section "$(lesson 'qa · idea')")"; bad "a closed block does not hide the section ($i)" "trigger"; done
+i=0; for x in '````markdown\n%s\n````' '```\n%s\n```' '~~~\n%s\n~~~' '````\n```\n%s\n```\n````' '{noformat}\n%s\n{noformat}' 'Example: {code}\n%s\n{code}'; do
+  i=$((i + 1)); c "$(printf -- "$x" "$(section "$(lesson 'qa · idea')")")"; check "a section in a code block is an example ($i)" '[ $rc = 0 ] && [ ! -s "$T/out" ]'; done
+c "$(printf '```\nopen\n\n%s' "$(section "$(lesson)")")"; bad "a block that does not close before the section" "code block"
+c "$(section "$(lesson)
+- **Result:** ok")"; bad "another list item right after the lesson" "text outside a lesson"
+c "$(section "$(lesson)
+    #9 has the rest of the text")"; check "a line that starts with a number of a ticket goes on with the field" '[ $rc = 0 ]'
 c "$(section '')"; bad "a section with no lesson" "no lesson"
 c "$(lesson | sed '1i ## Lessons (v2)')"; bad "an unknown version" "version"
 c "$(lesson | sed '1i ## Lessons')"; bad "no version" "version"
@@ -112,6 +123,9 @@ leak credential 'DB_PWD: hunter2x'
 leak credential 'credential: hunter2x'
 leak credential 'AccountKey=abcd1234abcd=='
 leak credential 'curl -u admin:hunter2x host'
+leak credential 'curl -uadmin:hunter2x host'
+leak credential 'curl --user admin:hunter2x host'
+leak credential 'Bearer abcdefghijabcdefghijabcdefghij'
 leak credential '${DB_PASSWORD}, password: hunter2x'
 leak e-mail 'maria.silva@example.com'
 leak 'private address' '10.1.2.3'
@@ -124,7 +138,7 @@ leak 'personal number' '123.456.789-09'
 leak 'personal number' '12345678909'
 c "$(section "$(lesson 'qa · escaped' 'the token expired and the password field is empty' 'version 10.2.3 of the basic authentication' 'read the api key from the vault' 'commit ba27837, PR 26 and https://github.com/acme/app/pull/26')")"
 check "plain words, a version and a link are not a leak" '[ $rc = 0 ]'
-for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql'; do
+for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql' 'docker run -u 1000:1000 image' 'PWD=/workspace in the job'; do
   c "$(section "$(lesson 'qa · escaped' "$x")")"; check "ordinary text is not a leak: $x" '[ $rc = 0 ]'
 done
 printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
@@ -138,6 +152,8 @@ c "$(section "$(lesson 'qa · escaped' 'an acmatic word')")"; check "a short ter
 c "$(section "$(lesson 'qa · escaped' "a b" 'Acme
     Health in two lines')")"; check "a term in two lines is found" '[ $rc = 1 ]'
 export LESSONS_DENYLIST="$T/no-list"; c "$(section "$(lesson)")"; check "a list that does not exist is an error, not an approval" '[ $rc = 3 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
+echo 'C++' > "$T/symbols"; export LESSONS_DENYLIST="$T/symbols"; leak 'local list' 'the c++ team'
+c "$(section "$(lesson 'qa · escaped' 'a class in C and Java')")"; check "a term with symbols is not only its letter" '[ $rc = 0 ]'
 : > "$T/empty"; export LESSONS_DENYLIST="$T/empty"; c "$(section "$(lesson)")"; check "an empty list gives the warning" '[ $rc = 0 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
 unset LESSONS_DENYLIST
 
@@ -184,13 +200,13 @@ check "a Jira ticket: file and message with its key" '[ $rc = 0 ] && [ -f docs/l
 for b in main develop master release hotfix; do
   new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit refuses the shared branch $b" '[ $rc = 3 ] && [ ! -e $F ] && clean'
 done
-for b in feature/20-other qa homolog release/9 hotfix/2.9 feature/BILL-9-x feature/90; do
+for b in feature/20-other qa homolog release/9 hotfix/2.9 feature/BILL-9-x feature/90 feature/20-fix-9-items feature/PROJ-20-phase-9 release-9 releases/9 qa-9; do
   new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit refuses a branch that is not of the ticket 9: $b" '[ $rc = 3 ] && [ ! -e $F ] && clean'
 done
-for b in feature/9 bugfix/9-x dev-feature-9 9; do
+for b in feature/9 bugfix/9-x dev-feature-9 feature/GH-9-x 9; do
   new; ticket github; one; git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "commit accepts the branch $b" '[ $rc = 0 ]'
 done
-new; ticket jira; one; git checkout -q -B feature/BILL-90; l commit "$T/t.json" "$T/s.md"; check "BILL-90 is not the branch of BILL-9" '[ $rc = 3 ]'
+new; ticket jira; one; for b in feature/BILL-90 feature/BILL-20-after-BILL-9 feature/XBILL-9; do git checkout -q -B "$b"; l commit "$T/t.json" "$T/s.md"; check "$b is not a branch of BILL-9" '[ $rc = 3 ]'; done
 new; ticket github; one; l commit "$T/t.json" "$T/s.md"; echo '- password: hunter2x' >> $F; one 'qa · escaped' two; l commit "$T/t.json" "$T/s.md"
 check "an edit by hand does not enter the commit" '[ $rc = 3 ] && ! git log -p | grep -q hunter2x && grep -q hunter2x $F'
 printf '\n## Notes\n' > "$T/notes"; git checkout -q $F; cat "$T/notes" >> $F; git commit -qam notes; l commit "$T/t.json" "$T/s.md"

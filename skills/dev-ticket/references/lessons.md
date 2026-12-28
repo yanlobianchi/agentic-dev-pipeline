@@ -56,6 +56,8 @@ each section in a file.
 - Never edit the lessons file by hand: the script checks each lesson before the commit.
 - Exit 1: the script refused a lesson, and recorded the others. Correct the text and run it again. If you cannot, leave the lesson out and tell the developer.
   A lesson never delays the work of the station. For a refused lesson of a comment, give the corrected text in a file. The comment gives exit 1 again in each run.
+- The check can refuse ordinary text, such as `token: missing`. Use other words.
+- The destination branch is gone (a hotfix)? Use `<release-branch>`.
 - To take a lesson out before the merge, take it out of the comment too. If not, the next run records it again.
 - Exit 3: a setting, git or the git host failed. The message says what to do.
 - The warning about `LESSONS_DENYLIST` goes in your summary to the developer: nobody checked the names.
