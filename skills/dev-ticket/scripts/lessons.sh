@@ -5,8 +5,8 @@
 #        lessons.sh pr <ticket.json> <base> [<text>...]  opens a PR to <base> with the lessons that are not there yet
 #        lessons.sh list                                 prints each lesson of the standard input as JSON, with an id
 #        lessons.sh scan [<owner/repo> [<lessons>]]      checks any text in the standard input, and prints the rules that it breaks
-# scan with the name of a project: the text leaves that project. So the local list is necessary, and 6 words in sequence of <lessons>, the
-# output of list, are refused.
+# scan with the name of a project: the text leaves that project. So the local list is necessary, and 6 words in sequence of the file
+# <lessons> are refused. The file is the raw text, so a lesson that check refuses counts too.
 # <ticket.json> is the output of tracker.sh read: the lessons come from its trusted comments and from each <text>.
 # commit and pr check each lesson first: a refused one never enters the file. A message names the rule, never the value.
 # Exit: 0 done, or no lesson · 1 a lesson was refused · 2 wrong use · 3 a setting, git or the git host failed
@@ -143,7 +143,7 @@ case "$cmd" in
     if [ $# -ge 1 ]; then
       [ "$TERMS" != '[]' ] || die 3 "set LESSONS_DENYLIST (docs/configuration.md): with no list, nobody checks the names, and this text leaves $1"
       TERMS=$(jq -c --arg t "$1" '. + [$t]' <<<"$TERMS")
-      [ $# = 1 ] || SCAN=$(jq -cs '[.[] | .context, .symptom, .decision, .evidence]' "$2") || die 2 "not the output of list: $2"
+      [ $# = 1 ] || SCAN=$(jq -Rsc '[.]' "$2") || die 2 "no such file: $2"
     fi
     found=$(parse) || exit 3
     [ "$found" = '[]' ] || { jq -r '.[]' <<<"$found"; exit 1; } ;;

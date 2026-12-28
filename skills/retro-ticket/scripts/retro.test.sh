@@ -101,6 +101,12 @@ text of a lesson|closed the issue before the test
 X
 begin; V=maria@example.com RULE=e-mail; one; echo "++ $V" > "$W/docs/new.md"; o; leak "open reads a new file, also a doc"
 begin; one; printf '\0\1' > "$W/docs/a.bin"; o; refused "a binary file" "binary"
+begin; one; echo maria@example.com > "$W/docs/não.md"; o; refused "a file name with other characters, which git quotes" "file name"
+begin; one; echo maria@example.com > "$W/docs/[x].md"; o; refused "a file name that is a pattern" "file name"
+begin; one 'a rule'; sed -i 's|^#!/bin/sh|&\necho "maria@""example.com" > docs/made-by-the-tests.md; echo "maria@""example.com" >> skills/x/SKILL.md|' "$W/test/run-all.sh"; o
+check "what the tests write after the leak check is not published" '[ $rc = 0 ] && ! git -C "$T/r/me/kit.git" log -p "$(cat "$PRS.head")" | grep -q "^+maria@"'
+begin; git checkout -q -f main; { printf '# Lessons (v1) — acme/app#9\n\n'; lesson 'password: hunter2x and the clinic closes its day at nine in the evening'; } > docs/lessons/9.md; git add -A; git commit -qm bad; git push -q
+one 'say that the clinic closes its day at nine'; o; refused "the words of a lesson that the check refused" "text of a lesson"
 begin; one; LESSONS_DENYLIST='' o; check "open with no local list: exit 3" '[ $rc = 3 ] && nothing'
 new; cd "$T/kit" || exit 1; mkdir docs/lessons; { printf '# Lessons (v1) — me/kit#1\n\n'; lesson "case 1"; lesson "case 2"; } > docs/lessons/1.md; git add -A; git commit -qm l; git push -q
 export LESSONS_DENYLIST=''; r pending main; cp "$T/out" "$T/pend"; r start; W=$(cat "$T/out"); one 'the merge closed the issue before the test, in me/kit#1'; o

@@ -169,7 +169,7 @@ section "$(lesson 'qa · escaped' '**One**   case.')" > "$T/again.md"; l list < 
 section "$(lesson 'qa · escaped' 'password: hunter2x'; lesson)" > "$T/mix.md"; l list < "$T/mix.md"
 check "list leaves out a refused lesson, and says so with no value" '[ $rc = 1 ] && [ "$(wc -l < "$T/out")" = 1 ] && grep -q credential "$T/err" && ! grep -q hunter2x "$T/out" "$T/err"'
 s() { printf '%s\n' "$1" > "$T/text"; shift; l scan "$@" < "$T/text"; }
-cp "$T/ids" "$T/lessons.jsonl"; echo '{"context":"the merge closed the issue before the QA of the team","symptom":"s","decision":"d","evidence":"e"}' >> "$T/lessons.jsonl"
+lesson 'qa · escaped' 'the merge closed the issue before the QA of the team' > "$T/raw.md"
 s 'a normal rule'; check "scan accepts normal text" '[ $rc = 0 ] && [ ! -s "$T/out" ]'
 s 'write to maria@example.com'; check "scan refuses the values that check refuses, and does not print them" '[ $rc = 1 ] && [ "$(cat "$T/out")" = e-mail ] && ! grep -q maria "$T/out" "$T/err"'
 s 'a normal rule' acme/app; check "scan of the text of another project needs the local list" '[ $rc = 3 ] && grep -q LESSONS_DENYLIST "$T/err"'
@@ -180,9 +180,9 @@ health case' acme/app; check "scan finds a term in two lines" '[ $rc = 1 ]'
 s 'token:
 missing' acme/app; check "a word at the end of a line is not a credential" '[ $rc = 0 ]'
 s 'A **merge** closed the
-issue, before noon' acme/app "$T/lessons.jsonl"; check "five words in sequence of a lesson are accepted" '[ $rc = 0 ]'
+issue, before noon' acme/app "$T/raw.md"; check "five words in sequence of a lesson are accepted" '[ $rc = 0 ]'
 s 'Now: the merge closed the
-issue - before it' acme/app "$T/lessons.jsonl"; check "six words in sequence of a lesson are refused, also in two lines" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "text of a lesson" ]'
+issue - before it' acme/app "$T/raw.md"; check "six words in sequence of a lesson are refused, also in two lines" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "text of a lesson" ]'
 unset LESSONS_DENYLIST
 
 else

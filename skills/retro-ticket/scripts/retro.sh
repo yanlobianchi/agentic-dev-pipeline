@@ -33,7 +33,7 @@ setup() {
   git -C "$TOOLKIT" show "origin/$KIT_BASE:$LEDGER" > "$TMP/ledger" 2> /dev/null || : > "$TMP/ledger"
 }
 fetch() { git -C "$1" fetch -q origin "+refs/heads/$2:refs/remotes/origin/$2" >&2; }
-read_lessons() { # read_lessons <base>: every lesson of the project in $TMP/all, the pending ones in $TMP/pending
+read_lessons() { # read_lessons <base>: the raw text of the lessons in $TMP/files, the pending ones in $TMP/pending
   local f
   fetch "$PROJECT" "$1" || die 3 "could not read the branch $1 of the project"
   while IFS= read -r f; do git -C "$PROJECT" show "origin/$1:$f"; echo; done < <(git -C "$PROJECT" ls-tree -r --name-only "origin/$1" -- "$PROJECT/docs/lessons" | grep '\.md$') > "$TMP/files"
@@ -51,7 +51,7 @@ REFUSED=0
 refuse() { echo "retro: refused: $*" >&2; REFUSED=1; }
 scan() { # scan <name of the text>: the leak check of the standard input
   local out rc
-  if [ ${#FOREIGN[@]} = 0 ]; then out=$(lessons scan); else out=$(lessons scan "${FOREIGN[@]}" "$TMP/all"); fi; rc=$?
+  if [ ${#FOREIGN[@]} = 0 ]; then out=$(lessons scan); else out=$(lessons scan "${FOREIGN[@]}" "$TMP/files"); fi; rc=$?
   [ $rc -le 1 ] || exit 3
   [ $rc = 0 ] || refuse "$1 has: $(paste -sd, - <<<"$out")"
 }
@@ -88,7 +88,7 @@ check_files() { # check_files <PR text>: each changed file has an outcome and a 
   [ "$n" -le "$MAX_FILES" ] || refuse "$n files changed, and a retro has $MAX_FILES files at most. Leave the other lessons pending"
 }
 open_pr() { # open_pr <worktree> <outcomes> <PR text>
-  local w=$1 start f out n title branch pr
+  local w=$1 start f out n title branch pr tree
   [ -f "$2" ] && [ -f "$3" ] || usage
   # The clone itself is never the place of the change: the installed skills are links to it
   [ "$(git -C "$w" rev-parse --path-format=absolute --git-common-dir 2> /dev/null)" = "$(git -C "$TOOLKIT" rev-parse --path-format=absolute --git-common-dir)" ] &&
@@ -97,8 +97,12 @@ open_pr() { # open_pr <worktree> <outcomes> <PR text>
   start=$(git -C "$w" merge-base HEAD "origin/$KIT_BASE") || die 3 "the worktree has no common commit with $KIT_BASE"
   git -C "$w" add -A && git -C "$w" diff --cached --no-renames --name-only "$start" -- . ":!$LEDGER" > "$TMP/changed" || die 3 "git could not read the worktree"
 
-  check_outcomes "$2"; check_files "$3"
-  scan "the PR text" < "$3"
+  # git quotes other names, and a pattern matches other files: the leak check would read nothing
+  ! grep -qvE '^[A-Za-z0-9._/-]+$' "$TMP/changed" || die 1 "refused: a changed file name has characters other than letters, digits, . _ / and -"
+
+  cp "$3" "$TMP/pr" || die 3 "could not read $3"
+  check_outcomes "$2"; check_files "$TMP/pr"
+  scan "the PR text" < "$TMP/pr"
   while IFS= read -r f; do
     [ "$(git -C "$w" diff --cached --no-renames --numstat "$start" -- "$f" | cut -c1)" != - ] || refuse "$f is a binary file"
     { echo "$f"; git -C "$w" diff --cached --no-renames --no-color --no-ext-diff -U0 "$start" -- "$f" | sed '1,/^@@/d' | sed -n 's/^+//p'; } > "$TMP/text"
@@ -106,18 +110,20 @@ open_pr() { # open_pr <worktree> <outcomes> <PR text>
   done < "$TMP/changed"
   [ "$REFUSED" = 0 ] || exit 1
 
+  # From here, only the index that the check read goes to the commit, with the ledger. What the tests write stays out
   { cat "$TMP/ledger"; cat "$TMP/new"; } > "$w/$LEDGER"
+  git -C "$w" add -- "$LEDGER" && tree=$(git -C "$w" write-tree) || die 3 "git could not write the ledger"
   out=$(cd "$w" && bash test/run-all.sh 2>&1) || { grep -A5 FAIL <<<"$out" | head -40 >&2; die 1 "test/run-all.sh fails in the worktree"; }
   n=$(wc -l < "$TMP/new" | tr -d ' ')
   if [ -s "$TMP/changed" ]; then title="fix: correct the pipeline from its lessons ($n handled)"; else title="docs: record $n lessons that need no change"; fi
-  git -C "$w" add -A
+  [ "$(git -C "$w" write-tree)" = "$tree" ] || die 1 "test/run-all.sh changed the index of the worktree"
   # Already committed: an earlier run could not publish it
-  if [ "$(git -C "$w" write-tree)" != "$(git -C "$w" rev-parse 'HEAD^{tree}')" ]; then
+  if [ "$tree" != "$(git -C "$w" rev-parse 'HEAD^{tree}')" ]; then
     git -C "$w" reset -q --soft "$start" && git -C "$w" commit -q -m "$title" >&2 || die 3 "git refused the commit. The worktree stays: $w"
   fi
   branch=$PREFIX$(git -C "$w" rev-parse HEAD | cut -c1-8)
   git -C "$w" push -q origin "HEAD:refs/heads/$branch" >&2 || die 3 "could not push $branch to the toolkit. The worktree stays: $w"
-  pr=$(host create-pr --source "$branch" --destination "$KIT_BASE" --title "$title" --description "$(cat "$3")
+  pr=$(host create-pr --source "$branch" --destination "$KIT_BASE" --title "$title" --description "$(cat "$TMP/pr")
 
 ## Outcomes
 | Lesson | Outcome | File |
