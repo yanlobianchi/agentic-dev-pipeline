@@ -3,6 +3,7 @@
 # Usage: bash skills/qa-core/scripts/preflight.test.sh   → OK or FAIL (n)
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+. "$DIR/../../../test/fake-home.sh"
 T="$(mktemp -d)"; trap 'rm -rf "${T:?}"' EXIT
 mkdir -p "$T/base"
 for b in bash dirname cat sed grep head tr env; do ln -s "$(command -v "$b")" "$T/base/$b"; done

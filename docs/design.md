@@ -123,6 +123,15 @@ have the branch, so their report carries the lesson to the next station that
 does. After the merge, `ship-ticket` opens one small PR, and a person merges it,
 because a leak in the git history is permanent.
 
+`retro-ticket` turns lessons into changes of the skills, on request. A retro at
+each ship costs tokens and decides from one case, so `ship-ticket` only says
+when 5 lessons are pending. The change is one PR in the toolkit, and a person
+merges it. The ledger `docs/retro-ledger.tsv` goes in the same PR, so to merge
+is to mark a lesson as handled. It has a hash and no text of the project.
+Each change has a proof: agents with no context fail before it and pass after
+it. `test/run-all.sh` limits the size of the skills, so a rule must earn its
+place.
+
 ## Safety
 
 - Production is read-only; QA is shared, so test data is marked

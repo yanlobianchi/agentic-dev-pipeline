@@ -63,3 +63,4 @@ each section in a file.
 - The warning about `LESSONS_DENYLIST` goes in your summary to the developer: nobody checked the names.
 - `commit` can say that the release-footer commit is not the last one. Then make a new one (`git-conventions`). The PR of `ship-ticket` does not need one: it changes
   no code.
+- `retro-ticket` turns the lessons into changes of the pipeline, on request. It keeps its own ledger: do not mark a lesson as handled.

@@ -11,6 +11,7 @@ if [ $# = 0 ]; then   # the two halves are independent: run them at the same tim
   [ $ra$rb = 00 ] && { echo "all passed"; exit 0; } || { echo "FAIL"; exit 1; }
 fi
 T="$(mktemp -d)"; trap 'rm -rf "${T:?}"' EXIT
+. "$DIR/../../../test/fake-home.sh"
 export HOME="$T" PIPELINE_CONFIG=/dev/null GIT_CONFIG_NOSYSTEM=1
 unset LESSONS_DENYLIST GIT_HOST GIT_HOST_OWNER
 git config --global user.name t; git config --global user.email t@t; git config --global init.defaultBranch main
@@ -136,9 +137,13 @@ leak 'home path' '/Use''rs/Maria/app'
 leak 'home path' 'C:\Users\maria'
 leak 'personal number' '123.456.789-09'
 leak 'personal number' '12345678909'
+for x in '12.345.678/0001-95' '12.ABC.345/01DE-35' '(62) 99999-8888' '(62)3222-1111' '(062) 3222-1111' '(62) 9 9999-8888' '62 99999-8888' '62-99999-8888' '62 9 9999-8888' '62 3222-1111' \
+  '+55 62 99999-8888' '+5562999998888' '+55 (62) 3222-1111' '+55 62 3222 1111' '99999-8888'; do leak 'personal number' "$x"; done
 c "$(section "$(lesson 'qa · escaped' 'the token expired and the password field is empty' 'version 10.2.3 of the basic authentication' 'read the api key from the vault' 'commit ba27837, PR 26 and https://github.com/acme/app/pull/26')")"
 check "plain words, a version and a link are not a leak" '[ $rc = 0 ]'
-for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql' 'docker run -u 1000:1000 image' 'PWD=/workspace in the job'; do
+for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql' 'docker run -u 1000:1000 image' 'PWD=/workspace in the job' \
+  'version 1.2.3 to 12.345.678' '2026-12-28 10:30' 'from 2024-2025' 'in 12 2024-2025' 'pages 10 2000-2100' '(10) 2025 2026' 'commit ba27837 and 7831230' '3f2a99999-8888' \
+  '91234567-1234-4abc-8def-123456789012' '1.0.9-SNAPSHOT' '20261228-1030' 'run 1735387200' 'PROJ-12345-6789' 'lines 12000-12500' 'jdk 21.0.13+100000002.0.LTS' 'port 5432 to 5433'; do
   c "$(section "$(lesson 'qa · escaped' "$x")")"; check "ordinary text is not a leak: $x" '[ $rc = 0 ]'
 done
 printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
@@ -147,6 +152,7 @@ leak 'local list' 'first name co'
 leak 'local list' 'Acme-Health'
 leak 'local list' '**Acme** Health'
 leak 'local list' 'acm_api'
+leak 'local list' 'the AcmeHealthClient class'
 leak 'local list' 'zeta+co'
 c "$(section "$(lesson 'qa · escaped' 'an acmatic word')")"; check "a short term matches only a whole word; with a list there is no warning" '[ $rc = 0 ] && [ ! -s "$T/err" ]'
 c "$(section "$(lesson 'qa · escaped' "a b" 'Acme
@@ -155,6 +161,35 @@ export LESSONS_DENYLIST="$T/no-list"; c "$(section "$(lesson)")"; check "a list 
 echo 'C++' > "$T/symbols"; export LESSONS_DENYLIST="$T/symbols"; leak 'local list' 'the c++ team'
 c "$(section "$(lesson 'qa · escaped' 'a class in C and Java')")"; check "a term with symbols is not only its letter" '[ $rc = 0 ]'
 : > "$T/empty"; export LESSONS_DENYLIST="$T/empty"; c "$(section "$(lesson)")"; check "an empty list gives the warning" '[ $rc = 0 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
+unset LESSONS_DENYLIST
+
+# ---- list and scan: what retro-ticket uses (docs/specs/13.md)
+{ echo '# Lessons (v1) — acme/app#9'; echo; lesson 'qa · escaped' 'one case'; echo; echo '# Lessons (v1) — acme/app#10'; echo; lesson 'plan · stuck' 'other case'; } > "$T/two.md"
+l list < "$T/two.md"; cp "$T/out" "$T/ids"; check "list prints each lesson with an id, of more than one file" '[ $rc = 0 ] && [ "$(jq -r .context "$T/out" | xargs)" = "one case other case" ] && [ "$(jq -r .id "$T/out" | grep -cE "^[0-9a-f]{12}$")" = 2 ] && [ "$(jq -r .id "$T/out" | sort -u | wc -l)" = 2 ]'
+section "$(lesson 'qa · escaped' '**One**   case.')" > "$T/again.md"; l list < "$T/again.md"; check "the same text in another form has the same id" '[ -s "$T/out" ] && [ "$(jq -r .id "$T/out")" = "$(head -1 "$T/ids" | jq -r .id)" ]'
+section "$(lesson 'qa · escaped' 'password: hunter2x'; lesson)" > "$T/mix.md"; l list < "$T/mix.md"
+check "list leaves out a refused lesson, and says so with no value" '[ $rc = 1 ] && [ "$(wc -l < "$T/out")" = 1 ] && grep -q credential "$T/err" && ! grep -q hunter2x "$T/out" "$T/err"'
+s() { printf '%s\n' "$1" > "$T/text"; shift; l scan "$@" < "$T/text"; }
+{ printf '# Lessons (v1) — ZETACARE-123\n\n'; lesson 'qa · escaped' 'the merge closed the issue before the QA of the team'; } > "$T/raw.md"
+for ((i = 1; i <= 150; i++)); do lesson 'qa · escaped' "case $i $(printf 'word%.0s ' {1..50})" "$(printf 'more%.0s ' {1..55})" "$(printf 'text%.0s ' {1..55})" "$(printf 'long%.0s ' {1..55})"; done > "$T/lines"; { echo '# Lessons (v1) — a/b#1'; cat "$T/lines"; } > "$T/long.md"
+l list < "$T/long.md"; check "list reads a log that is bigger than one argument can be" '[ $rc = 0 ] && [ "$(wc -c < "$T/long.md")" -gt 131072 ] && [ "$(wc -l < "$T/out")" = 150 ]'
+s 'a normal rule'; check "scan accepts normal text" '[ $rc = 0 ] && [ ! -s "$T/out" ]'
+s 'write to maria@example.com'; check "scan refuses the values that check refuses, and does not print them" '[ $rc = 1 ] && [ "$(cat "$T/out")" = e-mail ] && ! grep -q maria "$T/out" "$T/err"'
+s 'a normal rule' acme/app; check "scan of the text of another project needs the local list" '[ $rc = 3 ] && grep -q LESSONS_DENYLIST "$T/err"'
+echo 'Zeta Health' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
+s 'see acme/app#9' acme/app; check "scan refuses the name of the project" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'
+for x in 'the acme module' 'ticket ZETACARE-123' 'class AcmeApp'; do s "$x" acme/app "$T/raw.md"; check "scan refuses the owner, a ticket and the name with no space: $x" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "local list" ]'; done
+for x in 'the parcel-tracker app' 'a ParcelTracker class'; do s "$x" acme/parcel-tracker; check "scan refuses a repository name of two words alone: $x" '[ $rc = 1 ]'; done
+s 'the app starts' acme/app; check "a repository name of one word alone is ordinary text" '[ $rc = 0 ]'
+s 'the zeta
+health case' acme/app; check "scan finds a term in two lines" '[ $rc = 1 ]'
+s 'token:
+missing' acme/app; check "a word at the end of a line is not a credential" '[ $rc = 0 ]'
+s 'A **merge** closed the
+issue, before noon' acme/app "$T/raw.md"; check "five words in sequence of a lesson are accepted" '[ $rc = 0 ]'
+s 'Now: the merge closed the
+issue - before it' acme/app "$T/raw.md"; check "six words in sequence of a lesson are refused, also in two lines" '[ $rc = 1 ] && [ "$(cat "$T/out")" = "text of a lesson" ]'
+l scan acme/app "$T/long.md" < "$T/raw.md"; check "scan compares with a long log" '[ $rc -le 1 ]'
 unset LESSONS_DENYLIST
 
 else

@@ -3,6 +3,11 @@
 # Usage: lessons.sh check [<text>]                       checks the section "Lessons (v1)" of a file or of the standard input
 #        lessons.sh commit <ticket.json> [<text>...]     commits the new lessons on the ticket branch (the current one)
 #        lessons.sh pr <ticket.json> <base> [<text>...]  opens a PR to <base> with the lessons that are not there yet
+#        lessons.sh list                                 prints each lesson of the standard input as JSON, with an id
+#        lessons.sh scan [<owner/repo> [<lessons>]]      checks any text in the standard input, and prints the rules that it breaks
+# scan with the name of a project: the text leaves that project. So the local list is necessary, and the name, its owner, the tickets in the
+# headings of <lessons> and 6 words in sequence of the file <lessons> are refused. The file is the raw text, so a lesson that check refuses counts too.
+# The repository alone is a term only when its name has two words: one word, such as app or billing, is ordinary text.
 # <ticket.json> is the output of tracker.sh read: the lessons come from its trusted comments and from each <text>.
 # commit and pr check each lesson first: a refused one never enters the file. A message names the rule, never the value.
 # Exit: 0 done, or no lesson · 1 a lesson was refused · 2 wrong use · 3 a setting, git or the git host failed
@@ -22,7 +27,8 @@ if [ -n "${LESSONS_DENYLIST:-}" ]; then
   TERMS=$(jq -Rsc 'ltrimstr("\ufeff") | split("\n") | map(gsub("^\\s+|\\s+$"; "") | select(. != "" and (startswith("#") | not)))' "$LESSONS_DENYLIST" 2> /dev/null) ||
     die 3 "cannot read the file of LESSONS_DENYLIST: $LESSONS_DENYLIST"
 fi
-parse() { jq -Rs --argjson terms "$TERMS" -f "$DIR/lessons.jq" || die 3 "could not read the text"; }
+SCAN=null
+parse() { jq -Rs --argjson terms "$TERMS" --slurpfile scan <(printf '%s' "$SCAN") -f "$DIR/lessons.jq" || die 3 "could not read the text"; }
 warn_list() { [ "$TERMS" != '[]' ] || echo "lessons: warning: no LESSONS_DENYLIST, so nobody checked the names of customers and employers" >&2; }
 problems() { jq -r '.[] | .problems[], (.lessons | to_entries[] | "lesson \(.key + 1), \(.value.problems[])")'; }
 
@@ -36,7 +42,8 @@ take() { # take <source>: the valid lessons of the text in the standard input go
   SECTIONS=$(jq length <<<"$found")
   out=$(problems <<<"$found")
   [ -z "$out" ] || { sed "s|^|lessons: refused, $1: |" <<<"$out" >&2; REFUSED=1; }
-  FOUND=$(jq -c --argjson f "$found" '. + [$f[] | select(.problems == []) | .lessons[] | select(.problems == [])]' <<<"$FOUND")
+  # A file and not an argument: a long log is bigger than one argument can be
+  FOUND=$(jq -c --slurpfile f <(printf '%s' "$found") '. + [$f[0][] | select(.problems == []) | .lessons[] | select(.problems == [])]' <<<"$FOUND") || die 3 "could not read the lessons"
 }
 collect() { # collect <text file>...
   local n body f
@@ -50,7 +57,7 @@ collect() { # collect <text file>...
 }
 pending() { # pending <text of the lessons file>: the lessons of FOUND that are not in it, one time each
   local old; old=$(parse <<<"$1") || exit 3
-  jq -c --argjson old "$old" "$ONE"' ([$old[].lessons[] | key]) as $k
+  jq -c --slurpfile old <(printf '%s' "$old") "$ONE"' ([$old[0][].lessons[] | key]) as $k
     | reduce .[] as $l ({k: $k, new: []}; ($l | key) as $x | if .k | index([$x]) then . else .k += [$x] | .new += [$l] end) | .new' <<<"$FOUND"
 }
 record() { # record <folder of the repository>: writes and commits the new lessons. NEW = how many
@@ -125,6 +132,24 @@ case "$cmd" in
     [ "$found" != '[]' ] || exit 0
     warn_list
     out=$(problems <<<"$found"); [ -z "$out" ] || { echo "$out"; exit 1; } ;;
+  list)
+    [ $# = 0 ] || usage
+    take "the lessons" < /dev/stdin
+    ids=$(jq -r "$ONE .[] | key" <<<"$FOUND" | while IFS= read -r k; do printf '%s' "$k" | { sha256sum 2> /dev/null || shasum -a 256; } | cut -c1-12; done)
+    jq -c --arg ids "$ids" '($ids | split("\n")) as $ids | to_entries[]
+      | {id: $ids[.key]} + (.value | {station, trigger, context, symptom, decision, evidence})' <<<"$FOUND"
+    exit "$REFUSED" ;;
+  scan)
+    [ $# -le 2 ] || usage
+    SCAN='[]'
+    if [ $# -ge 1 ]; then
+      [ "$TERMS" != '[]' ] || die 3 "set LESSONS_DENYLIST (docs/configuration.md): with no list, nobody checks the names, and this text leaves $1"
+      TERMS=$(jq -c --arg t "$1" '. + [$t, ($t | split("/") | .[0], (.[1] // "" | select(test("[-_.]"))))]' <<<"$TERMS")
+      [ $# = 1 ] || TERMS=$(jq -c --rawfile l "$2" '. + [$l | split("\n")[] | scan("^#+ +Lessons .*— *(\\S+)")[]] | unique' <<<"$TERMS") || die 2 "no such file: $2"
+      [ $# = 1 ] || SCAN=$(jq -Rsc '[.]' "$2") || die 2 "no such file: $2"
+    fi
+    found=$(parse) || exit 3
+    [ "$found" = '[]' ] || { jq -r '.[]' <<<"$found"; exit 1; } ;;
   commit)
     [ $# -ge 1 ] || usage
     ticket "$1"; shift

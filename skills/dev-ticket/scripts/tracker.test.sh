@@ -14,6 +14,7 @@ trap '[ -z "$server" ] || kill "$server" 2> /dev/null; rm -rf "${T:?}"' EXIT
 mkdir "$T/bin"; cp "$DIR/fake-gh.py" "$T/bin/gh"
 unset GH_HOST GH_REPO GITHUB_STATUS_LABELS JIRA_ACCOUNT_ID JIRA_CREDENTIALS_FILE DRY_RUN
 unset "${!PIPE_@}" "${!http_proxy@}" "${!HTTP_PROXY@}"
+. "$DIR/../../../test/fake-home.sh"
 export PATH="$T/bin:$PATH" HOME="$T" PIPELINE_CONFIG=/dev/null GH_STATE="$T/gh.json" GH_CALLS="$T/gh.calls"
 export JIRA_EMAIL=me@example.com JIRA_API_TOKEN=secret-token-123
 failures=0

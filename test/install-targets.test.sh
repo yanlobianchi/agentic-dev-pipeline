@@ -7,6 +7,7 @@ T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
 unset CLAUDE_HOME CODEX_HOME COPILOT_HOME PIPELINE_CONFIG_DIR   # the machine may export them: never touch its real folders
 fails=0
 check() { if (eval "$2"); then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
+. "$ROOT/test/fake-home.sh"
 new_home() { export HOME="$T/$1"; mkdir -p "$HOME"; }
 inst() { bash "$ROOT/install.sh" "$@" > "$T/out" 2> "$T/err"; }
 tree() { (cd "$HOME" && find . -mindepth 1 \( -type l -printf '%p -> %l\n' -o -type f -printf '%p ' -exec cksum {} \; -o -print \) | sort); }

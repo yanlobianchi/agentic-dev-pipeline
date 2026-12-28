@@ -118,6 +118,8 @@ permanent, so `lessons.sh` checks each lesson before the commit.
   without accents.
 - With no list, the script gives a warning and goes on. A path that does not
   exist is an error.
+- `retro-ticket` needs the list. Its PR goes to the repository of the toolkit,
+  which can be public. With no list, it runs only on the lessons of the toolkit.
 - The script does not know a name that is not in the list. Read each lesson
   before you merge it.
 
