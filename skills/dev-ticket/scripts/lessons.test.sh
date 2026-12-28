@@ -137,9 +137,13 @@ leak 'home path' '/Use''rs/Maria/app'
 leak 'home path' 'C:\Users\maria'
 leak 'personal number' '123.456.789-09'
 leak 'personal number' '12345678909'
+for x in '12.345.678/0001-95' '12.ABC.345/01DE-35' '(62) 99999-8888' '(62)3222-1111' '(062) 3222-1111' '(62) 9 9999-8888' '62 99999-8888' '62-99999-8888' '62 9 9999-8888' '62 3222-1111' \
+  '+55 62 99999-8888' '+5562999998888' '+55 (62) 3222-1111' '+55 62 3222 1111' '99999-8888'; do leak 'personal number' "$x"; done
 c "$(section "$(lesson 'qa · escaped' 'the token expired and the password field is empty' 'version 10.2.3 of the basic authentication' 'read the api key from the vault' 'commit ba27837, PR 26 and https://github.com/acme/app/pull/26')")"
 check "plain words, a version and a link are not a leak" '[ $rc = 0 ]'
-for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql' 'docker run -u 1000:1000 image' 'PWD=/workspace in the job'; do
+for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/ho''me/runner/work/app' 'git@github.com:acme/app.git' 'https://github.com/a/b/actions/runs/12345678901' 'V20261228101112__add.sql' 'docker run -u 1000:1000 image' 'PWD=/workspace in the job' \
+  'version 1.2.3 to 12.345.678' '2026-12-28 10:30' 'from 2024-2025' 'in 12 2024-2025' 'pages 10 2000-2100' '(10) 2025 2026' 'commit ba27837 and 7831230' '3f2a99999-8888' \
+  '91234567-1234-4abc-8def-123456789012' '1.0.9-SNAPSHOT' '20261228-1030' 'run 1735387200' 'PROJ-12345-6789' 'lines 12000-12500' 'jdk 21.0.13+100000002.0.LTS' 'port 5432 to 5433'; do
   c "$(section "$(lesson 'qa · escaped' "$x")")"; check "ordinary text is not a leak: $x" '[ $rc = 0 ]'
 done
 printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"

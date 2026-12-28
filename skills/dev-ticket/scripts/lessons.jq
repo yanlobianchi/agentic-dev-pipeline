@@ -6,16 +6,22 @@ def fields: ["context", "symptom", "decision", "evidence"];
 def title: .[:1] as $c | ($c | ascii_upcase) + .[1:];
 def unwiki: gsub("\\{\\{(?<c>(\\\\.|[^\\\\{}])*)\\}\\}"; "`\(.c)`") | gsub("\\\\(?<c>[{}\\[\\]])"; .c);
 def words: gsub("[^\\p{L}\\p{N}]+"; " ") | ascii_downcase;   # "Acme-Health" and "**Acme** Health" are the same name
+# Formatted Brazilian numbers: a CNPJ (digits, or the alphanumeric form) and a phone. An area code has no zero. A range of years is not a phone.
+def cnpj: test("(?<![A-Za-z0-9])[A-Z0-9]{2}\\.[A-Z0-9]{3}\\.[A-Z0-9]{3}/[A-Z0-9]{4}-[0-9]{2}(?![0-9])");
+def phone:
+  gsub("(?<![0-9])(19|20)[0-9]{2}[ -](19|20)[0-9]{2}(?![0-9])"; "")
+  | test("(?<![\\w.-])(\\(0?[1-9][1-9]\\) ?(9[ .]?)?[0-9]{4}[ .-]?[0-9]{4}|0?[1-9][1-9][ .-]9[ .]?[0-9]{4}[ .-][0-9]{4}|0?[1-9][1-9] [2-5][0-9]{3}-[0-9]{4}|9[0-9]{4}-[0-9]{4})(?![\\w-]|\\.[0-9])")
+    or test("(?<![\\w.])\\+55[ .-]?\\(?[1-9][1-9]\\)?[ .-]?9?[ .]?[0-9]{4}[ .-]?[0-9]{4}(?![0-9])");
 def leaks:
-  # Forms that have no secret and no person: ${VAR}, the clone address, the user of a CI runner, a run number, a date and hour
-  (gsub("\\$\\{[A-Za-z0-9_.]+\\}|(?<![\\w.+-])git@|/(home)/runner(?=/)|(?<!\\w)PWD=/\\S*|/(runs|job)/[0-9]+"; "")
+  # Forms that have no secret and no person: ${VAR}, the clone address, the user of a CI runner, a run number, a UUID, a date and hour
+  (gsub("\\$\\{[A-Za-z0-9_.]+\\}|(?<![\\w.+-])git@|/(home)/runner(?=/)|(?<!\\w)PWD=/\\S*|/(runs|job)/[0-9]+|(?<!\\w)[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(?!\\w)"; "")
     | gsub("(?<![0-9])20[0-9]{2}(0[1-9]|1[0-2])[0-3][0-9]([0-9]{4}|[0-9]{6})(?![0-9])"; "")) as $t
   | [ (if $t | test("(password|passwd|passphrase|(?<![a-z])(pass|pwd)|senha|secret|token|credential|(api|private|access|account|client)[ _-]?key)[\"'`*]*\\s*[:=][\"'`*]*\\s*[\"'`]?\\S{4,}|://[^/\\s:@]+:[^/\\s@]+@|(\\s-u\\s*|--user[ =])[^\\s:]+:(?![0-9]+(\\s|$))\\S|bearer\\s+[a-z0-9+/._=-]{20,}|basic\\s+(?=\\S*[0-9=])[a-z0-9+/._=-]{16,}|-----begin"; "i")
         or test("AKIA[0-9A-Z]{12,}|AIza[0-9A-Za-z_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\\w{20,}|glpat-[\\w-]{16,}|xox[a-z]-[\\w-]{10,}|(?<![A-Za-z])sk-[\\w-]{16,}|eyJ[\\w-]{10,}\\.") then "credential" else empty end),
     (if $t | test("[A-Za-z0-9._+-]+@([A-Za-z0-9-]+\\.)+[A-Za-z]{2,}") then "e-mail" else empty end),
     (if test("(?<![0-9.])(10(\\.[0-9]{1,3}){3}|192\\.168(\\.[0-9]{1,3}){2}|172\\.(1[6-9]|2[0-9]|3[01])(\\.[0-9]{1,3}){2})(?![0-9])") then "private address" else empty end),
     (if $t | test("/(home|Users)/[^/\\s]|[A-Za-z]:\\\\+Users\\\\") then "home path" else empty end),
-    (if $t | test("[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|[0-9]{11,}") then "personal number" else empty end),
+    (if $t | test("[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|[0-9]{11,}") or ($t | cnpj or phone) then "personal number" else empty end),
     (ascii_downcase as $raw | " \(words) " as $v | if any($terms[]; ascii_downcase as $x | (words | gsub("^ | $"; "")) as $n
         | if ($n | length) < 2 then $raw | contains($x) else $v | test(if ($n | length) < 4 then " \($n) " else $n end; "i") end) then "local list" else empty end) ];
 def verify:
