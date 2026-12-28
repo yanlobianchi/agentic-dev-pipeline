@@ -59,7 +59,7 @@ record() { # record <folder of the repository>: writes and commits the new lesso
   new=$(pending "$old") || exit 3
   NEW=$(jq length <<<"$new")
   [ "$NEW" -gt 0 ] || return 0
-  [ -z "$(git -C "$dir" status --porcelain -- "$FILE")" ] || die 3 "$FILE has changes that this script did not make. Commit or restore it first."
+  [ -z "$(git -C "$dir" status --porcelain -- "$FILE" 2> /dev/null)" ] || die 3 "$FILE has changes that this script did not make. Commit or restore it first."
   text=$(if [ -n "$old" ]; then printf '%s\n' "$old"; else printf '# Lessons (v1) — %s\n\n' "$ID"; fi
     jq -r '.[] | "- **Lesson:** \(.station) · \(.trigger)\n  - **Context:** \(.context)\n  - **Symptom:** \(.symptom)\n  - **Decision:** \(.decision)\n  - **Evidence:** \(.evidence)"' <<<"$new")
   parse <<<"$text" | jq -e --argjson n "$NEW" --argjson old "$(parse <<<"$old")" 'length == 1 and (.[0].lessons | length) == $n + ([$old[].lessons[]] | length)' > /dev/null ||

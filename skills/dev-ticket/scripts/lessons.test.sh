@@ -173,6 +173,7 @@ heads() { git ls-remote --heads origin | wc -l; }
 # AC4: before the merge, the lesson goes to the ticket branch, and so to its PR
 new; ticket github; one; echo other > other; git add other; l commit "$T/t.json" "$T/s.md"
 check "commit records a lesson on the ticket branch" '[ $rc = 0 ] && [ "$(git log -1 --format=%s)" = "docs: record the lessons of the ticket (#9)" ] && [ "$(count $F)" = 1 ]'
+check "the only message is the warning about the list" '[ "$(wc -l < "$T/err")" = 1 ] && grep -q LESSONS_DENYLIST "$T/err"'
 check "the commit has only the lessons file" '[ "$(git show --format= --name-only)" = "$F" ] && [ "$(git diff --cached --name-only)" = other ]'
 check "the file names the ticket and passes the check" 'head -1 $F | grep -qx "# Lessons (v1) — acme/app#9" && bash "$S" check $F 2> /dev/null'
 check "the lesson is in the diff of the PR of the ticket" 'git diff --name-only origin/main...HEAD | grep -qx "$F"'
