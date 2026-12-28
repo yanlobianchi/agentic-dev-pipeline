@@ -9,6 +9,9 @@ description: >
 
 # Ticket implementation plan
 
+`<skills>` is the folder that contains this skill's folder: in a command,
+replace it with the absolute path.
+
 Station 2 of the pipeline (`CLAUDE.md` or `AGENTS.md`): `spec-ticket` →
 **plan** → `implement-ticket`. Input: the approved spec. Output: a `## Plan`
 section in `.handoff.local.md` that `implement-ticket` follows to the letter
@@ -106,6 +109,8 @@ and go on to `implement-ticket`, without waiting for approval.
   one, with the report as evidence; up to 7 per round. The "Plan log" line
   names the source and the date ("fix from the devcheck report of
   2026-10-22") — that is how `dev-ticket` knows the report was handled.
+- **Both**: before the first task, record the lessons, also those of the
+  reports: `<skills>/dev-ticket/references/lessons.md`.
 - **Leaving the loop**: the "Plan log" already has 2 lines for the same reason
   (same task, assumption or blocker) → `spec-ticket` Step 6, which shows the
   developer that the spec's bet is wrong.

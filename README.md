@@ -76,6 +76,7 @@ writes at all). Automatic QA and screenshots in the report are for Jira only.
 | `qa-core/scripts/send-back.sh` | comments the gaps and moves the ticket back to development |
 | `qa-core/scripts/publish-report.sh` | attaches screenshots, posts the QA report, fixes image widths, moves the ticket |
 | `dev-ticket/scripts/tracker.sh` | one ticket interface for Jira (REST) and GitHub Issues (`gh`): read, take, comment, status, link a PR ([contract](skills/dev-ticket/references/tracker.md)) |
+| `dev-ticket/scripts/lessons.sh` | checks the lessons of a ticket and records them in `docs/lessons/` of the project: in the ticket's PR, or in a small PR after the merge ([contract](skills/dev-ticket/references/lessons.md)) |
 | `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
 | `devcheck/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
 | `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |

@@ -83,6 +83,7 @@ one-line output and documented exit codes:
 | Is the DevReport QA section complete? | `devcheck/scripts/check-devreport-qa.sh` |
 | Any credential in the diff or the branch history? | `devcheck/scripts/scan-credentials.sh` |
 | Which profile, branches and QA does this project have? | `qa-ticket/scripts/profile.sh` |
+| Can this lesson enter the git history? | `dev-ticket/scripts/lessons.sh` |
 | Publish the QA report and move the ticket | `qa-core/scripts/publish-report.sh` |
 
 Why: the same input always gives the same answer, the scripts are tested
@@ -109,6 +110,18 @@ attachments).
 - QA knowledge that differs per product (login, test data, external systems
   never to touch) lives in one profile per team; the QA skills do not change
   when a team joins.
+
+## Lessons
+
+A station records a failure or an unusual case only when a trigger of a closed
+list occurs and the lesson changes another ticket. So a normal ticket spends no
+tokens on it.
+
+The lesson is a file in the project's repository, not a comment: a ticket can be
+lost when the project changes its tracker or git host. Devcheck and QA do not
+have the branch, so their report carries the lesson to the next station that
+does. After the merge, `ship-ticket` opens one small PR, and a person merges it,
+because a leak in the git history is permanent.
 
 ## Safety
 

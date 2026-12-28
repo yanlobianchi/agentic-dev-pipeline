@@ -82,5 +82,8 @@ taking the ticket and the stations' own stops: the spec gate, a technology
 or architecture choice in the plan, the `self-review` questions (manual QA,
 human review, PR destination).
 
+The text or the script of a station did not fit the case → add a line
+`Workaround: <what did not fit>` to `.handoff.local.md`.
+
 Stop after a `self-review` with no blockers and tell the developer: the next
 step is the devcheck, done by another person.

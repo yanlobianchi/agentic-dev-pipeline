@@ -73,7 +73,7 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    threshold).
 2. **Scope** — `git diff --name-only <base>...HEAD` against the files of the
    `## Plan` tasks in `.handoff.local.md`: a file outside them needs a reason
-   (except `docs/specs/<SLUG>.md` itself).
+   (except `docs/specs/<SLUG>.md` and `docs/lessons/<SLUG>.md`).
 3. **Spec in sync** — the final implementation matches the spec, and
    `docs/specs/<SLUG>.md`, the ticket comment and `.handoff.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).
@@ -199,7 +199,11 @@ ticket branch, published as a snapshot. Do not wait for the library merge.
 
 ### Opening the PRs
 
-Only with no blockers. For each repository and branch of the ticket, with
+Only with no blockers. First, a `Workaround:` line in `.handoff.local.md` or a
+trigger of `<skills>/dev-ticket/references/lessons.md` with no lesson yet →
+record it, so it goes in this PR.
+
+For each repository and branch of the ticket, with
 `<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
 through its REST API; see "Setup" in `devcheck`):
 

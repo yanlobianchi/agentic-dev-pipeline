@@ -146,6 +146,8 @@ answer):
 3. Save the other Step 5 destinations again (ticket comment: edit, never create
    another; epic: only the Spec section of the description). A relevant
    change → show it to the developer before going on.
+4. The code or the tests forced the change → a possible lesson:
+   `<skills>/dev-ticket/references/lessons.md`.
 
 ## Template — Improvement / Task
 

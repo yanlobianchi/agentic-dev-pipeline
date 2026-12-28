@@ -127,15 +127,17 @@ Done when: each PR is MERGED and each destination build is green.
 1. Move the ticket to the done status: `<tracker> status <id> done`
    (`PIPE_TO_DONE` in `pipeline.env`; on GitHub, it closes the issue). Check
    the stage after.
-2. Report to the developer (**REQUIRED SUB-SKILL:** `ste-writing` for the
+2. Record the lessons of the reports and of this station, a new gotcha
+   included: `<skills>/dev-ticket/references/lessons.md` ("Record").
+3. Report to the developer (**REQUIRED SUB-SKILL:** `ste-writing` for the
    text):
    - version made per library;
    - merge commit and build of each PR;
    - bump commit;
    - deviations, such as a tag created by hand or an unexpected version;
    - devcheck medium findings that are still open. They belong to the
-     developer: list them, without fixing.
-3. A new gotcha goes into this skill (ratchet rule).
+     developer: list them, without fixing;
+   - the PR of the lessons, which a person merges.
 
 ## Common mistakes
 
