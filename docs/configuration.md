@@ -8,7 +8,8 @@
 | `~/.config/jira/credentials.env` | `JIRA_EMAIL`, `JIRA_API_TOKEN` (and optionally `JIRA_ATTACH_EMAIL`, `JIRA_ATTACH_TOKEN`) | never |
 | `~/.config/bitbucket/credentials.env` | `BITBUCKET_EMAIL`, `BITBUCKET_API_TOKEN` (only with `GIT_HOST=bitbucket`) | never |
 | `~/.pgpass` | password of the QA database in `PG_QA` | never |
-| `QA_PROFILES_DIR/<team>.md` | one QA profile per team | your choice (a private repo is a good home) |
+| `QA_PROFILES_DIR/<team>.md` | one profile per team | your choice (a private repo is a good home) |
+| `.pipeline-profile.md` at the root of a repository | the exceptions of that repository | yes, on its default branch |
 
 Every setting can also come from the environment, which wins over the file.
 `PIPELINE_CONFIG=<path>` points the scripts to another file (the tests use
@@ -99,8 +100,36 @@ too, such as `estimate:4h`. GitHub creates a missing label at its first use.
 | `GIT_HOST` | `github` | `github` (the `gh` CLI, already logged in) or `bitbucket` (REST API) |
 | `GIT_HOST_OWNER` | empty | GitHub org/user or Bitbucket workspace; `--owner` overrides |
 | `BITBUCKET_CREDENTIALS_FILE` | `~/.config/bitbucket/credentials.env` | Atlassian API token with `read/write:pullrequest:bitbucket` and `read:repository:bitbucket` |
-| `QA_BRANCH` | `qa` | the branch devcheck merges into to build the QA version |
+| `QA_BRANCH` | `qa` | the branch devcheck merges into to build the QA version, when the profile has no `qa-branch` |
 | `IMAGE_TAG_RULES` | `*-$QA_BRANCH.*=$QA_BRANCH` | `"<glob>=<branch>"` pairs: which branch an image tag was built from |
+
+### Profiles
+
+A profile gives the branches of a project, turns off its QA and holds its
+domain rules. "Profile" in `skills/git-conventions/SKILL.md` has the fields and
+their defaults. The order is: repository file, team file, `pipeline.env`,
+default.
+
+- **Team file**: start from `skills/qa-ticket/profiles/example.md`. `projects`
+  has Jira projects and GitHub repositories (`PROJ my-org/my-repo`).
+- **Repository file**: only `base-branch`, `release-branch`, `hotfix-branch`,
+  `qa-branch`, `qa` and the section `## Domain rules`. Another field is an
+  error. The pipeline reads it from the default branch of `origin`, so a change
+  takes effect after its merge.
+
+```markdown
+---
+base-branch: main
+qa: off
+---
+
+## Domain rules
+
+- A paid invoice never changes: a correction is a new invoice.
+```
+
+`IMAGE_TAG_RULES` in `pipeline.env` wins over the rule that comes from
+`qa-branch`: add the pair of each QA branch there, or leave it empty.
 
 ### QA environment
 
@@ -113,7 +142,7 @@ too, such as `estimate:4h`. GitHub creates a missing label at its first use.
 | `QA_KUBECONFIG` | empty | kubeconfig used when `KUBECONFIG` is empty |
 | `PROD_DOMAIN` | empty | production domain blocked by the browser hook (empty: the hook allows all) |
 | `QA_HOST_PREFIXES` | `qa` | first-label prefixes that mark a host as QA, space-separated |
-| `QA_PROFILES_DIR` | `skills/qa-ticket/profiles` | folder of the team QA profiles |
+| `QA_PROFILES_DIR` | `skills/qa-ticket/profiles` | folder of the team profiles |
 
 ## Plugins
 

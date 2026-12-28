@@ -13,18 +13,18 @@ description: >
 replace it with the absolute path.
 
 The last station of the pipeline, after devcheck and QA: the ticket's pull
-requests go into their bases (library → `main`, service → `develop`, hotfix →
-`main`), every dependency on a ticket SNAPSHOT becomes a release version, and
-the ticket moves to its done status. The developer's request to ship already
-authorizes the merges, the bump and the transition.
+requests go into their bases (library → `<release-branch>`, service →
+`<base-branch>`, hotfix → `<hotfix-branch>`), every dependency on a ticket
+SNAPSHOT becomes a release version, and the ticket moves to its done status.
+The developer's request to ship already authorizes the merges, the bump and
+the transition.
 
 PRs: `bash <skills>/devcheck/scripts/githost.sh` (`find-pr`, `get-pr`,
 `merge-pr`, `ci`; setup in `devcheck`). Ticket:
 `<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh` (contract in
 `<skills>/dev-ticket/references/tracker.md`).
 
-Adapt the branch names (`main`, `develop`, `hotfix`) to the repository's
-`git-conventions`.
+The branch names come from "Profile" of `git-conventions`.
 
 ## 1. Inventory
 
@@ -60,8 +60,8 @@ Per library:
 
    | In the repository | Release | Follow |
    |---|---|---|
-   | CI config with a `main` release job (`.github/workflows`, `bitbucket-pipelines.yml`, `.gitlab-ci.yml`) | automatic on merge | `ci --repo <library>` until it succeeds |
-   | `Jenkinsfile` | the `main` job | the CI tool or its API |
+   | CI config with a release job on `<release-branch>` (`.github/workflows`, `bitbucket-pipelines.yml`, `.gitlab-ci.yml`) | automatic on merge | `ci --repo <library>` until it succeeds |
+   | `Jenkinsfile` | the `<release-branch>` job | the CI tool or its API |
    | only the build file with a release plugin (e.g. `net.researchgate.release`) | manual, in a clean clone in the scratchpad: `./gradlew release -Prelease.useAutomaticVersion=true -Prelease.releaseVersion=<version without -SNAPSHOT> -Prelease.newVersion=<next patch>-SNAPSHOT` (pass both: without them the plugin bumps the last number of a suffixed version, e.g. `1.2.3-X` → `1.2.3-Y-SNAPSHOT`) | `[Gradle Release Plugin]` commits + tag; `gradle.properties` of the base with the next patch |
 
    If you cannot tell, ask the developer before the merge.
@@ -143,13 +143,13 @@ Done when: each PR is MERGED and each destination build is green.
 |---|---|
 | PR with no approval on a ticket with no human review | Merge. Approval is only required for human review. |
 | `merge-pr` returns 400/403 "requires write access to the destination branch" | The developer cannot merge in that repository. Leave the PR open, name in the report who merges it, and go on with the rest of the ticket. |
-| Bump on `develop` or on the QA branch | The bump goes on the ticket branch. The QA branch keeps the QA version from devcheck. |
-| Expecting a service version from the merge into `develop` | `develop` makes no version. The service version comes from the `main` release. |
+| Bump on `<base-branch>` or on the QA branch | The bump goes on the ticket branch. The QA branch keeps the QA version from devcheck. |
+| Expecting a service version from the merge into a `<base-branch>` other than `<release-branch>` | That merge makes no version. The service version comes from the `<release-branch>` release. |
 | Library release green and "done" | Done only with the package published and the tag on the remote (steps 2.4 and 2.5). |
 | Long `sleep` in the foreground | A background poll loop, and wait for the notification. |
-| Hotfix PR whose `hotfix` base was deleted after an earlier merge, now aimed at `main` | It is the hotfix flow: merge into `main`; the `main` build makes the version. |
-| Hotfix PR aimed at `hotfix`, with `hotfix` behind `main` | Merge into `hotfix` and update `hotfix` from `main` (`git-conventions`). Follow by ancestry: `git tag --contains <PR merge commit>`. |
+| Hotfix PR whose `<hotfix-branch>` was deleted after an earlier merge, now aimed at `<release-branch>` | It is the hotfix flow: merge there; that build makes the version. |
+| Hotfix PR aimed at a `<hotfix-branch>` behind `<release-branch>` | Merge into it and update it from `<release-branch>` (`git-conventions`). Follow by ancestry: `git tag --contains <PR merge commit>`. |
 | The destination build fails before compiling (a CI credential or shared library) | Not the ticket's failure. Retry once; if it repeats, tell the owner and ask the developer whether the transition waits for a green build. |
-| The `main` build passes the tests and fails pushing the image (registry 5xx) | The CI may revert the release by itself and the tag does not stay. Retry once; if it repeats, wait for the registry. |
-| The spec or DevReport says to ask before the deploy | The `main` release may write the tag to the deploy repository (GitOps); the deploy happens on the next CD sync. Ask the developer before the merge and say so in the question. |
+| The `<release-branch>` build passes the tests and fails pushing the image (registry 5xx) | The CI may revert the release by itself and the tag does not stay. Retry once; if it repeats, wait for the registry. |
+| The spec or DevReport says to ask before the deploy | The `<release-branch>` release may write the tag to the deploy repository (GitOps); the deploy happens on the next CD sync. Ask the developer before the merge and say so in the question. |
 | `merge-pr` returns 400 "already closed" | Someone else merged it. Read `closed_by` and the merge commit in `get-pr` and go on to the destination build. |

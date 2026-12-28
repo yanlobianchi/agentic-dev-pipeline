@@ -81,7 +81,7 @@ writes at all). Automatic QA and screenshots in the report are for Jira only.
 | `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
 | `devcheck/scripts/check-devreport-qa.sh` | missing fields of the DevReport QA section |
 | `devcheck/scripts/cleanup-worktrees.sh` | removes review worktrees whose branches are gone |
-| `qa-ticket/scripts/profile.sh <KEY>` | the team QA profile of a Jira project |
+| `qa-ticket/scripts/profile.sh <id> [--repo <clone>]` | the profile of a ticket: branches, QA on or off, and the fields of the team |
 | `qa-ticket/hooks/block-production-hosts.py` | `PreToolUse` hook: browser tools never open production |
 | `git-conventions/scripts/release-footer.sh` | the release-footer commit, last on a service branch |
 

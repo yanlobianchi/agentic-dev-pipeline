@@ -155,4 +155,9 @@ sed 's/^qa: on/qa: maybe/' "$T/profiles/team.md" > "$T/x" && mv "$T/x" "$T/profi
 out=$(profile TM-1); rc=$?
 [ "$rc" = 3 ] && [[ "$out" == ERROR*qa* ]] && ok "an invalid qa in the team file: ERROR (exit 3)" || bad "invalid team field: rc=$rc output: $out"
 
+cp "$DIR/../../../$REPO_FILE" "$W/" 2>/dev/null || rm -f "$W/$REPO_FILE"
+g -C "$W" add -A; g -C "$W" commit -m own; g -C "$W" push origin HEAD:trunk; g -C "$C" remote set-url origin "$R"
+out=$(profile NONE-1 --repo "$C" 2>&1); rc=$?
+[ "$rc" = 0 ] && grep -qxF 'base-branch=main' <<<"$out" && grep -qxF 'qa=off' <<<"$out" && ok "the profile of this repository is valid" || bad "this repository: rc=$rc output: $out"
+
 [ "$failures" = 0 ] && echo "ok: profile.sh" || { echo "FAIL ($failures)"; exit 1; }

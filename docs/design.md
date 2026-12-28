@@ -82,7 +82,7 @@ one-line output and documented exit codes:
 | Is the ticket's commit deployed in QA? | `qa-core/scripts/deployed-version.sh` → `DEPLOYED` / `OUT` / `NOT_CHECKED` |
 | Is the DevReport QA section complete? | `devcheck/scripts/check-devreport-qa.sh` |
 | Any credential in the diff or the branch history? | `devcheck/scripts/scan-credentials.sh` |
-| Which QA profile owns this project? | `qa-ticket/scripts/profile.sh` |
+| Which profile, branches and QA does this project have? | `qa-ticket/scripts/profile.sh` |
 | Publish the QA report and move the ticket | `qa-core/scripts/publish-report.sh` |
 
 Why: the same input always gives the same answer, the scripts are tested

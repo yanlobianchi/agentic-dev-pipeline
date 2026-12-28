@@ -1,18 +1,28 @@
 ---
 profile: example
-projects: EX
+projects: EX example-org/example-shop
 login: manual
 environment: qa
 alternative:
 slots: 0
 chat-space:
+base-branch:
+release-branch:
+hotfix-branch:
+qa-branch:
+qa: on
 ---
 
 # QA profile: example
 
 A template. Copy it to `<QA_PROFILES_DIR>/<team>.md` and replace every
 section with what holds for your product. Keep the section titles: the
-`qa-ticket` skill reads them by name.
+skills read them by name. "Profile" of `git-conventions` explains the branch
+fields, `qa` and the file that a repository can have over this one.
+
+## Domain rules
+
+- A paid invoice never changes: a correction is a new invoice.
 
 ## Environments
 

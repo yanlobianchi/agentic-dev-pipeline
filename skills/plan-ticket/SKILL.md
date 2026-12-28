@@ -23,7 +23,8 @@ without asking anything — everything it would need to ask is decided here.
    Bug: the "Regression test" is AC1. A `BLOCKED:` item of the spec stays out
    of the tasks until it is answered.
 2. The `CLAUDE.md` and `AGENTS.md` of each repository of the ticket, whichever
-   exist, and the affected code.
+   exist, the profile's `## Domain rules` (`git-conventions`, "Profile") and
+   the affected code.
 3. Each statement of the plan is a **fact** (path and symbol opened now), an
    **assumption** (with the basis that supports it) or a **gap** (could not
    find out). A file, command, API or library you did not open is not a fact.
@@ -72,9 +73,9 @@ spec. Human review `yes` → the test of each AC runs with the flag on and off.
 It does not fit in 7 → the spec is too big: `spec-ticket` Step 6 to split it.
 
 **Per repository**: branch and type from `git-conventions`; base = the PR
-destination (urgent bug → `hotfix` when the repository uses one; improvement →
-`develop` when it exists; otherwise `main`; the project `CLAUDE.md` and
-`AGENTS.md`, whichever exist, win); the baseline command on the touched
+destination (urgent bug → `<hotfix-branch>`; library → `<release-branch>`; the
+rest → `<base-branch>`; the project `CLAUDE.md` and `AGENTS.md`, whichever
+exist, win over a default); the baseline command on the touched
 modules; the "Done when" of the spec. Commands come from the same files, the
 build files and the CI config; an unconfirmed command is a gap. A ticket with
 a library and a service: one plan, with the repository on each task.
@@ -117,7 +118,7 @@ Spec: <source> · Updated on: YYYY-MM-DD
 
 | Repository | Branch | Base | Baseline | Done when |
 |---|---|---|---|---|
-| billing-api | feature/<SLUG> | develop | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
+| billing-api | feature/<SLUG> | <base-branch> | `<cmd>` → <filled in by the implementation> | `<cmd from the spec>` |
 
 ### Assumptions
 | # | Assumption | Basis | How to validate | Status |
