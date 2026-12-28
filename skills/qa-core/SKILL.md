@@ -385,7 +385,9 @@ QA is shared: what you change, every team sees.
    named `qa-<SLUG>-NN-<what-it-proves>.png`, each cited as `!name.png!`
    alone in its paragraph, with an empty line before and after, followed by an
    italic caption that says what to look at (no `|thumbnail`, which becomes a
-   200 px card).
+   200 px card). A trigger of
+   `<skills>/dev-ticket/references/lessons.md` → the lesson goes in the
+   report.
 3. Manual: show the report and ask "Publish and move", "Adjust the report" or
    "Do not touch the ticket". Automatic: publish.
 4. `bash <skills>/qa-core/scripts/publish-report.sh <KEY> <report.wiki> <shots folder> <APPROVED|REJECTED|INCONCLUSIVE>`.

@@ -3,7 +3,13 @@
 # shellcheck disable=SC2016
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
-S="$DIR/.."/scripts/lessons.sh
+S="$DIR/lessons.sh"
+if [ $# = 0 ]; then   # the two halves are independent: run them at the same time
+  O="$(mktemp -d)"; trap 'rm -rf "${O:?}"' EXIT
+  bash "$0" check > "$O/check" 2>&1 & a=$!; bash "$0" record > "$O/record" 2>&1 & b=$!
+  wait $a; ra=$?; wait $b; rb=$?; cat "$O/check" "$O/record"
+  [ $ra$rb = 00 ] && { echo "all passed"; exit 0; } || { echo "FAIL"; exit 1; }
+fi
 T="$(mktemp -d)"; trap 'rm -rf "${T:?}"' EXIT
 export HOME="$T" PIPELINE_CONFIG=/dev/null GIT_CONFIG_NOSYSTEM=1
 unset LESSONS_DENYLIST GIT_HOST GIT_HOST_OWNER
@@ -25,6 +31,7 @@ $(lesson 'devcheck · escaped' 'a commit of the type `fix`, with the issue numbe
 $(lesson 'devcheck · escaped' 'two stations read the same label of the DevReport' '`ship-ticket` looked for `required`, but the DevReport has `needed`, so the approval gate never applied' 'compare the values of a label in each station that reads it' 'commit 75c7f3c changes `skills/ship-ticket/SKILL.md`')
 $(lesson 'self-review · spec-changed' 'a default value that depends on the branches of the repository {main, develop}' 'the default in the spec sent a library to `develop`, against another criterion' 'try each default against a repository with each branch layout' 'commit d475217 and the Decision log of `docs/specs/11.md`')"
 
+if [ "$1" = check ]; then
 # ---- check: AC1, AC9
 c "# DevReport
 
@@ -106,6 +113,7 @@ export LESSONS_DENYLIST="$T/no-list"; c "$(section "$(lesson)")"; check "a list 
 : > "$T/empty"; export LESSONS_DENYLIST="$T/empty"; c "$(section "$(lesson)")"; check "an empty list gives the warning" '[ $rc = 0 ] && grep -q "LESSONS_DENYLIST" "$T/err"'
 unset LESSONS_DENYLIST
 
+else
 # ---- commit and pr: a clone of acme/app with the ticket branch, and a fake gh that keeps the PRs in a file
 mkdir "$T/bin"; cat > "$T/bin/gh" <<'GH'
 #!/usr/bin/env bash
@@ -196,4 +204,5 @@ git push -q; out=$(bash "$DIR/../../git-conventions/scripts/release-footer.sh" -
 new; ticket github; one; l commit "$T/t.json" "$T/s.md"; check "with no release-footer commit, commit does not ask for one" '! grep -q release-footer "$T/out"'
 check "scan-credentials.sh accepts the branch with the lessons file" 'bash "$DIR/../../devcheck/scripts/scan-credentials.sh" origin/main'
 
-[ "$failures" = 0 ] && echo "all passed" || { echo "$failures failed"; exit 1; }
+fi
+[ "$failures" = 0 ] || { echo "$failures failed"; exit 1; }

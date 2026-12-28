@@ -135,7 +135,9 @@ Done when: each PR is MERGED and each destination build is green.
    - deviations, such as a tag created by hand or an unexpected version;
    - devcheck medium findings that are still open. They belong to the
      developer: list them, without fixing.
-3. A new gotcha goes into this skill (ratchet rule).
+3. Lessons of the reports and of this station, a new gotcha included:
+   `<skills>/dev-ticket/references/lessons.md` ("Record"). The report
+   has the link of its PR, which a person merges.
 
 ## Common mistakes
 

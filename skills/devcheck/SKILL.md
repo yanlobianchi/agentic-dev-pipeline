@@ -201,6 +201,8 @@ or the report says why it does not.
   environment, or why it did not go up.
 - A human-review ticket: the report says the flag, its default value and who
   approved each PR.
+- A trigger of `<skills>/dev-ticket/references/lessons.md` → the
+  lesson goes in the report.
 - In both cases, last, remove the ticket worktrees:
   `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
   Done when the script exits 0, or each `kept` line is in the summary to the
