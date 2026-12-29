@@ -73,7 +73,8 @@ it. `<base>` = `git merge-base <PR destination> HEAD`.
    threshold).
 2. **Scope** — `git diff --name-only <base>...HEAD` against the files of the
    `## Plan` tasks in `.handoff.local.md`: a file outside them needs a reason
-   (except `docs/specs/<SLUG>.md` and `docs/lessons/<SLUG>.md`).
+   (except `docs/specs/<SLUG>.md`, `docs/lessons/<SLUG>.md`, the ADR files of
+   the spec and their `context.md`).
 3. **Spec in sync** — the final implementation matches the spec, and
    `docs/specs/<SLUG>.md`, the ticket comment and `.handoff.local.md` hold the
    same content. A divergence → update through `spec-ticket` (Step 6).

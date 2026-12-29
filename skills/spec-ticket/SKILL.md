@@ -42,6 +42,7 @@ ticket type, with a "Done when" that holds an executable command.
 
 - **Bug**: `superpowers:systematic-debugging` down to the root cause with
   evidence (`file:line`, log, trace, query). No proven root cause, no spec.
+  A fix with a choice that is expensive to reverse: item 2 below.
 - **Improvement / Task**: `superpowers:brainstorming` and, when the
   `mattpocock-skills` plugin is installed, `mattpocock-skills:grilling` to
   stress the design before the gate; one question at a time, until no
@@ -53,8 +54,12 @@ ticket type, with a "Done when" that holds an executable command.
   model, or has a rule with many variations) — on top of the item above:
   1. Research how the code already solves a similar problem, and primary
      sources (official docs).
-  2. Build 2-3 options with pros and cons (complexity, maintenance, risk,
-     effort) and a recommendation. **Always show them to the developer**,
+  2. **The choice is expensive to reverse, or other tickets must follow it** →
+     read `<skills>/spec-ticket/references/decision.md` and follow it before the
+     options: a decision can exist already, and a new one needs a matrix and an
+     ADR. Any other choice: do not open that file.
+     No decision covers it → build 2-3 options with pros and cons (complexity,
+     maintenance, risk, effort) and a recommendation. **Always show them to the developer**,
      even when they already have an approach: theirs joins the comparison.
   3. Design patterns (Strategy, Template Method, Adapter, Chain of
      Responsibility…): consider them when there are many variations or
@@ -67,8 +72,8 @@ ticket type, with a "Done when" that holds an executable command.
      integration boundary (external service, message broker), never "just in
      case"; names and boundaries from the business domain, one context per
      service. With `mattpocock-skills`, also use `domain-modeling` and
-     `codebase-design`, with no `CONTEXT.md` or ADR in the repository without
-     the developer's OK.
+     `codebase-design`, with no `CONTEXT.md` in the repository without the
+     developer's OK. An ADR comes only from item 2.
 - **Epic**: refine the whole solution like a complex improvement and end in
   **deliverables** — child tickets that reach production on their own, each
   with its own acceptance criteria, estimate, order and dependencies. Propose
@@ -157,7 +162,7 @@ Type: Improvement · Ticket: <link> · Updated on: YYYY-MM-DD
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
 ## Out of scope
-## Options considered   — complex/technical only: 2-3 options, pros/cons, design pattern (if any), developer decision
+## Options considered   — complex/technical only: 2-3 options, pros/cons, design pattern (if any), developer decision; with an ADR: only its path and the decision
 ## Design               — where it changes, approach, discarded alternative and why; why it does not reuse what exists
 ## Impact               — endpoints/events/database/libraries; BREAKING CHANGE/DOWNTIME/RECREATE?
                           Human review: yes | no (yes = large behavior change or customer impact;

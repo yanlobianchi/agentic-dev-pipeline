@@ -144,6 +144,19 @@ and the unusual cases of a ship (`ship-ticket`).
 The version is the commit of the toolkit. `test/references.sh` checks the paths
 and the size of each file, so a move cannot hide growth.
 
+## Decisions
+
+A choice that is expensive to reverse, or that other tickets must follow, gets a
+matrix and an ADR. The same trigger is for both, so a normal ticket reads and
+writes nothing. The matrix has facts with a source and no scores: a weight can
+change the winner, and a sum looks measured when it is not.
+
+The ADR is in the repository, with the date in the name: two parallel branches
+never take the same number, and the name keeps its meaning after a change of
+tracker. `docs/adr/context.md` has the cost, the team and the business of the
+project, so the developer answers one time. One `git grep` finds the decisions
+that exist. There is no index to maintain.
+
 ## Safety
 
 - Production is read-only; QA is shared, so test data is marked
