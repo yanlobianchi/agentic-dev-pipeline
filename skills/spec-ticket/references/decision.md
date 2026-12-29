@@ -14,10 +14,10 @@ In each repository that the choice touches. `<base-branch>` is in "Profile" of `
 
 ```bash
 git fetch -q origin
-git grep -iE '^(# |status:)' origin/<base-branch> -- ':(glob)**/adr/*.md' ':(glob)**/adrs/*.md' ':(glob)**/decisions/*.md' ':(glob)**/adr-*.md'
+git grep -iE '^(# |status:)' origin/<base-branch> -- ':(top,glob)**/adr/*.md' ':(top,glob)**/adrs/*.md' ':(top,glob)**/decisions/*.md' ':(top,glob)**/adr-*.md'
 ```
 
-It prints the title and the status of each ADR. Nothing printed: there is no ADR. Open only an ADR about the same subject, or one with no status in the output.
+It prints the title and the status of each ADR in the usual folders. Open only an ADR about the same subject: a status that is not in the output is inside it.
 
 - **An accepted ADR covers the choice** → follow it, and cite its path in the Design. Stop here: no matrix and no new ADR.
 - **A fact of that ADR is not true any more**, its "Revisit when" occurred, or the ticket cannot follow it → go on. The new ADR replaces it.
@@ -100,6 +100,8 @@ Revisit when: <a fact that a person can observe, with its number>
   does not know each name, so read the text too.
 - Approved → the ADR and `context.md` go in the ticket branch, in the main repository of the ticket, in the commit of the spec. A ticket with no spec file:
   a commit `docs:` of their own.
+- **The decision is about other repositories too** → in the ticket branch of each one, an ADR with only the title, the status and `Decision: <repository>, <path>`.
+  The search finds it there.
 - The implementation changes the decision before the merge → correct the ADR, with Step 6 of `spec-ticket`.
 - **Epic**: it has no branch. "Options considered" of its description has the full text of the ADR, and the first deliverable has the criterion "the ADR is in the
-  repository". The spec of that child ticket saves the file, and leaves only the path in the description.
+  repository". Until then, each child reads the description of the epic. The spec of that child ticket saves the file, and leaves only the path in the description.

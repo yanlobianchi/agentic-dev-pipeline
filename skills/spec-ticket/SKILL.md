@@ -42,6 +42,7 @@ ticket type, with a "Done when" that holds an executable command.
 
 - **Bug**: `superpowers:systematic-debugging` down to the root cause with
   evidence (`file:line`, log, trace, query). No proven root cause, no spec.
+  A fix with a choice of architecture or technology: item 2 below.
 - **Improvement / Task**: `superpowers:brainstorming` and, when the
   `mattpocock-skills` plugin is installed, `mattpocock-skills:grilling` to
   stress the design before the gate; one question at a time, until no
