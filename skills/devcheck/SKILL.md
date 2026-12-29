@@ -63,7 +63,7 @@ merge.
    does not have:
    - **Spec**: with no `docs/specs/<SLUG>.md` on the branch, use the
      trusted comment with `kind: spec`.
-   - **Credentials**: at the root of the ticket repository,
+   - **Credentials**: in the ticket repository,
      `bash <skills>/devcheck/scripts/scan-credentials.sh origin/<PR destination>`
      (the branch diff and history). It prints a line → read
      `<skills>/review-rubric/references/security.md` and judge each one

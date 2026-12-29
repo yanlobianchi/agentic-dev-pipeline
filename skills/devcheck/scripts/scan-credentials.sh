@@ -2,7 +2,7 @@
 # Lists credential candidates written as literals in the added lines of the diff <base>...HEAD and of the branch
 # history <base>..HEAD: a secret removed in a later commit is still published by the push.
 # A candidate is not a finding: open each one. Files listed in .aiignore/.claudeignore are never read: only the name
-# comes out ("restricted"), for human review. Run at the repository root.
+# comes out ("restricted"), for human review. Run it in the repository, in any folder.
 #
 # Usage:  bash scan-credentials.sh <base>      (e.g. origin/main)
 # Output: "diff <file>:<line>: <excerpt>", "hist <commit> <file>:<line>: <excerpt>", "restricted <file>"
@@ -12,6 +12,7 @@ set -euo pipefail
 BASE="$1"
 git rev-parse -q --verify "$BASE^{commit}" >/dev/null ||
   { echo "base does not exist: $BASE (use origin/<branch>)" >&2; exit 2; }
+cd "$(git rev-parse --show-toplevel)"   # the paths below start at the root: a subfolder would hide the other files
 
 # "pass" and "secret" need a right boundary: "passage", "passes" and "secretary" are noise. "senha" (Portuguese) and
 # "passwort" (German) are common in mixed-language codebases. No {n} interval: mawk (Debian/Ubuntu awk) rejects it.

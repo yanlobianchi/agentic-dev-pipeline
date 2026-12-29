@@ -38,9 +38,8 @@ The branch names come from "Profile" of `git-conventions`.
    - **library**: anything another repository of the ticket consumes by
      version (generated API client, plugin, `*-common`);
    - **service**: the rest.
-   - For each service, `git grep -n '<SLUG>-SNAPSHOT\|-SNAPSHOT'` in
-     `build.gradle`, `package.json`, `pom.xml` and `gradle.properties` of the
-     branch lists the pending **bump**.
+   - For each service, `git grep -n -e '-SNAPSHOT' origin/<branch> -- :/`
+     lists the pending **bump** in the build files, also of the modules.
 4. PR approval only blocks when the DevReport says `Human review: needed`.
    Then each PR needs an approval from someone who is not the author.
 
@@ -101,9 +100,9 @@ the QA version from devcheck:
   release-footer commit at the end of the branch (the non-interactive recipe
   of `git-conventions`) and push.
 
-Done when: `git grep '<SLUG>-SNAPSHOT'` on the branch finds nothing and the
+Done when: `git grep '<SLUG>-SNAPSHOT' -- :/` on the branch finds nothing and the
 last commit of the branch is the release-footer commit. For a GitHub issue, use
-`git grep -E '(^|[^0-9A-Za-z.-]|[^A-Z]-)<number>-SNAPSHOT'`: it does not take
+`git grep -E '(^|[^0-9A-Za-z.-]|[^A-Z]-)<number>-SNAPSHOT' -- :/`: it does not take
 `1.0.9-SNAPSHOT` or `BILL-9-SNAPSHOT` for the issue 9.
 
 ## 4. Services: merge

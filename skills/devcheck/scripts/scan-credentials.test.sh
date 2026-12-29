@@ -57,6 +57,9 @@ suite() {
   ! grep -q 'Doc.md' <<<"$OUT" || fail "listed plain words (passes, secretary, passage)"
   grep -q '^diff config/db.properties:1:' <<<"$OUT" || fail "missed the pass= key"
 
+  ROOT_OUT="$OUT"; set +e; OUT="$(cd "$R/front" && bash "$SCRIPT" main)"; RC=$?; set -e
+  [ "$RC" = 1 ] && [ "$OUT" = "$ROOT_OUT" ] || fail "a subfolder does not give the output of the root"
+
   set +e; (cd "$R" && bash "$SCRIPT") >/dev/null 2>&1; RC=$?; set -e
   [ "$RC" = 2 ] || fail "no <base> should exit 2, got $RC"
   set +e; (cd "$R" && bash "$SCRIPT" origin/does-not-exist) >/dev/null 2>&1; RC=$?; set -e
