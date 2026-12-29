@@ -42,7 +42,7 @@ ticket type, with a "Done when" that holds an executable command.
 
 - **Bug**: `superpowers:systematic-debugging` down to the root cause with
   evidence (`file:line`, log, trace, query). No proven root cause, no spec.
-  A fix with a choice of architecture or technology: item 2 below.
+  A fix with a choice that is expensive to reverse: item 2 below.
 - **Improvement / Task**: `superpowers:brainstorming` and, when the
   `mattpocock-skills` plugin is installed, `mattpocock-skills:grilling` to
   stress the design before the gate; one question at a time, until no
@@ -54,10 +54,10 @@ ticket type, with a "Done when" that holds an executable command.
   model, or has a rule with many variations) — on top of the item above:
   1. Research how the code already solves a similar problem, and primary
      sources (official docs).
-  2. **Is the choice expensive to reverse, or must other tickets follow it?**
-     Read `<skills>/spec-ticket/references/decision.md` and follow it before the
+  2. **The choice is expensive to reverse, or other tickets must follow it** →
+     read `<skills>/spec-ticket/references/decision.md` and follow it before the
      options: a decision can exist already, and a new one needs a matrix and an
-     ADR.
+     ADR. Any other choice: do not open that file.
      No decision covers it → build 2-3 options with pros and cons (complexity,
      maintenance, risk, effort) and a recommendation. **Always show them to the developer**,
      even when they already have an approach: theirs joins the comparison.

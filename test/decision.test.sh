@@ -57,10 +57,10 @@ out=$(echo 'Decided by: ana@customer.example' | leaks); rc=$?
 # says <file> <text>: the text is there, with any line break
 says() { [[ $(tr -s ' \n' '  ' < "$1") == *"$2"* ]] && ok "$(basename "$(dirname "$1")")/$(basename "$1"): ${2:0:60}" || bad "$1 does not say: $2"; }
 for s in spec-ticket plan-ticket; do
-  says "skills/$s/SKILL.md" 'Is the choice expensive to reverse, or must other tickets follow it?'
+  says "skills/$s/SKILL.md" 'expensive to reverse, or other tickets must follow it'
+  says "skills/$s/SKILL.md" 'read `<skills>/spec-ticket/references/decision.md` and follow it before the options'
+  says "skills/$s/SKILL.md" 'Any other choice: do not open that file'
 done
-says skills/spec-ticket/SKILL.md 'must other tickets follow it?** Read `<skills>/spec-ticket/references/decision.md` and follow it before the options'
-says skills/plan-ticket/SKILL.md 'must other tickets follow it? Read `<skills>/spec-ticket/references/decision.md` and follow it before the options'
 says skills/self-review/SKILL.md '(except `docs/specs/<SLUG>.md`, `docs/lessons/<SLUG>.md`, the ADR files of the spec and their `context.md`)'
 says "$REF" 'only when a choice meets **all three** conditions'
 says "$REF" '1. Two or more options stay'
