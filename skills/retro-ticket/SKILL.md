@@ -51,7 +51,9 @@ gone, or that a script now decides.
 
 ## 3. Prove each change
 
-**A script**: its test fails before and passes after.
+**A script, or only a command in a text**: its test fails before and passes
+after. For a command, the test takes it from the text and runs it. Other words
+change too → it is a text.
 
 **A text**: write a scenario that puts an agent in the case, with invented
 names. It gives the task, not the rule, and does not say that it is a test.
@@ -81,6 +83,7 @@ Keep the two files below outside the worktree and the project.
    ```markdown
    - **Proof:** `skills/x/SKILL.md` · before: 2 of 3 failed · after: 5 of 5 correct
    - **Proof:** `skills/x/scripts/y.sh` · test: y.test.sh "the case"
+   - **Proof:** `skills/z/SKILL.md` · test: z.test.sh "the case of the command"
    ```
 
    **Use your own words.** The toolkit can be public: no name, ticket, path or
