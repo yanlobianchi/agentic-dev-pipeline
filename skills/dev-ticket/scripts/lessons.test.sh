@@ -230,6 +230,9 @@ check "the file names the ticket and passes the check" 'head -1 $F | grep -qx "#
 check "the lesson is in the diff of the PR of the ticket" 'git diff --name-only origin/main...HEAD | grep -qx "$F"'
 l commit "$T/t.json" "$T/s.md"; check "the same lesson does not enter two times" '[ $rc = 0 ] && [ "$(count $F)" = 1 ] && [ "$(git log --oneline -- $F | wc -l)" = 1 ]'
 one 'self-review · escaped' two; l commit "$T/t.json" "$T/s.md"; check "a second lesson goes at the end of the same file" '[ $rc = 0 ] && [ "$(count $F)" = 2 ] && tail -4 $F | grep -q two && bash "$S" check $F 2> /dev/null'
+new; ticket github; mkdir -p docs/lessons; w=$(printf 'word%.0s ' {1..55})
+{ printf '# Lessons (v1) — acme/app#9\n\n'; for i in {1..150}; do lesson 'qa · escaped' "case $i" "$w" "$w" "$w$w"; done; } | sed 's/ $//' > $F; git add $F; git commit -qm long; one 'qa · escaped' 'one more'; l commit "$T/t.json" "$T/s.md"
+check "commit adds to a file that is bigger than one argument can be" '[ $rc = 0 ] && [ "$(wc -c < $F)" -gt 131072 ] && [ "$(count $F)" = 151 ]'
 new; ticket jira; one; l commit "$T/t.json" "$T/s.md"
 check "a Jira ticket: file and message with its key" '[ $rc = 0 ] && [ -f docs/lessons/BILL-9.md ] && [ "$(git log -1 --format=%s)" = "docs: BILL-9 record the lessons of the ticket" ]'
 for b in main develop master release hotfix; do
