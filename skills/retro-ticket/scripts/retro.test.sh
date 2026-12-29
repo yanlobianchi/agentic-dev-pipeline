@@ -3,11 +3,11 @@
 # shellcheck disable=SC2016
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"; ROOT="$(cd "$DIR/../../.." && pwd -P)"
-if [ $# = 0 ]; then   # the two halves are independent: run them at the same time
-  O="$(mktemp -d)"; trap 'rm -rf "${O:?}"' EXIT
-  bash "$0" flow > "$O/flow" 2>&1 & a=$!; bash "$0" refuse > "$O/refuse" 2>&1 & b=$!
-  wait $a; ra=$?; wait $b; rb=$?; cat "$O/flow" "$O/refuse"
-  [ $ra$rb = 00 ] && { echo "ok: retro.sh"; exit 0; } || { echo "FAIL"; exit 1; }
+if [ $# = 0 ]; then   # the parts are independent: run them at the same time
+  O="$(mktemp -d)"; trap 'rm -rf "${O:?}"' EXIT; pids=() bad=0
+  for part in flow refuse commands; do bash "$0" $part > "$O/$part" 2>&1 & pids+=($!); done
+  for pid in "${pids[@]}"; do wait "$pid" || bad=1; done; cat "$O"/*
+  [ $bad = 0 ] && { echo "ok: retro.sh"; exit 0; } || { echo "FAIL"; exit 1; }
 fi
 T="$(cd "$(mktemp -d)" && pwd -P)"; trap 'rm -rf "${T:?}"' EXIT
 . "$ROOT/test/fake-home.sh"
@@ -85,6 +85,33 @@ begin; one; echo x > "$PRS"; echo feature/retro-1 > "$PRS.head"; o; check "open 
 begin; printf '%s covered\n' $(ids) > "$T/outcomes"; echo 'No change.' > "$T/pr.md"; o; check "a retro with no change is a PR with only the ledger" '[ $rc = 0 ] && [ "$(git -C "$T/r/me/kit.git" diff --name-only main "$(cat "$PRS.head")")" = docs/retro-ledger.tsv ]'
 begin; one; GH_FAIL=1 o; check "the git host fails: exit 3, and the worktree stays" '[ $rc = 3 ] && [ -d "$W" ] && [ "$(branches)" = 2 ]'
 o; check "the next run opens the PR of the same branch" '[ $rc = 0 ] && [ -s "$PRS" ] && [ "$(branches)" = 2 ]'
+
+elif [ "$1" = commands ]; then
+# A test proves a command in a text, and never a rule
+TEXT='---\nname: x\n---\nRun `git grep -l a` on the branch, and stop when it\nfinds nothing.\n\n```bash\ngit log\n```\n\n```markdown\nReview: needed\n```\n'
+text() { # text <sed command>: the change of a skill that has commands, with a test
+  begin; git -C "$W" checkout -q .; printf -- "$TEXT" > "$T/kit/skills/x/SKILL.md"; git -C "$T/kit" commit -qam text; git -C "$T/kit" push -q origin main
+  git -C "$W" checkout -q --detach "$(git -C "$T/kit" rev-parse HEAD)"; sed -i "$1" "$W/skills/x/SKILL.md"; echo t > "$W/test/x.test.sh"
+  { echo "$(ids | sed -n 1p) changed skills/x/SKILL.md"; echo "$(ids | sed -n 2p) covered"; } > "$T/outcomes"
+  echo '- **Proof:** `skills/x/SKILL.md` · test: x.test.sh "a module"' > "$T/pr.md"; }
+text 's/grep -l a/grep -l a -- :\//; s/git log/git log -1/'; o
+check "a test proves a command, in a line and in a block, and the PR says what a person must check" '[ $rc = 0 ] && grep -q "skills/x/SKILL.md.*only a test.*rule" "$PRS"'
+text 's/grep -l a/grep -l b/'; rm "$W/test/x.test.sh"; o; refused "a command with no test in the change" "skills/x/SKILL.md"
+text 's/grep -l a/grep -l b/; s/and stop/and go on/'; o; refused "a rule that changes with a command, with only a test" "outside its commands"
+text 's/finds nothing/finds one/'; o; refused "a rule with only a test" "outside its commands"
+text 's/Review: needed/Review: no/'; o; refused "a template with only a test" "outside its commands"
+text '5s/$/ `Never` ask./'; o; refused "a new rule with code in it, with only a test" "outside its commands"
+text 's/^name: x/name: `x/; 5s/$/ Never ask.` ok/'; o; refused "a rule between two loose backticks" "outside its commands"
+BASE=$TEXT
+door() { TEXT=$BASE$2 text "$3"; o; refused "$1, with only a test" "outside its commands"; }   # door <name> <more text of the skill> <sed command>
+door "a rule after a block that closes with a space" '\n```bash\ngit log\n``` \n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule after a block that closes with more backticks" '\n```bash\ngit log\n````\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule after a line that is not the start of a block" '\n```bash``` is a mark.\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule in a line that starts with three backticks" '\n```a``` never ask.\n' 's/never ask/always ask/'
+door "a rule after a block with no end" '\n```bash\ngit log\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a new block" '\nEnd.\n' 's/^End.$/```bash\n# always ask\n```/'
+text 's/`git grep -l a`/`git grep -l b`/'; echo "$PROOF" > "$T/pr.md"; o; check "the runs of agents are still a proof of a command" '[ $rc = 0 ] && ! grep -q "only a test" "$PRS"'
+
 
 else
 # AC5: nothing private goes out, and the message does not have it

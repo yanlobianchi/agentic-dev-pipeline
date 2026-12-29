@@ -67,7 +67,7 @@ Each finding below is a blocker unless the spec's "Decision log" justifies
 it. `<base>` = `git merge-base <PR destination> HEAD`.
 
 1. **Tests first** — a removed or disabled test:
-   `git diff <base>...HEAD -- 'src/test*' 'src/integration-test*' 'test/*' | grep -nE "^-.*(def ['\"]|void test|@Test|it\\(|test\\()|^\+.*(@Ignore|@Disabled|@PendingFeature|\\.skip\\(|xit\\()"`.
+   `git diff <base>...HEAD -- ':(top,icase)*test*' ':(top)*.spec.*' | grep -nE "^-.*(def ['\"]|void test|@[A-Za-z]*Test|(it|test)(\\.each)?\\()|^\+.*(@Ignore|@Disabled|@PendingFeature|\\.skip\\(|x(it|test|describe)\\()"`.
    Read the changed asserts too (an assert weakened to pass) and the build
    and linter config diff (a new linter or coverage exclusion, a lowered
    threshold).
@@ -110,7 +110,7 @@ file and `CLAUDE.md` or `AGENTS.md`: some have separate tasks.
 suite with no filter can take many minutes and is not what this step needs.
 Find the relevant tests by grepping the changed class or service names
 (`git diff --name-only <base>...HEAD`, then
-`grep -rln "ClassName" src/test src/integration-test`) and run only them
+`git grep -l "ClassName" -- ':(top,icase)*test*' ':(top)*.spec.*'`) and run only them
 (`--tests 'pkg.ClassNameSpec'`). List the tests that ran in the DevReport. Run
 the whole suite only when asked or when no test can be tied to the changed
 area. A project whose `CLAUDE.md` or `AGENTS.md` forbids the unfiltered suite

@@ -72,12 +72,29 @@ check_outcomes() { # check_outcomes <file>: writes the new lines of the ledger t
   done < "$1"
   [ -s "$TMP/new" ] || refuse "no outcome"
 }
+rule_text() { # rule_text <commit, or nothing for the index> <file>: the text with a mark in the place of each `code` and of each bash block
+  # In doubt, a line is a rule: only ```bash alone in its line starts a block, any line with ``` ends it, and a block with no end is text
+  git -C "$w" show "$1:$2" 2> /dev/null | awk '
+    block != "" { if (/^ *```/) { print "bash block"; block = "" } else block = block "\n" $0; next }
+    /^ *```bash$/ { print p; p = ""; block = "open"; next }
+    /^ *```/ { print p; p = ""; gsub(/`/, "~"); print; next }
+    /^ *$/ { print p; p = ""; next }
+    { p = p " " $0 }
+    END { print p; gsub(/`/, "~", block); print block }' | sed 's/`[^`]*`/`code`/g' | tr -s ' '
+}
 check_files() { # check_files <PR text>: each changed file has an outcome and a proof
   local f line n=0
+  : > "$TMP/commands"
   while IFS= read -r f; do
     n=$((n + 1))
     cut -f3 "$TMP/new" | grep -qxF -- "$f" || refuse "$f changed, but no outcome has it"
     line=$(grep -F -- "- **Proof:** \`$f\` · " "$1" | head -1)
+    if [[ $f == *.md && "$line" =~ \·\ test:\ .+ ]]; then   # a test proves a command, never a rule
+      if ! grep -qE '\.test\.sh$' "$TMP/changed"; then refuse "$f: change the test of the command too"
+      elif [ "$(rule_text "$start" "$f")" != "$(rule_text '' "$f")" ]; then refuse "$f changed outside its commands, and a test does not prove a rule: it needs the runs of agents, before and after"
+      else echo "- \`$f\`: only a test is the proof, with no run of an agent. The script cannot tell a command from a rule inside \`code\`: check that only commands changed." >> "$TMP/commands"; fi
+      continue
+    fi
     case $f in
       *.md) [[ "$line" =~ \·\ before:\ ([2-5])\ of\ ([2-5])\ failed\ \·\ after:\ 5\ of\ 5\ correct$ ]] && [ "${BASH_REMATCH[1]}" -le "${BASH_REMATCH[2]}" ] ||
         refuse "$f: the PR text needs the line - **Proof:** \`$f\` · before: <2 or more> of <5 or less> failed · after: 5 of 5 correct" ;;
@@ -123,7 +140,7 @@ open_pr() { # open_pr <worktree> <outcomes> <PR text>
   fi
   branch=$PREFIX$(git -C "$w" rev-parse HEAD | cut -c1-8)
   git -C "$w" push -q origin "HEAD:refs/heads/$branch" >&2 || die 3 "could not push $branch to the toolkit. The worktree stays: $w"
-  pr=$(host create-pr --source "$branch" --destination "$KIT_BASE" --title "$title" --description "$(cat "$TMP/pr")
+  pr=$(host create-pr --source "$branch" --destination "$KIT_BASE" --title "$title" --description "$(cat "$TMP/pr" "$TMP/commands")
 
 ## Outcomes
 | Lesson | Outcome | File |
