@@ -54,8 +54,9 @@ ticket type, with a "Done when" that holds an executable command.
   1. Research how the code already solves a similar problem, and primary
      sources (official docs).
   2. **Is the choice expensive to reverse, or must other tickets follow it?**
-     Read `<skills>/spec-ticket/references/decision.md` before the options: a
-     decision can exist already, and a new one needs a matrix and an ADR.
+     Read `<skills>/spec-ticket/references/decision.md` and follow it before the
+     options: a decision can exist already, and a new one needs a matrix and an
+     ADR.
      No decision covers it → build 2-3 options with pros and cons (complexity,
      maintenance, risk, effort) and a recommendation. **Always show them to the developer**,
      even when they already have an approach: theirs joins the comparison.

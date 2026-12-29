@@ -96,6 +96,8 @@ Revisit when: <a fact that a person can observe, with its number>
 
 - The matrix is only in the ADR. "Options considered" of the spec has its path and the decision in one sentence.
 - Show the spec and the ADR together at the gate. Nothing goes to the repository before the approval.
+- Before the commit, `cat <the new files> | bash <skills>/dev-ticket/scripts/lessons.sh scan`. Exit 1 prints the rule that a text breaks: correct it. The script
+  does not know each name, so read the text too.
 - Approved → the ADR and `context.md` go in the ticket branch, in the main repository of the ticket, in the commit of the spec. A ticket with no spec file:
   a commit `docs:` of their own.
 - The implementation changes the decision before the merge → correct the ADR, with Step 6 of `spec-ticket`.

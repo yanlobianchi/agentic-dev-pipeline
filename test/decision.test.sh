@@ -45,6 +45,11 @@ hasnt "other documents stay out" "guide"
 hasnt "the working tree stays out" "Only in the working tree"
 
 cd "$(dirname "$REF")/../../.." || exit 1
+scan=$(grep -oE 'bash <skills>/dev-ticket/scripts/lessons\.sh scan' "$REF"); scan=${scan//<skills>/skills}
+leaks() { PIPELINE_CONFIG=/dev/null LESSONS_DENYLIST='' bash -c "${scan:-false}" 2>&1; }
+awk '/^```/ { f = !f; next } f' "$REF" | leaks > /dev/null && ok "the scan accepts the examples of the reference" || bad "the scan refuses the examples of the reference"
+out=$(echo 'Decided by: ana@customer.example' | leaks); rc=$?
+[ "$rc" = 1 ] && [[ $out != *ana@* ]] && ok "the scan refuses an e-mail and does not print it" || bad "scan: exit $rc, $out"
 for s in spec-ticket plan-ticket; do
   text=$(tr -s ' \n' '  ' < "skills/$s/SKILL.md")
   [[ $text == *'expensive to reverse, or must other tickets follow it?'*'spec-ticket/references/decision.md'*'before the options'* ]] \
