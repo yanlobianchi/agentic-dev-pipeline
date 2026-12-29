@@ -102,6 +102,14 @@ text 's/finds nothing/finds one/'; o; refused "a rule with only a test" "outside
 text 's/Review: needed/Review: no/'; o; refused "a template with only a test" "outside its commands"
 text '5s/$/ `Never` ask./'; o; refused "a new rule with code in it, with only a test" "outside its commands"
 text 's/^name: x/name: `x/; 5s/$/ Never ask.` ok/'; o; refused "a rule between two loose backticks" "outside its commands"
+BASE=$TEXT
+door() { TEXT=$BASE$2 text "$3"; o; refused "$1, with only a test" "outside its commands"; }   # door <name> <more text of the skill> <sed command>
+door "a rule after a block that closes with a space" '\n```bash\ngit log\n``` \n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule after a block that closes with more backticks" '\n```bash\ngit log\n````\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule after a line that is not the start of a block" '\n```bash``` is a mark.\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a rule in a line that starts with three backticks" '\n```a``` never ask.\n' 's/never ask/always ask/'
+door "a rule after a block with no end" '\n```bash\ngit log\n\nNever ask.\n' 's/Never ask/Always ask/'
+door "a new block" '\nEnd.\n' 's/^End.$/```bash\n# always ask\n```/'
 text 's/`git grep -l a`/`git grep -l b`/'; echo "$PROOF" > "$T/pr.md"; o; check "the runs of agents are still a proof of a command" '[ $rc = 0 ] && ! grep -q "only a test" "$PRS"'
 
 

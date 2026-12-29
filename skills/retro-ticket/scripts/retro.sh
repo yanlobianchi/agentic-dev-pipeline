@@ -72,9 +72,15 @@ check_outcomes() { # check_outcomes <file>: writes the new lines of the ledger t
   done < "$1"
   [ -s "$TMP/new" ] || refuse "no outcome"
 }
-rule_text() { # rule_text <commit, or nothing for the index> <file>: the text with no command. Each `code` is a mark, and each bash block goes out
-  git -C "$w" show "$1:$2" 2> /dev/null | awk '/^ *```bash/ {b = 1} !b && !/^ *```/ {if (/^ *$/) {print p; p = ""} else p = p " " $0} b && /^ *```$/ {b = 0} END {print p}' |
-    sed 's/`[^`]*`/`code`/g' | tr -s ' '
+rule_text() { # rule_text <commit, or nothing for the index> <file>: the text with a mark in the place of each `code` and of each bash block
+  # In doubt, a line is a rule: only ```bash alone in its line starts a block, any line with ``` ends it, and a block with no end is text
+  git -C "$w" show "$1:$2" 2> /dev/null | awk '
+    block != "" { if (/^ *```/) { print "bash block"; block = "" } else block = block "\n" $0; next }
+    /^ *```bash$/ { print p; p = ""; block = "open"; next }
+    /^ *```/ { print p; p = ""; gsub(/`/, "~"); print; next }
+    /^ *$/ { print p; p = ""; next }
+    { p = p " " $0 }
+    END { print p; gsub(/`/, "~", block); print block }' | sed 's/`[^`]*`/`code`/g' | tr -s ' '
 }
 check_files() { # check_files <PR text>: each changed file has an outcome and a proof
   local f line n=0
