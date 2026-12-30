@@ -14,7 +14,7 @@ placeholders() { ! grep -rnE '<(TICKET|EPIC)>|#<SLUG>|(/|qa-)<KEY>|<KEY>-SNAPSHO
 terms() {
   local f re hits=0
   while IFS= read -r f; do
-    re='jira|PROJ-[0-9]'; [[ "$f" != */qa-core/SKILL.md ]] || re='PROJ-[0-9]'
+    re='jira|PROJ-[0-9]'; [[ "$f" != */qa-core/* ]] || re='PROJ-[0-9]'
     awk 'NR == 1 && /^---$/ {h = 1; print ""; next} h {h = !/^---$/; print ""; next} 1' "$f" | grep -niE "$re" | sed "s#^#$f:#" && hits=1
   done < <(find "$1/skills" "$1/AGENTS.md" -name '*.md' ! -path '*/dev-ticket/references/tracker.md')
   [ "$hits" = 0 ]
@@ -48,6 +48,8 @@ mutant placeholders skills/self-review/SKILL.md 'cleanup-worktrees.sh <KEY>'
 mutant terms AGENTS.md 'Post it as a Jira comment'
 mutant terms skills/spec-ticket/SKILL.md '# Spec — PROJ-123'
 mutant terms skills/qa-core/SKILL.md 'gate.sh PROJ-123'
+mutant terms skills/qa-core/references/screen.md 'gate.sh PROJ-123'
+mutant terms skills/ship-ticket/references/unusual.md 'Post it as a Jira comment'
 mutant triggers skills/ship-ticket/SKILL.md 'description: Ship a ticket (PROJ-123, #9) after QA'
 mutant triggers skills/ship-ticket/SKILL.md $'description: Ship a ticket (PROJ-123,\n  #9) after QA'
 mutant triggers skills/ship-ticket/SKILL.md $'description:\n  Ship a ticket (PROJ-123, #9) after QA'
