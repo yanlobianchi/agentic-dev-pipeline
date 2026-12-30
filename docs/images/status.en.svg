@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2588" height="764" viewBox="0 0 2588 764" xml:lang="en" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
+<title id="title">The ticket status at each station</title>
+<defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker><marker id="a84AC43" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#84AC43"/></marker><marker id="aCA7933" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#CA7933"/></marker></defs>
+<rect width="2588" height="764" fill="#ffffff"/>
+<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">The ticket status at each station</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">In Jira, the names are in pipeline.env. In GitHub, labels hold the status.</tspan></text>
+<g transform="translate(64 240)">
+<rect x="40" y="180" width="210" height="100" rx="50" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="20" fill="#2F440B" text-anchor="middle"><tspan x="145" y="237.1">Backlog</tspan></text>
+<rect x="350" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="455" y="237.1">Ready for Dev</tspan></text>
+<rect x="660" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="765" y="237.1">In Progress</tspan></text>
+<rect x="970" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1075" y="237.1">Peer Review</tspan></text>
+<rect x="1280" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1385" y="237.1">Ready for QA</tspan></text>
+<rect x="1590" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1695" y="237.1">QA</tspan></text>
+<rect x="1900" y="180" width="210" height="100" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="2005" y="223.6">Ready for </tspan><tspan x="2005" y="250.6">Release</tspan></text>
+<rect x="2210" y="180" width="210" height="100" rx="50" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="20" fill="#2F440B" text-anchor="middle"><tspan x="2315" y="237.1">Done</tspan></text>
+<path d="M250 230L334 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M560 230L644 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M870 230L954 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1180 230L1264 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1490 230L1574 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1800 230L1884 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M2110 230L2194 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1075 180L1075 120L2005 120L2005 164" fill="none" stroke="#84AC43" stroke-width="3" marker-end="url(#a84AC43)"/>
+<path d="M1075 280L1075 330L485 330L485 296" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1695 280L1695 395L425 395L425 296" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<rect x="1459.8" y="104" width="160.4" height="32" fill="#ffffff"/><text font-size="20" fill="#1a1a1a" text-anchor="middle"><tspan x="1540" y="127">no manual QA</tspan></text>
+<rect x="697.4" y="314" width="165.2" height="32" fill="#ffffff"/><text font-size="20" fill="#1a1a1a" text-anchor="middle"><tspan x="780" y="337">critical finding</tspan></text>
+<rect x="1231.6" y="379" width="136.8" height="32" fill="#ffffff"/><text font-size="20" fill="#1a1a1a" text-anchor="middle"><tspan x="1300" y="402">QA rejected</tspan></text>
+</g>
+</svg>

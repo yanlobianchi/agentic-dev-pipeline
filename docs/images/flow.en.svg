@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4168" height="1684" viewBox="0 0 4168 1684" xml:lang="en" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
+<title id="title">From ticket to release: one skill per station</title>
+<defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker><marker id="a25B6A9" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#25B6A9"/></marker><marker id="aCA7933" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#CA7933"/></marker></defs>
+<rect width="4168" height="1684" fill="#ffffff"/>
+<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">From ticket to release: one skill per station</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">Read from left to right. The orange boxes show when the ticket goes back. The purple row shows where a person decides.</tspan></text>
+<g transform="translate(64 240)">
+<rect x="300" y="100" width="340" height="120" rx="28" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="22" fill="#2F440B" text-anchor="middle"><tspan x="470" y="152.96">Ticket from Jira or GitHub </tspan><tspan x="470" y="182.66">Issues</tspan></text>
+<rect x="720" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="890" y="154.24">2 returns for the same reason: the </tspan><tspan x="890" y="178.54">bet of the spec is wrong</tspan></text>
+<rect x="1140" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="1310" y="154.24">Back to the plan: replan the task </tspan><tspan x="1310" y="178.54">or add fix tasks</tspan></text>
+<rect x="1560" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="1730" y="154.24">Stuck: 3 attempts with no </tspan><tspan x="1730" y="178.54">progress, or an assumption fell</tspan></text>
+<rect x="1980" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2150" y="154.24">Blocker: a criterion not met, or a </tspan><tspan x="2150" y="178.54">test or linter failed</tspan></text>
+<rect x="2400" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2570" y="154.24">Critical finding or incomplete </tspan><tspan x="2570" y="178.54">DevReport</tspan></text>
+<rect x="2820" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2990" y="154.24">QA rejected: a TC failed twice, </tspan><tspan x="2990" y="178.54">with evidence</tspan></text>
+<rect x="3240" y="100" width="340" height="120" rx="28" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="22" fill="#2F440B" text-anchor="middle"><tspan x="3410" y="152.96">Release published and </tspan><tspan x="3410" y="182.66">ticket done</tspan></text>
+<rect x="300" y="320" width="340" height="120" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="22" fill="#1C4657" font-weight="bold" text-anchor="middle"><tspan x="470" y="387.81">Entry: dev-ticket</tspan></text>
+<rect x="720" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="890" y="387.81">1. spec-ticket</tspan></text>
+<rect x="1140" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="1310" y="387.81">2. plan-ticket</tspan></text>
+<rect x="1560" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="1730" y="372.96">3. implement-ticket or </tspan><tspan x="1730" y="402.66">team-ticket</tspan></text>
+<rect x="1980" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2150" y="387.81">4. self-review</tspan></text>
+<rect x="2400" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2570" y="387.81">5. devcheck</tspan></text>
+<rect x="2820" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2990" y="387.81">6. qa-ticket with qa-core</tspan></text>
+<rect x="3240" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="3410" y="387.81">7. ship-ticket</tspan></text>
+<rect x="3660" y="320" width="340" height="120" fill="#81E7DE" stroke="#25B6A9" stroke-width="2"/>
+<text font-size="22" fill="#0E4343" font-weight="bold" text-anchor="middle"><tspan x="3830" y="387.81">On request: retro-ticket</tspan></text>
+<rect x="40" y="100" width="220" height="120" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="152.96">When it goes </tspan><tspan x="150" y="182.66">back</tspan></text>
+<rect x="40" y="320" width="220" height="120" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="387.81">Station</tspan></text>
+<rect x="40" y="500" width="220" height="260" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="637.81">What it does</tspan></text>
+<rect x="40" y="780" width="220" height="200" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="887.81">Goes on only if</tspan></text>
+<rect x="40" y="1000" width="220" height="160" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="1072.96">A person </tspan><tspan x="150" y="1102.66">decides</tspan></text>
+<rect x="40" y="1180" width="220" height="160" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="1267.81">Output</tspan></text>
+<rect x="300" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="316" y="587.79">Reads the status, the comments </tspan><tspan x="316" y="612.09">and the local handoff, takes the </tspan><tspan x="316" y="636.39">ticket and calls the right station. </tspan><tspan x="316" y="660.69">Then it reads the state again and </tspan><tspan x="316" y="684.99">goes on until a stop.</tspan></text>
+<rect x="720" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="736" y="587.79">Bug: root cause with evidence. </tspan><tspan x="736" y="612.09">Improvement: questions only </tspan><tspan x="736" y="636.39">about the gaps. Complex case: 2 </tspan><tspan x="736" y="660.69">or 3 options compared. Epic: </tspan><tspan x="736" y="684.99">becomes deliverables.</tspan></text>
+<rect x="1140" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1156" y="599.94">Separates fact, assumption and </tspan><tspan x="1156" y="624.24">gap. Validates the riskiest </tspan><tspan x="1156" y="648.54">assumption first. Creates 1 to 7 </tspan><tspan x="1156" y="672.84">tasks of about one commit each.</tspan></text>
+<rect x="1560" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1576" y="587.79">Records the baseline and follows </tspan><tspan x="1576" y="612.09">the plan with TDD, with a commit </tspan><tspan x="1576" y="636.39">and a push per task. For many </tspan><tspan x="1576" y="660.69">repositories: one agent per </tspan><tspan x="1576" y="684.99">repository and a coordinator.</tspan></text>
+<rect x="1980" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1996" y="587.79">A separate verifier compares the </tspan><tspan x="1996" y="612.09">code with the spec. Checks the </tspan><tspan x="1996" y="636.39">impact on other services, the </tspan><tspan x="1996" y="660.69">tests, the scope, the simplicity </tspan><tspan x="1996" y="684.99">and the credentials.</tspan></text>
+<rect x="2400" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="2416" y="575.64">Someone who did not write the </tspan><tspan x="2416" y="599.94">code reviews it with the </tspan><tspan x="2416" y="624.24">review-rubric: spec, contracts </tspan><tspan x="2416" y="648.54">between services and tests. Then </tspan><tspan x="2416" y="672.84">the merge into the QA branch and </tspan><tspan x="2416" y="697.14">the deploy.</tspan></text>
+<rect x="2820" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="2836" y="587.79">Checks the deployed version, </tspan><tspan x="2836" y="612.09">prepares the data and runs each </tspan><tspan x="2836" y="636.39">TC in the lightest form: database, </tspan><tspan x="2836" y="660.69">API or screen. Always runs the </tspan><tspan x="2836" y="684.99">regression.</tspan></text>
+<rect x="3240" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="3256" y="587.79">Merges the libraries, publishes </tspan><tspan x="3256" y="612.09">the version, updates the services </tspan><tspan x="3256" y="636.39">that depend on them and merges </tspan><tspan x="3256" y="660.69">the services. Follows the CI to </tspan><tspan x="3256" y="684.99">the end.</tspan></text>
+<rect x="3660" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="3676" y="587.79">Reads the pending lessons of the </tspan><tspan x="3676" y="612.09">project and changes the skill or </tspan><tspan x="3676" y="636.39">the script that must prevent each </tspan><tspan x="3676" y="660.69">case. Ship tells you when 5 </tspan><tspan x="3676" y="684.99">lessons are pending.</tspan></text>
+<rect x="300" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="316" y="862.09">The state of the ticket matches a </tspan><tspan x="316" y="886.39">row of the route table. An </tspan><tspan x="316" y="910.69">ambiguous status stops the flow.</tspan></text>
+<rect x="720" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="736" y="849.94">The spec is approved, each </tspan><tspan x="736" y="874.24">acceptance criterion says how it </tspan><tspan x="736" y="898.54">is proven, and a command shows </tspan><tspan x="736" y="922.84">the end.</tspan></text>
+<rect x="1140" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1156" y="862.09">Every acceptance criterion has a </tspan><tspan x="1156" y="886.39">task, a test and a confirmed </tspan><tspan x="1156" y="910.69">command.</tspan></text>
+<rect x="1560" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1576" y="849.94">Tests and linters pass, the diff </tspan><tspan x="1576" y="874.24">has no credential, and each </tspan><tspan x="1576" y="898.54">criterion has evidence seen in the </tspan><tspan x="1576" y="922.84">output.</tspan></text>
+<rect x="1980" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1996" y="874.24">All the criteria are met and there </tspan><tspan x="1996" y="898.54">is no blocker.</tspan></text>
+<rect x="2400" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="2416" y="849.94">There is no critical finding. With </tspan><tspan x="2416" y="874.24">no manual QA, the ticket skips </tspan><tspan x="2416" y="898.54">station 6 and goes directly to </tspan><tspan x="2416" y="922.84">ship.</tspan></text>
+<rect x="2820" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="2836" y="862.09">The verdict is APPROVED. With </tspan><tspan x="2836" y="886.39">INCONCLUSIVE, the ticket stays </tspan><tspan x="2836" y="910.69">in QA.</tspan></text>
+<rect x="3240" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="3256" y="849.94">All the PRs are merged, the </tspan><tspan x="3256" y="874.24">builds are green and no </tspan><tspan x="3256" y="898.54">SNAPSHOT dependency of the </tspan><tspan x="3256" y="922.84">ticket is left.</tspan></text>
+<rect x="3660" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="3676" y="862.09">Each change has a proof: the </tspan><tspan x="3676" y="886.39">case fails before it and passes </tspan><tspan x="3676" y="910.69">after it.</tspan></text>
+<rect x="300" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="316" y="1074.24">Confirms the estimate, when it is </tspan><tspan x="316" y="1098.54">empty.</tspan></text>
+<rect x="720" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="736" y="1074.24">Approves the spec. No approval, </tspan><tspan x="736" y="1098.54">no code.</tspan></text>
+<rect x="1140" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="1156" y="1062.09">Chooses only the technology or </tspan><tspan x="1156" y="1086.39">the architecture that the spec did </tspan><tspan x="1156" y="1110.69">not define.</tspan></text>
+<rect x="1560" y="1000" width="340" height="160" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1576" y="1074.24">Nothing. The agent only tells you </tspan><tspan x="1576" y="1098.54">when infrastructure is missing.</tspan></text>
+<rect x="1980" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="1996" y="1062.09">Chooses the destination of the </tspan><tspan x="1996" y="1086.39">PRs, and if there is manual QA </tspan><tspan x="1996" y="1110.69">and human review.</tspan></text>
+<rect x="2400" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="2416" y="1062.09">Owns the merge into the QA </tspan><tspan x="2416" y="1086.39">branch. Large change: approves </tspan><tspan x="2416" y="1110.69">each PR.</tspan></text>
+<rect x="2820" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="2836" y="1062.09">In manual mode, confirms before </tspan><tspan x="2836" y="1086.39">publishing. In automatic mode, no </tspan><tspan x="2836" y="1110.69">one.</tspan></text>
+<rect x="3240" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="3256" y="1062.09">Asks for the ship, which </tspan><tspan x="3256" y="1086.39">authorizes the merges, and </tspan><tspan x="3256" y="1110.69">merges the PR of the lessons.</tspan></text>
+<rect x="3660" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="3676" y="1074.24">Asks for the retro and merges the </tspan><tspan x="3676" y="1098.54">PR in the toolkit.</tspan></text>
+<rect x="300" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="316" y="1254.24">Ticket in progress, with an </tspan><tspan x="316" y="1278.54">assignee and an estimate.</tspan></text>
+<rect x="720" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="736" y="1242.09">Spec in the local handoff, on the </tspan><tspan x="736" y="1266.39">ticket and, for some types, in </tspan><tspan x="736" y="1290.69">docs/specs.</tspan></text>
+<rect x="1140" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1156" y="1254.24">Plan in the local handoff, with the </tspan><tspan x="1156" y="1278.54">status of each task.</tspan></text>
+<rect x="1560" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1576" y="1242.09">Commits on the ticket branch </tspan><tspan x="1576" y="1266.39">and, in the services, the </tspan><tspan x="1576" y="1290.69">release-footer commit.</tspan></text>
+<rect x="1980" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1996" y="1242.09">Open PRs and the DevReport on </tspan><tspan x="1996" y="1266.39">the ticket: intent, proof, risk, </tspan><tspan x="1996" y="1290.69">focus and QA.</tspan></text>
+<rect x="2400" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="2416" y="1242.09">Version in the QA environment </tspan><tspan x="2416" y="1266.39">and the review report on the </tspan><tspan x="2416" y="1290.69">ticket.</tspan></text>
+<rect x="2820" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="2836" y="1242.09">QA report on the ticket. </tspan><tspan x="2836" y="1266.39">Screenshots are attached only in </tspan><tspan x="2836" y="1290.69">Jira.</tspan></text>
+<rect x="3240" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="3256" y="1242.09">Published versions, ticket done </tspan><tspan x="3256" y="1266.39">and, if there is a new lesson, a </tspan><tspan x="3256" y="1290.69">PR with it.</tspan></text>
+<rect x="3660" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="3676" y="1254.24">One PR in the toolkit, which </tspan><tspan x="3676" y="1278.54">improves the next tickets.</tspan></text>
+<path d="M470 220L470 304" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M640 380L704 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1060 380L1124 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1480 380L1544 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1900 380L1964 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M2320 380L2384 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M2740 380L2804 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M3160 380L3224 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M3580 380L3644 380" fill="none" stroke="#25B6A9" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#a25B6A9)"/>
+<path d="M3410 320L3410 236" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1730 320L1730 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2150 320L2150 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2570 320L2570 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2990 320L2990 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1560 160L1496 160" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2150 100L2150 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2570 100L2570 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2990 100L2990 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1310 220L1310 304" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1140 160L1076 160" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M890 220L890 304" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+</g>
+</svg>
