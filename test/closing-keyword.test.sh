@@ -32,6 +32,7 @@ while IFS= read -r f; do
     done
   done
 done <<<"$formats"
+check "the file of the library case has the format of the bump" 'grep -qF "build: bump <library> to <version> (#<number>)" skills/ship-ticket/references/libraries.md'
 check "no text of the pipeline closes an issue" '! grep -rniE "$CLOSES" skills AGENTS.md README*.md docs/*.md --include=*.md --include=*.sh --exclude=*.test.sh'
 
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

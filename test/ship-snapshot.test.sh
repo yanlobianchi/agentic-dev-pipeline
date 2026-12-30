@@ -2,10 +2,10 @@
 # Runs the SNAPSHOT checks of ship-ticket. For a GitHub issue: it finds the ticket 9, and not a version or a key that ends in 9.
 # From the root and from a subfolder, each check finds a SNAPSHOT of a module: an empty output means that no bump is pending.
 set -uo pipefail
-S="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/skills/ship-ticket/SKILL.md"
+S="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)/skills/ship-ticket"
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
 fails=0
-re=$(grep -oE "git grep -E '[^']+'" "$S" | sed -E "s/.*'(.*)'/\\1/; s/<number>/9/")
+re=$(grep -oE "git grep -E '[^']+'" "$S/references/libraries.md" | sed -E "s/.*'(.*)'/\\1/; s/<number>/9/")
 [ -n "$re" ] || { echo "FAIL ship-ticket has no SNAPSHOT check for a number"; exit 1; }
 git init -q "$T"; cd "$T" || exit 1
 try() { # try <found|none> <text>
@@ -25,6 +25,6 @@ while IFS= read -r cmd; do
     got=$(cd "$d" && bash -c "$cmd" 2> /dev/null | wc -l)
     if [ "$got" = "$want" ]; then echo "ok   $cmd in $d"; else echo "FAIL $cmd in $d: $got lines, not $want"; fails=$((fails + 1)); fi
   done
-done < <(grep -oE '`git grep [^`]*`' "$S" | tr -d '`')
+done < <(grep -hoE '`git grep [^`]*`' "$S/SKILL.md" "$S/references/libraries.md" | tr -d '`')
 [ "$n" = 3 ] || { echo "FAIL $n SNAPSHOT checks in ship-ticket, not 3"; fails=$((fails + 1)); }
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }
