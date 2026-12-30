@@ -3,7 +3,7 @@
 <defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker><marker id="a84AC43" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#84AC43"/></marker><marker id="aCA7933" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#CA7933"/></marker></defs>
 <rect width="2588" height="764" fill="#ffffff"/>
 <text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">The ticket status at each station</tspan></text>
-<text font-size="33" fill="#595959"><tspan x="64" y="196">In Jira, the names are in pipeline.env. In GitHub, labels hold the status.</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">In Jira, the names are in pipeline.env. In GitHub, they are labels, except Backlog (open issue, no label) and Done (closed issue).</tspan></text>
 <g transform="translate(64 240)">
 <rect x="40" y="180" width="210" height="100" rx="50" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
 <text font-size="20" fill="#2F440B" text-anchor="middle"><tspan x="145" y="237.1">Backlog</tspan></text>
@@ -21,7 +21,7 @@
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="2005" y="223.6">Ready for </tspan><tspan x="2005" y="250.6">Release</tspan></text>
 <rect x="2210" y="180" width="210" height="100" rx="50" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
 <text font-size="20" fill="#2F440B" text-anchor="middle"><tspan x="2315" y="237.1">Done</tspan></text>
-<path d="M250 230L334 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M145 180L145 120L765 120L765 164" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
 <path d="M560 230L644 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
 <path d="M870 230L954 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
 <path d="M1180 230L1264 230" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
