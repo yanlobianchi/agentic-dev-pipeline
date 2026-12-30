@@ -101,7 +101,7 @@ check_files() { # check_files <PR text>: each changed file has an outcome and a 
       *) [[ "$line" =~ \·\ test:\ .+ ]] && grep -qE '\.test\.sh$' "$TMP/changed" ||
         refuse "$f: change its test too, and put in the PR text the line - **Proof:** \`$f\` · test: <the case that fails before and passes after>" ;;
     esac
-  done < <(grep -vE '^docs/|^README\.md$|\.test\.sh$' "$TMP/changed")
+  done < <(grep -vE '^docs/|^README(\.pt-BR)?\.md$|\.test\.sh$' "$TMP/changed")
   [ "$n" -le "$MAX_FILES" ] || refuse "$n files changed, and a retro has $MAX_FILES files at most. Leave the other lessons pending"
 }
 open_pr() { # open_pr <worktree> <outcomes> <PR text>

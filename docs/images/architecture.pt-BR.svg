@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2588" height="914" viewBox="0 0 2588 914" xml:lang="pt-BR" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
+<title id="title">Um núcleo neutro para três agentes</title>
+<defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker></defs>
+<rect width="2588" height="914" fill="#ffffff"/>
+<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">Um núcleo neutro para três agentes</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">As estações falam com interfaces. Trocar o agente, o tracker ou o host do git não muda as skills.</tspan></text>
+<g transform="translate(64 240)">
+<rect x="40" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="190" y="285.1">Repositório: skills, </tspan><tspan x="190" y="312.1">AGENTS.md e </tspan><tspan x="190" y="339.1">adapters/claude</tspan></text>
+<rect x="452" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="602" y="298.6">install.sh --target, com </tspan><tspan x="602" y="325.6">--rules para as regras</tspan></text>
+<rect x="864" y="130" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="182.1">Claude Code</tspan></text>
+<rect x="864" y="260" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="312.1">Codex CLI</tspan></text>
+<rect x="864" y="390" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="442.1">Copilot CLI</tspan></text>
+<rect x="1276" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1426" y="298.6">As mesmas estações nos </tspan><tspan x="1426" y="325.6">três agentes</tspan></text>
+<rect x="1276" y="470" width="300" height="100" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a" text-anchor="middle"><tspan x="1426" y="514.24">Configuração: pipeline.env e </tspan><tspan x="1426" y="538.54">perfil do time</tspan></text>
+<rect x="1688" y="95" width="300" height="90" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="1838" y="147.1">tracker.sh</tspan></text>
+<rect x="1688" y="315" width="300" height="90" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="1838" y="367.1">githost.sh</tspan></text>
+<rect x="1688" y="480" width="300" height="90" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="1838" y="532.1">deployed-version.sh</tspan></text>
+<rect x="2100" y="40" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="92.1">Jira</tspan></text>
+<rect x="2100" y="150" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="202.1">GitHub Issues</tspan></text>
+<rect x="2100" y="260" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="312.1">PRs do GitHub</tspan></text>
+<rect x="2100" y="370" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="422.1">PRs do Bitbucket</tspan></text>
+<rect x="2100" y="480" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="518.6">Cluster de QA </tspan><tspan x="2250" y="545.6">(Kubernetes)</tspan></text>
+<path d="M340 305L436 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 175L848 175" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L848 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 435L848 435" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 175L1220 175L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 435L1220 435L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1426 470L1426 381" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1576 305L1632 305L1632 140L1672 140" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1576 305L1632 305L1632 360L1672 360" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1576 305L1632 305L1632 525L1672 525" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1988 140L2044 140L2044 85L2084 85" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1988 140L2044 140L2044 195L2084 195" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1988 360L2044 360L2044 305L2084 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1988 360L2044 360L2044 415L2084 415" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1988 525L2084 525" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+</g>
+</svg>

@@ -1,5 +1,7 @@
 # agentic-dev-pipeline
 
+English | [Português](README.pt-BR.md)
+
 A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code),
 with install targets for Codex CLI and GitHub Copilot CLI:
 one skill per station, from the ticket (Jira or GitHub Issues) to the merged release, with the
@@ -12,18 +14,9 @@ station has a gate, an evidence rule and an exit criterion, so the agent
 builds what the ticket asks for, proves it, and stops where a person has to
 decide.
 
-```mermaid
-flowchart LR
-  T([Ticket]) --> D{dev-ticket}
-  D --> S[1 spec-ticket] -->|developer approves| P[2 plan-ticket]
-  P --> I[3 implement-ticket<br/>or team-ticket]
-  I -->|stuck| P
-  I --> SR[4 self-review<br/>PRs + DevReport]
-  SR --> PR[5 devcheck<br/>human merge to QA]
-  PR --> Q[6 qa-ticket + qa-core]
-  Q -->|rejected| P
-  Q -->|approved| SH[7 ship-ticket<br/>release + bump]
-```
+[![Ticket flow in seven stations: spec-ticket, plan-ticket, implement-ticket or team-ticket, self-review, devcheck, qa-ticket and ship-ticket, with dev-ticket as the entry and retro-ticket on request. For each station: what it does, when the ticket goes on, what a person decides and the output. A blocker, a critical finding or a QA rejection takes the ticket back to the plan.](docs/images/flow.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551940)
+
+Click the diagram to open it in Miro, or see the [full-size SVG](docs/images/flow.en.svg).
 
 ## Why
 
@@ -67,7 +60,15 @@ QA runs in three modes: manual (asks before writing to the ticket), automatic
 (`--auto`, for a chat agent or a CI queue) and dry run (`DRY_RUN=1`, no
 writes at all). Automatic QA and screenshots in the report are for Jira only.
 
+The ticket changes status as it goes through the stations:
+
+[![Ticket status: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release and Done. With no manual QA, the ticket goes from Peer Review to Ready for Release. A critical finding in Peer Review or a rejection in QA takes it back to Ready for Dev.](docs/images/status.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551941)
+
 ## Scripts
+
+Each script answers one question with a fixed set of outputs:
+
+[![Eight questions, the script that answers each one and its output: preflight.sh, gate.sh, deployed-version.sh, check-devreport-qa.sh, scan-credentials.sh, profile.sh, lessons.sh and publish-report.sh.](docs/images/scripts.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551943)
 
 | Script | Output |
 |---|---|
@@ -138,6 +139,11 @@ repositories, no network) and static checks on the skills. One of them,
 
 ## Layout
 
+The skills are the same for the three agents, and scripts connect them to the
+tracker, the git host and the QA cluster:
+
+[![Architecture: install.sh installs the skills and the rules of the repository into Claude Code, Codex CLI and Copilot CLI. The same stations run in the three agents, with the settings of pipeline.env and the team profile. They use tracker.sh for Jira and GitHub Issues, githost.sh for GitHub and Bitbucket PRs, and deployed-version.sh for the QA cluster in Kubernetes.](docs/images/architecture.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551942)
+
 ```
 skills/<name>/SKILL.md     one skill per folder, scripts next to it
 adapters/claude/           what only Claude Code has: the team-ticket role agents
@@ -145,7 +151,8 @@ AGENTS.md                  pipeline rules: the only file to edit
 CLAUDE.md                  one line that imports AGENTS.md; --rules imports it into ~/.claude/CLAUDE.md
 pipeline.env.example       machine settings template
 install.sh                 installs into Claude Code, Codex CLI or Copilot CLI
-docs/                      design and configuration
+docs/                      design, configuration and the diagrams of the README (images/)
+README.pt-BR.md            this file in Portuguese: change the two together
 test/                      test runner and install tests
 ```
 

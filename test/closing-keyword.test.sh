@@ -31,6 +31,6 @@ while IFS= read -r f; do
     done
   done
 done <<<"$formats"
-check "no text of the pipeline closes an issue" '! grep -rniE "$CLOSES" skills AGENTS.md README.md docs/*.md --include=*.md --include=*.sh --exclude=*.test.sh'
+check "no text of the pipeline closes an issue" '! grep -rniE "$CLOSES" skills AGENTS.md README*.md docs/*.md --include=*.md --include=*.sh --exclude=*.test.sh'
 
 [ "$fails" = 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

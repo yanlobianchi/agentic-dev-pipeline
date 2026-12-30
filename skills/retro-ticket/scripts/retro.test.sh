@@ -81,6 +81,7 @@ check "nothing of the project is in the PR" '! grep -qE "acme|case 1" "$PRS" && 
 r start; check "start stops with an open PR, and gives its link" '[ $rc = 1 ] && grep -q pull/7 "$T/err"'
 git -C "$T/r/me/kit.git" update-ref refs/heads/main "$B"; rm -f "$PRS"
 r pending main; check "after the merge, no outcome is pending again" '[ $rc = 0 ] && [ ! -s "$T/out" ]'
+begin; one; echo x > "$W/README.md"; echo x > "$W/README.pt-BR.md"; o; check "the README, in each language, needs no proof" '[ $rc = 0 ] && grep -q pull/7 "$T/out"'
 begin; one; echo x > "$PRS"; echo feature/retro-1 > "$PRS.head"; o; check "open stops with an open PR" '[ $rc = 1 ] && grep -q pull/7 "$T/err" && [ "$(branches)" = 1 ]'
 begin; printf '%s covered\n' $(ids) > "$T/outcomes"; echo 'No change.' > "$T/pr.md"; o; check "a retro with no change is a PR with only the ledger" '[ $rc = 0 ] && [ "$(git -C "$T/r/me/kit.git" diff --name-only main "$(cat "$PRS.head")")" = docs/retro-ledger.tsv ]'
 begin; one; GH_FAIL=1 o; check "the git host fails: exit 3, and the worktree stays" '[ $rc = 3 ] && [ -d "$W" ] && [ "$(branches)" = 2 ]'

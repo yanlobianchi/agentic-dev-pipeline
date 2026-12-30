@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4168" height="1684" viewBox="0 0 4168 1684" xml:lang="pt-BR" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
+<title id="title">Do ticket à release: uma skill por estação</title>
+<defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker><marker id="a25B6A9" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#25B6A9"/></marker><marker id="aCA7933" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#CA7933"/></marker></defs>
+<rect width="4168" height="1684" fill="#ffffff"/>
+<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">Do ticket à release: uma skill por estação</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">Leia da esquerda para a direita. As caixas laranja mostram quando o ticket volta. A linha roxa mostra onde uma pessoa decide.</tspan></text>
+<g transform="translate(64 240)">
+<rect x="300" y="100" width="340" height="120" rx="28" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="22" fill="#2F440B" text-anchor="middle"><tspan x="470" y="152.96">Ticket do Jira ou do GitHub </tspan><tspan x="470" y="182.66">Issues</tspan></text>
+<rect x="720" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="890" y="154.24">2 voltas pelo mesmo motivo: a </tspan><tspan x="890" y="178.54">aposta da spec está errada</tspan></text>
+<rect x="1140" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="1310" y="154.24">Volta ao plano: replaneja a tarefa </tspan><tspan x="1310" y="178.54">ou cria tarefas de correção</tspan></text>
+<rect x="1560" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="1730" y="154.24">Travou: 3 tentativas sem avanço </tspan><tspan x="1730" y="178.54">ou uma suposição caiu</tspan></text>
+<rect x="1980" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2150" y="154.24">Bloqueador: critério não atendido, </tspan><tspan x="2150" y="178.54">teste ou linter falhou</tspan></text>
+<rect x="2400" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2570" y="154.24">Achado crítico ou DevReport </tspan><tspan x="2570" y="178.54">incompleto</tspan></text>
+<rect x="2820" y="100" width="340" height="120" fill="#FFB575" stroke="#CA7933" stroke-width="2"/>
+<text font-size="18" fill="#542700" text-anchor="middle"><tspan x="2990" y="154.24">QA reprovado: um TC falhou 2 </tspan><tspan x="2990" y="178.54">vezes, com evidência</tspan></text>
+<rect x="3240" y="100" width="340" height="120" rx="28" fill="#B3E65F" stroke="#84AC43" stroke-width="2"/>
+<text font-size="22" fill="#2F440B" text-anchor="middle"><tspan x="3410" y="152.96">Release publicada e ticket </tspan><tspan x="3410" y="182.66">concluído</tspan></text>
+<rect x="300" y="320" width="340" height="120" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="22" fill="#1C4657" font-weight="bold" text-anchor="middle"><tspan x="470" y="387.81">Entrada: dev-ticket</tspan></text>
+<rect x="720" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="890" y="387.81">1. spec-ticket</tspan></text>
+<rect x="1140" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="1310" y="387.81">2. plan-ticket</tspan></text>
+<rect x="1560" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="1730" y="372.96">3. implement-ticket ou </tspan><tspan x="1730" y="402.66">team-ticket</tspan></text>
+<rect x="1980" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2150" y="387.81">4. self-review</tspan></text>
+<rect x="2400" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2570" y="387.81">5. devcheck</tspan></text>
+<rect x="2820" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="2990" y="387.81">6. qa-ticket com qa-core</tspan></text>
+<rect x="3240" y="320" width="340" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="22" fill="#574900" font-weight="bold" text-anchor="middle"><tspan x="3410" y="387.81">7. ship-ticket</tspan></text>
+<rect x="3660" y="320" width="340" height="120" fill="#81E7DE" stroke="#25B6A9" stroke-width="2"/>
+<text font-size="22" fill="#0E4343" font-weight="bold" text-anchor="middle"><tspan x="3830" y="387.81">Sob pedido: retro-ticket</tspan></text>
+<rect x="40" y="100" width="220" height="120" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="167.81">Quando volta</tspan></text>
+<rect x="40" y="320" width="220" height="120" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="387.81">Estação</tspan></text>
+<rect x="40" y="500" width="220" height="260" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="637.81">O que faz</tspan></text>
+<rect x="40" y="780" width="220" height="200" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="887.81">Só avança se</tspan></text>
+<rect x="40" y="1000" width="220" height="160" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="1087.81">Pessoa decide</tspan></text>
+<rect x="40" y="1180" width="220" height="160" fill="#DDDDD8" stroke="#A8A8A0" stroke-width="2"/>
+<text font-size="22" fill="#434339" font-weight="bold" text-anchor="middle"><tspan x="150" y="1267.81">Entrega</tspan></text>
+<rect x="300" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="316" y="587.79">Lê o status, os comentários e o </tspan><tspan x="316" y="612.09">handoff local, assume o ticket e </tspan><tspan x="316" y="636.39">chama a estação certa. Depois lê </tspan><tspan x="316" y="660.69">o estado de novo e segue até </tspan><tspan x="316" y="684.99">uma parada.</tspan></text>
+<rect x="720" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="736" y="587.79">Bug: causa raiz com evidência. </tspan><tspan x="736" y="612.09">Melhoria: perguntas só sobre as </tspan><tspan x="736" y="636.39">lacunas. Caso complexo: 2 ou 3 </tspan><tspan x="736" y="660.69">opções comparadas. Épico: vira </tspan><tspan x="736" y="684.99">entregas.</tspan></text>
+<rect x="1140" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1156" y="587.79">Separa fato, suposição e lacuna. </tspan><tspan x="1156" y="612.09">Valida primeiro a suposição mais </tspan><tspan x="1156" y="636.39">arriscada. Cria de 1 a 7 tarefas, </tspan><tspan x="1156" y="660.69">cada uma com cerca de um </tspan><tspan x="1156" y="684.99">commit.</tspan></text>
+<rect x="1560" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1576" y="587.79">Mede a linha de base e segue o </tspan><tspan x="1576" y="612.09">plano com TDD, com commit e </tspan><tspan x="1576" y="636.39">push por tarefa. Em vários </tspan><tspan x="1576" y="660.69">repositórios, usa um agente por </tspan><tspan x="1576" y="684.99">repositório e um coordenador.</tspan></text>
+<rect x="1980" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1996" y="587.79">Um verificador separado compara </tspan><tspan x="1996" y="612.09">o código com a spec. Confere o </tspan><tspan x="1996" y="636.39">impacto em outros serviços, os </tspan><tspan x="1996" y="660.69">testes, o escopo, a simplicidade </tspan><tspan x="1996" y="684.99">e as credenciais.</tspan></text>
+<rect x="2400" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="2416" y="587.79">Quem não escreveu o código </tspan><tspan x="2416" y="612.09">revisa com a review-rubric: spec, </tspan><tspan x="2416" y="636.39">contratos entre serviços e testes. </tspan><tspan x="2416" y="660.69">Depois vem o merge na branch de </tspan><tspan x="2416" y="684.99">QA e a implantação.</tspan></text>
+<rect x="2820" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="2836" y="599.94">Confere a versão implantada, </tspan><tspan x="2836" y="624.24">prepara os dados e roda cada TC </tspan><tspan x="2836" y="648.54">pela forma mais leve: banco, API </tspan><tspan x="2836" y="672.84">ou tela. Sempre roda a regressão.</tspan></text>
+<rect x="3240" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="3256" y="587.79">Faz o merge das bibliotecas, </tspan><tspan x="3256" y="612.09">publica a versão, atualiza os </tspan><tspan x="3256" y="636.39">serviços que dependem delas e </tspan><tspan x="3256" y="660.69">faz o merge deles. Acompanha o </tspan><tspan x="3256" y="684.99">CI até o fim.</tspan></text>
+<rect x="3660" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="3676" y="587.79">Lê as lições pendentes do projeto </tspan><tspan x="3676" y="612.09">e muda a skill ou o script que </tspan><tspan x="3676" y="636.39">deveria evitar cada caso. O ship </tspan><tspan x="3676" y="660.69">avisa quando há 5 lições </tspan><tspan x="3676" y="684.99">pendentes.</tspan></text>
+<rect x="300" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="316" y="849.94">O estado do ticket casa com uma </tspan><tspan x="316" y="874.24">linha da tabela de rotas. Um </tspan><tspan x="316" y="898.54">status ambíguo interrompe o </tspan><tspan x="316" y="922.84">fluxo.</tspan></text>
+<rect x="720" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="736" y="862.09">A spec foi aprovada, cada critério </tspan><tspan x="736" y="886.39">de aceite diz como é provado e </tspan><tspan x="736" y="910.69">há um comando que mostra o fim.</tspan></text>
+<rect x="1140" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1156" y="874.24">Todo critério de aceite tem tarefa, </tspan><tspan x="1156" y="898.54">teste e comando confirmado.</tspan></text>
+<rect x="1560" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1576" y="862.09">Testes e linters passam, não há </tspan><tspan x="1576" y="886.39">credencial no diff e cada critério </tspan><tspan x="1576" y="910.69">tem evidência vista na saída.</tspan></text>
+<rect x="1980" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="1996" y="874.24">Todos os critérios foram </tspan><tspan x="1996" y="898.54">atendidos e não há bloqueador.</tspan></text>
+<rect x="2400" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="2416" y="862.09">Não há achado crítico. Sem QA </tspan><tspan x="2416" y="886.39">manual, o ticket pula a estação 6 </tspan><tspan x="2416" y="910.69">e vai direto para o ship.</tspan></text>
+<rect x="2820" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="2836" y="862.09">O veredito é APPROVED. Com </tspan><tspan x="2836" y="886.39">INCONCLUSIVE, o ticket </tspan><tspan x="2836" y="910.69">continua em QA.</tspan></text>
+<rect x="3240" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="3256" y="849.94">Todos os PRs têm merge, os </tspan><tspan x="3256" y="874.24">builds estão verdes e nenhuma </tspan><tspan x="3256" y="898.54">dependência SNAPSHOT do </tspan><tspan x="3256" y="922.84">ticket sobrou.</tspan></text>
+<rect x="3660" y="780" width="340" height="200" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="18" fill="#273920"><tspan x="3676" y="874.24">Cada mudança tem prova: o caso </tspan><tspan x="3676" y="898.54">falha antes dela e passa depois.</tspan></text>
+<rect x="300" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="316" y="1074.24">Confirma a estimativa, quando </tspan><tspan x="316" y="1098.54">ela está vazia.</tspan></text>
+<rect x="720" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="736" y="1074.24">Aprova a spec. Sem aprovação, </tspan><tspan x="736" y="1098.54">não há código.</tspan></text>
+<rect x="1140" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="1156" y="1062.09">Só escolhe a tecnologia ou a </tspan><tspan x="1156" y="1086.39">arquitetura que a spec não </tspan><tspan x="1156" y="1110.69">definiu.</tspan></text>
+<rect x="1560" y="1000" width="340" height="160" fill="#ffffff" stroke="#757575" stroke-width="2"/>
+<text font-size="18" fill="#1a1a1a"><tspan x="1576" y="1074.24">Nada. O agente só avisa quando </tspan><tspan x="1576" y="1098.54">falta infraestrutura.</tspan></text>
+<rect x="1980" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="1996" y="1074.24">Escolhe o destino dos PRs e se </tspan><tspan x="1996" y="1098.54">há QA manual e revisão humana.</tspan></text>
+<rect x="2400" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="2416" y="1062.09">Responde pelo merge na branch </tspan><tspan x="2416" y="1086.39">de QA. Mudança grande: aprova </tspan><tspan x="2416" y="1110.69">cada PR.</tspan></text>
+<rect x="2820" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="2836" y="1062.09">No modo manual, confirma antes </tspan><tspan x="2836" y="1086.39">de publicar. No automático, </tspan><tspan x="2836" y="1110.69">ninguém.</tspan></text>
+<rect x="3240" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="3256" y="1062.09">Pede o ship, que autoriza os </tspan><tspan x="3256" y="1086.39">merges, e faz o merge do PR das </tspan><tspan x="3256" y="1110.69">lições.</tspan></text>
+<rect x="3660" y="1000" width="340" height="160" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="18" fill="#231266"><tspan x="3676" y="1074.24">Pede a retro e faz o merge do PR </tspan><tspan x="3676" y="1098.54">no toolkit.</tspan></text>
+<rect x="300" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="316" y="1254.24">Ticket em andamento, com </tspan><tspan x="316" y="1278.54">responsável e estimativa.</tspan></text>
+<rect x="720" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="736" y="1242.09">Spec no handoff local, no ticket </tspan><tspan x="736" y="1266.39">e, conforme o tipo, em </tspan><tspan x="736" y="1290.69">docs/specs.</tspan></text>
+<rect x="1140" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1156" y="1254.24">Plano no handoff local, com o </tspan><tspan x="1156" y="1278.54">status de cada tarefa.</tspan></text>
+<rect x="1560" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1576" y="1242.09">Commits na branch do ticket e, </tspan><tspan x="1576" y="1266.39">nos serviços, o commit de rodapé </tspan><tspan x="1576" y="1290.69">da release.</tspan></text>
+<rect x="1980" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="1996" y="1242.09">PRs abertos e DevReport no </tspan><tspan x="1996" y="1266.39">ticket: intenção, prova, risco, </tspan><tspan x="1996" y="1290.69">foco e QA.</tspan></text>
+<rect x="2400" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="2416" y="1254.24">Versão no ambiente de QA e </tspan><tspan x="2416" y="1278.54">relatório da revisão no ticket.</tspan></text>
+<rect x="2820" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="2836" y="1242.09">Relatório de QA no ticket. As </tspan><tspan x="2836" y="1266.39">capturas de tela só são anexadas </tspan><tspan x="2836" y="1290.69">no Jira.</tspan></text>
+<rect x="3240" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="3256" y="1242.09">Versões publicadas, ticket </tspan><tspan x="3256" y="1266.39">concluído e, se houver lição </tspan><tspan x="3256" y="1290.69">nova, um PR com ela.</tspan></text>
+<rect x="3660" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
+<text font-size="18" fill="#14315E"><tspan x="3676" y="1254.24">Um PR no toolkit, que melhora os </tspan><tspan x="3676" y="1278.54">próximos tickets.</tspan></text>
+<path d="M470 220L470 304" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M640 380L704 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1060 380L1124 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1480 380L1544 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1900 380L1964 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M2320 380L2384 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M2740 380L2804 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M3160 380L3224 380" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M3580 380L3644 380" fill="none" stroke="#25B6A9" stroke-width="3" stroke-dasharray="5,5" marker-end="url(#a25B6A9)"/>
+<path d="M3410 320L3410 236" fill="none" stroke="#1a1a1a" stroke-width="3" marker-end="url(#a1a1a1a)"/>
+<path d="M1730 320L1730 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2150 320L2150 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2570 320L2570 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2990 320L2990 236" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1560 160L1496 160" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2150 100L2150 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2570 100L2570 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M2990 100L2990 55L1310 55L1310 84" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1310 220L1310 304" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M1140 160L1076 160" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+<path d="M890 220L890 304" fill="none" stroke="#CA7933" stroke-width="3" marker-end="url(#aCA7933)"/>
+</g>
+</svg>
