@@ -126,7 +126,8 @@ pre-existing.
 
 ## Step 4 — Result
 
-**REQUIRED SUB-SKILL:** `ste-writing` for the local report and the DevReport.
+**REQUIRED SUB-SKILL:** `ste-writing` for the local report and the DevReport,
+also for their language.
 
 - **With blockers** (a requirement not met or partial, impact not assessed or
   unmitigated, a failing test, linter or coverage gate): **post nothing on the
