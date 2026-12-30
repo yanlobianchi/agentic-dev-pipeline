@@ -47,7 +47,9 @@ merge.
 3. Read the ticket's branches and check that **every one** has an open pull
    request:
    `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
-   (see "Setup" below) — never assume a PR exists without checking.
+   — never assume a PR exists without checking. The script says that a
+   credential, an owner or a login is missing → read
+   `<skills>/devcheck/references/git-host-setup.md`.
 4. Update each branch against the PR origin and destination.
    - **A conflict that breaks business logic** → do not resolve it alone: add
      a report on the ticket and send the status back to **Ready for Dev**.
@@ -210,47 +212,9 @@ or the report says why it does not.
   Done when the script exits 0, or each `kept` line is in the summary to the
   developer, with its reason.
 
-## Git host access (reading and opening PRs)
-
-`<skills>/devcheck/scripts/githost.sh` gives the pipeline one PR
-interface for two hosts:
-
-- **GitHub** (`GIT_HOST=github`): uses the `gh` CLI, already logged in
-  (`gh auth status`).
-- **Bitbucket Cloud** (`GIT_HOST=bitbucket`): uses the REST API with an
-  Atlassian API token.
-
-### Setup (once per person)
-
-1. In `~/.config/agentic-dev-pipeline/pipeline.env`: `GIT_HOST` and
-   `GIT_HOST_OWNER` (the GitHub org/user or the Bitbucket workspace).
-2. Bitbucket only: create an Atlassian API token for the **Bitbucket**
-   product with the scopes `read:pullrequest:bitbucket`,
-   `write:pullrequest:bitbucket` and `read:repository:bitbucket` (a token
-   without them fails with "API Token provided has no Bitbucket scopes."),
-   then create `~/.config/bitbucket/credentials.env` (outside any repository,
-   never committed):
-   ```
-   BITBUCKET_EMAIL="you@example.com"
-   BITBUCKET_API_TOKEN="<token>"
-   ```
-   and `chmod 600` it. The token reaches curl through `-K`, never in the
-   process arguments.
-
-### Usage
-
-```bash
-bash <skills>/devcheck/scripts/githost.sh find-pr   --repo billing-api --branch feature/<SLUG>     # Step 1.3
-bash <skills>/devcheck/scripts/githost.sh list-prs  --repo billing-api --state open
-bash <skills>/devcheck/scripts/githost.sh get-pr    --repo billing-api --id 2459                   # raw JSON
-bash <skills>/devcheck/scripts/githost.sh create-pr --repo billing-api --source feature/<SLUG> --destination <base-branch> \
-  --title "<title, per git-conventions>" --description "PR details"
-bash <skills>/devcheck/scripts/githost.sh merge-pr  --repo billing-client --id 287                 # merge commit (ship-ticket)
-bash <skills>/devcheck/scripts/githost.sh ci        --repo billing-client                          # last 5 CI runs
-```
-
 ## References
 
 - Commit convention and the release-footer commit: `git-conventions`.
 - The review rule: `review-rubric`.
-- PR access: `<skills>/devcheck/scripts/githost.sh` (section above).
+- PR access: `<skills>/devcheck/scripts/githost.sh`; with no command, it prints
+  the commands and their options.
