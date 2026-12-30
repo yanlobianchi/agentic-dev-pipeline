@@ -44,6 +44,8 @@ Nobody answers questions. Where this skill or the profile says to ask:
 
 ## Rules
 
+- Before any text on the ticket, read "Language" in `ste-writing`. The
+  preflight prints the setting of automatic QA.
 - Production is read-only. The QA environment is shared: create the minimum,
   marked `qa-<SLUG>`, and undo it at the end.
 - Nothing that writes into the customer's systems (ERP, third-party portals,

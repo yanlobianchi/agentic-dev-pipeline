@@ -14,6 +14,10 @@ estação tem um gate, uma regra de evidência e um critério de saída. Assim, 
 constrói o que o ticket pede, prova que funciona e para onde uma pessoa precisa
 decidir.
 
+A esteira funciona em qualquer língua: ela conversa com você e escreve os relatórios
+na língua que você pedir ou, sem pedido, na que você usar. Só os títulos e os rótulos
+que os scripts leem continuam em inglês.
+
 [![Fluxo do ticket em sete estações: spec-ticket, plan-ticket, implement-ticket ou team-ticket, self-review, devcheck, qa-ticket e ship-ticket, com dev-ticket na entrada e retro-ticket sob pedido. Para cada estação: o que faz, quando o ticket avança, o que uma pessoa decide e a entrega. Um bloqueador, um achado crítico ou um QA reprovado leva o ticket de volta ao plano.](docs/images/flow.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538245922)
 
 Clique no diagrama para abrir no Miro ou veja o [SVG em tamanho cheio](docs/images/flow.pt-BR.svg).
@@ -62,7 +66,7 @@ nenhuma escrita). O QA automático e as capturas de tela no relatório são só 
 
 O ticket muda de status ao passar pelas estações:
 
-[![Status do ticket: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release e Done. Sem QA manual, o ticket vai de Peer Review para Ready for Release. Um achado crítico em Peer Review ou uma reprovação em QA leva o ticket de volta para Ready for Dev.](docs/images/status.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303854)
+[![Status do ticket: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release e Done. A dev-ticket leva o ticket de Backlog ou de Ready for Dev para In Progress. Sem QA manual, o ticket vai de Peer Review para Ready for Release. Um achado crítico em Peer Review ou uma reprovação em QA leva o ticket de volta para Ready for Dev.](docs/images/status.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303854)
 
 ## Scripts
 

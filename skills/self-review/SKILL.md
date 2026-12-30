@@ -126,7 +126,8 @@ pre-existing.
 
 ## Step 4 — Result
 
-**REQUIRED SUB-SKILL:** `ste-writing` for the local report and the DevReport.
+**REQUIRED SUB-SKILL:** `ste-writing` for the local report and the DevReport,
+also for their language.
 
 - **With blockers** (a requirement not met or partial, impact not assessed or
   unmitigated, a failing test, linter or coverage gate): **post nothing on the
@@ -282,9 +283,7 @@ Given: <initial state / test data of the TC>
 Expected: <observable>
 ```
 
-Keep the `**Manual QA:**` (`needed` / `not needed`) and `**Human review:**`
-(`needed` / `not needed`) lines exactly in this format — `devcheck` looks
-for them. The required labels of the QA section are in the contract
+The required labels of the QA section are in the contract
 `references/devreport-qa.fields`: `devcheck` checks the section with
 `<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
 QA and an incomplete section back to **Ready for Dev**.

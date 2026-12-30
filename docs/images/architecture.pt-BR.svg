@@ -3,7 +3,7 @@
 <defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker></defs>
 <rect width="2588" height="914" fill="#ffffff"/>
 <text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">Um núcleo neutro para três agentes</tspan></text>
-<text font-size="33" fill="#595959"><tspan x="64" y="196">As estações falam com interfaces. Trocar o agente, o tracker ou o host do git não muda as skills.</tspan></text>
+<text font-size="33" fill="#595959"><tspan x="64" y="196">Trocar o agente, o tracker ou o host do git não muda as skills. Só com o Jira: QA automático e capturas de tela no relatório.</tspan></text>
 <g transform="translate(64 240)">
 <rect x="40" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="190" y="285.1">Repositório: skills, </tspan><tspan x="190" y="312.1">AGENTS.md e </tspan><tspan x="190" y="339.1">adapters/claude</tspan></text>
