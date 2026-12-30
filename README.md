@@ -14,6 +14,10 @@ station has a gate, an evidence rule and an exit criterion, so the agent
 builds what the ticket asks for, proves it, and stops where a person has to
 decide.
 
+The pipeline works in any language: it talks to you and writes its reports in
+the one that you ask for, or in the one that you write in. Only the headings
+and labels that the scripts read stay in English.
+
 [![Ticket flow in seven stations: spec-ticket, plan-ticket, implement-ticket or team-ticket, self-review, devcheck, qa-ticket and ship-ticket, with dev-ticket as the entry and retro-ticket on request. For each station: what it does, when the ticket goes on, what a person decides and the output. A blocker, a critical finding or a QA rejection takes the ticket back to the plan.](docs/images/flow.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551940)
 
 Click the diagram to open it in Miro, or see the [full-size SVG](docs/images/flow.en.svg).
