@@ -80,8 +80,8 @@ printf '%s' "$(cat "$CONTRACT")" > "$T/fields"
 out=$(FIELDS="$T/fields" bash "$CHECKER" <<<"$(grep -v '^\*\*Test data' <<<"$MD")"); rc=$?
 [ "$rc" = 1 ] && grep -qx "missing: Test data" <<<"$out" && ok "contract with no trailing newline" || bad "last label lost (rc=$rc): $out"
 
-# The DevReport template (self-review/SKILL.md) has every contract label and fails the checker as a whole
-template=$(awk '/^```markdown$/ { b = 1; next } b && /^```$/ { exit } b' "$DIR/../../self-review/SKILL.md")
+# The DevReport template (self-review/SKILL.md, and references/manual-qa.md for the QA section) has every contract label and fails the checker as a whole
+template=$(for f in SKILL.md references/manual-qa.md; do awk '/^```markdown$/ { b = 1; next } b && /^```$/ { exit } b' "$DIR/../../self-review/$f"; done)
 grep -q '^# DevReport' <<<"$template" && ok "found the DevReport template" || bad "template block not found"
 while IFS= read -r field || [ -n "$field" ]; do
   [[ -z "$field" || "$field" == \#* ]] && continue

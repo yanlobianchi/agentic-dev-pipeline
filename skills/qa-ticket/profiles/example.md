@@ -17,8 +17,10 @@ qa: on
 
 A template. Copy it to `<QA_PROFILES_DIR>/<team>.md` and replace every
 section with what holds for your product. Keep the section titles: the
-skills read them by name. "Profile" of `git-conventions` explains the branch
-fields, `qa` and the file that a repository can have over this one.
+skills read them by name. Extra files of the profile (a module with
+scripts) go in `<QA_PROFILES_DIR>/<team>/`. The skill does not change.
+"Profile" of `git-conventions` explains the branch fields, `qa` and the file
+that a repository can have over this one.
 
 ## Domain rules
 

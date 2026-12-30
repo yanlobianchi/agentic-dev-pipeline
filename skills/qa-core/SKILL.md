@@ -82,6 +82,13 @@ With no MCP (in a pod, for example), use the next form that proves the same:
 the database through `psql` instead of a domain MCP, `kubectl logs` instead
 of the observability tool.
 
+## GitHub issue
+
+The ticket is a GitHub issue → read
+`<skills>/qa-core/references/github-issue.md` before the preflight: it
+replaces the Jira scripts of the steps below. A Jira ticket: do not open that
+file.
+
 ## Before testing
 
 `bash <skills>/qa-core/scripts/preflight.sh` prints `OK <item>`,
@@ -89,23 +96,6 @@ of the observability tool.
 Exit 1: an essential item is missing (`jq`, `curl`, Jira credential, the QA
 environment); say why and stop. `MISSING` with exit 0: go on, and the TC that
 depends on the item is "not validated", with the reason.
-
-## GitHub issue
-
-The scripts `gate.sh`, `send-back.sh` and `publish-report.sh` are for Jira.
-A GitHub issue has only manual QA. Automatic mode: stop with the reason
-"automatic QA is only for Jira", without writing. Manual mode follows the
-steps below with these changes (`<tracker>` is
-`bash <skills>/dev-ticket/scripts/tracker.sh`; contract in
-`<skills>/dev-ticket/references/tracker.md`):
-
-| Step | Instead of the Jira script |
-|---|---|
-| Preflight | a `MISSING` Jira credential does not stop the QA |
-| Gate | `<tracker> read <ref>`: the `stage` is `ready-for-qa` or `qa`. Write the last trusted comment with `kind: devreport` to a file and run `bash <skills>/devcheck/scripts/check-devreport-qa.sh < <file>`. Exit 1 → the send-back below, with the `missing:` lines |
-| Take | `<tracker> status <id> qa` |
-| Send-back | `<tracker> comment <id> <file>`, then `<tracker> status <id> ready-for-dev` |
-| Publish | the report in markdown, with `<tracker> comment`. Then `status`: APPROVED → `ready-for-release`, REJECTED → `ready-for-dev`, INCONCLUSIVE → no change. The API cannot attach a file: the screenshots stay in the local folder, and the report says so |
 
 ## 1. Gate
 
@@ -142,55 +132,16 @@ stop.
    reviewer's QA script, developer guidance, the devcheck report. From each
    source only the latest version counts. A TC written before a fix may be
    stale: rewrite it from the latest fix and note that.
-   **Merging scripts.** With an automatic script (reviewer QA script,
-   DevReport, description) and a human script (a comment by a person on the
-   ticket that says how to test — developer, analyst, product owner, another
-   QA, any title or format; bots do not count), merge both into an optimized
-   QA, with the human points first:
-   - Every human scenario, step and expected result goes in whole, in its
-     order and with its test data, and goes first, so it is the last to suffer
-     from a budget or usage limit.
-   - The automatic script complements it: steps and regression the human does
-     not cover go after; the automatic regression runs whole, added to the
-     human one.
-   - Same action and same expected result in both become one TC, with the
-     fuller test data and the human expected result. Automatic TCs of the same
-     scenario, screen and data join into one sequence, to spend fewer
-     screenshots and steps.
-   - A conflict of expected result, data or order: the human one wins, and the
-     divergence goes in the report. If the automatic script says it does not
-     simulate a step and the human asks for it, try the human's, respecting
-     the product's guards. Between two humans, the latest comment wins and the
-     other becomes a note.
-   - Mark the origin of each TC (`developer`, `analyst`, `reviewer`,
-     `devreport`, `description` or `both`) in the record and in the report,
-     with who wrote each source and what was merged. With only one kind of
-     script, follow it as it comes.
-3. Retest: the ticket already came back from a rejected QA if there is an
-   earlier `QA REJECTED` comment or a QA → Ready for Dev transition in the
-   changelog (either is enough; with no comment, the failed TCs come from what
-   the developer wrote when sending it back). The order is fixed and wins over
-   the merge:
-   1. the TCs that failed, with the previous QA's test data (steps, values and
-      screenshots from the comment; data not written there, rebuild it from
-      the comment and the DevReport and say in the report it was rebuilt);
-   2. the developer's "How to retest", or the human script written after the
-      send-back;
-   3. the rest of the merge (latest automatic script and other points),
-      without repeating what 1 and 2 cover;
-   4. the regression, adding the old script's (which serves only for that)
-      and the new one.
-   A script written before the send-back does not create a new TC, because the
-   fix may have changed what held. The report says it is a retest and names
-   the original rejection (date and TC).
-   **Lean retest** (only when the person asks, with `lean` after the key; the
-   default is always the full retest): only items 1 and 2 run, and the
-   regression is limited to the flow and screens the fix touched, plus the
-   latest script's "What must not have changed". The other TCs are "not run
-   (lean retest)" in the report, one by one, and do not affect the verdict: no
-   failure is APPROVED, with the caveat of what was left out; the comment
-   says the retest was lean. On a ticket that did not come back from QA,
-   `lean` is ignored and QA is full. Automatic mode has no lean retest.
+   A person wrote on the ticket how to test (a comment with any title or
+   format; bots do not count) → read
+   `<skills>/qa-core/references/merging.md` and merge that script with the
+   automatic one. With only one kind of script, follow it as it comes, and do
+   not open that file.
+3. The ticket came back from a rejected QA (an earlier `QA REJECTED` comment,
+   or a QA → Ready for Dev transition in the changelog; either is enough) →
+   read `<skills>/qa-core/references/retest.md` and follow its order, which
+   wins over the merge. Any other ticket: do not open that file, and ignore
+   `lean`.
 4. List the acceptance criteria of the description and link each one to a TC.
    A criterion with no TC gets one. A TC with no explicit expected result:
    derive it from the acceptance criterion and mark it "inferred expected
@@ -307,54 +258,8 @@ During execution:
 
 ### Screen and screenshots
 
-- Read and check the screen as text (`snapshot`, `eval`), never by
-  screenshot. Wait for a condition, not for time. On failure, read `console`
-  and `network` and keep the error line.
-- Always a headless session:
-  `playwright-cli -s=qa-<SLUG> open --config <scratchpad>/pw-hires.json`,
-  with the file
-  `{"browser":{"launchOptions":{"headless":true},"contextOptions":{"viewport":{"width":1600,"height":900},"deviceScaleFactor":2}}}`.
-  The login comes from the profile. At the end,
-  `playwright-cli -s=qa-<SLUG> close`.
-- A screenshot at the moment that proves the item (message, final state,
-  changed data), and one before the action when the before matters:
-  `playwright-cli -s=qa-<SLUG> screenshot <ref> --hires --filename=<scratchpad>/qa-<SLUG>/shots/qa-<SLUG>-NN-<what-it-proves>.png`.
-  The `<ref>` is the element that proves it (modal, grid, cited rows), with no
-  side menu or empty area; with no `<ref>`, the whole screen. An absence step
-  (a button or menu that does not show) also shows the user or role. Cite the
-  name in the record right away.
-- **Clean, readable screenshots:** the `<ref>` never cuts a panel, column or
-  text at the edge: check the rightmost column ends whole, and use the
-  ancestor that holds the whole grid, without the side menu. In a filter or
-  search field, scroll the text to the start (`eval` with
-  `el.scrollLeft = 0`) and blur it (`document.activeElement.blur()`); if the
-  value still does not fit, it goes whole in the report caption. Text must be
-  readable in Jira (a comment at 100% width, about 900 px): crop a dense grid
-  to the grid only, with the cited rows, and text smaller than about 11 px in
-  the PNG gets a second screenshot of just that region.
-- **A screenshot that proves a number:** a TC that states a total, a count or
-  "N are missing" shows the proof on screen: a pagination footer with the
-  total, a filter that isolates the failing rows, or the row highlighted
-  (`eval` with `el.style.outline = '3px solid red'`, on screen only, writing
-  no data). When only a script proves it (reading the whole grid), attach the
-  script output as text in the report and say in the caption that the
-  screenshot is a sample.
-- **A paginated list:** show 25 or 50 rows and scroll to the row that proves
-  the item. A panel or dialog: open it before the screenshot.
-- **A snackbar or toast:** disappears in about 2 s. Take the screenshot 1 to
-  1.5 s after the click. If the screenshot misses the message and the network
-  shows the response, repeat the action. Conclude "the message does not
-  appear" only with a `MutationObserver` or a DOM poll.
-- **Personal data:** a screen with personal data returns to the context
-  filtered: read the element with `eval`, replacing national id numbers,
-  document numbers and long digit runs (card or member numbers) with `***`,
-  instead of the `snapshot` of the whole page. In the screenshot, cover the
-  region before publishing (Python with Pillow, a filled
-  `ImageDraw.rectangle`; without Pillow,
-  `convert <shot> -fill black -draw 'rectangle x1,y1 x2,y2' <shot>`). With
-  neither, the screenshot does not go into the report, and the TC says why.
-- **No `playwright-cli`:** in manual mode, help the person install it. Without
-  it, a screen TC is INCONCLUSIVE.
+A TC on screen → read `<skills>/qa-core/references/screen.md` before you open
+the screen. No TC on screen: do not open that file.
 
 ## Changing the service in QA
 

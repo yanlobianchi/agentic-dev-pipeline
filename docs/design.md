@@ -134,15 +134,22 @@ place.
 
 ## References on demand
 
-A `SKILL.md` is read in every ticket that goes through its station. Text for a
-case that is rare goes to a file in `references/` of the skill that owns it, and
-the skill keeps only one line: the case, and "read" with the path. Examples: the
-forms of a credential (`review-rubric`), the library snapshot (`self-review`)
-and the unusual cases of a ship (`ship-ticket`).
+A `SKILL.md` is read in every ticket that goes through its station. **The
+criterion for a file is the case, not the subject**: text that serves only one
+case goes to a file in `references/` of the skill that owns it, and the skill
+keeps only the case, and "read" with the path. Examples: a ticket that came back
+from QA (`qa-core`), an epic (`spec-ticket`), a library (`ship-ticket`).
+
+Text that a normal ticket reads stays in the skill, also when it is long: in
+another file it costs the same tokens and one more read, and the agent can
+forget to open it. A text of a few lines stays too, because its pointer costs
+almost the same. `review-rubric` stays whole: an automated reviewer reads only
+that file.
 
 `retro-ticket` adds a row with its proof, and takes out a row that is obsolete.
 The version is the commit of the toolkit. `test/references.sh` checks the paths
-and the size of each file, so a move cannot hide growth.
+and the size of each skill, of their sum and of each reference, so a move cannot
+hide growth.
 
 ## Decisions
 

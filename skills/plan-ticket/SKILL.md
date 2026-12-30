@@ -20,6 +20,13 @@ without asking anything — everything it would need to ask is decided here.
 **Only one stop**: a technology or architecture choice the spec did not make
 (Step 3). Outside it, the plan asks nothing and waits for no approval.
 
+## Replan and fix mode
+
+A ⛔ task, or a ticket that came back from `self-review`, devcheck or QA with
+blockers (fix mode) → read
+`<skills>/plan-ticket/references/replan-and-fix.md` first: it says what changes
+in the steps below. The first plan of a ticket: do not open that file.
+
 ## Step 1 — Read and classify
 
 1. The spec, in the source-of-truth order of `spec-ticket` (its Step 5).
@@ -53,7 +60,8 @@ integration pattern, data model) or an "Ask first" item of `CLAUDE.md` or
 `AGENTS.md` the spec does not name (new dependency or upgrade, renaming a
 column or table, changing the persistence mapping, a destructive action such
 as rewriting history or force-pushing) → stop and show the developer 2-3
-options with pros, cons and a recommendation, as in Step 2 of `spec-ticket`.
+options with pros and cons (complexity, maintenance, risk, effort) and a
+recommendation.
 The choice is expensive to reverse, or other tickets must follow it → read
 `<skills>/spec-ticket/references/decision.md` and follow it before the options.
 Any other choice: do not open that file.
@@ -100,24 +108,6 @@ ticket's main repository, not the worktree). It is working state: it does
 not go to the ticket nor to `docs/specs/`. Its language: "Language" in
 `ste-writing`. Show the developer a 3-5 line summary
 and go on to `implement-ticket`, without waiting for approval.
-
-## Replan and fix
-
-- **Replanning** (a ⛔ task with a blocker from `implement-ticket`): keep the
-  ✅ tasks and rewrite from the stuck one. The blocker's Proposal is the
-  starting point; the fallen assumption stays marked; one line in the "Plan
-  log". A technology or architecture choice → Step 3. A change to an AC, the
-  design or the scope → `spec-ticket` Step 6.
-- **Fix** (a `self-review` blocker, a devcheck or QA report): each blocker
-  or finding becomes a task at the end of the plan, numbered from the last
-  one, with the report as evidence; up to 7 per round. The "Plan log" line
-  names the source and the date ("fix from the devcheck report of
-  2026-10-22") — that is how `dev-ticket` knows the report was handled.
-- **Both**: before the first task, record the lessons, also those of the
-  reports: `<skills>/dev-ticket/references/lessons.md`.
-- **Leaving the loop**: the "Plan log" already has 2 lines for the same reason
-  (same task, assumption or blocker) → `spec-ticket` Step 6, which shows the
-  developer that the spec's bet is wrong.
 
 ## Template
 

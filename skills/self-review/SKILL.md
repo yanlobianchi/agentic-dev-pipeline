@@ -152,7 +152,7 @@ also for their language.
   - **Reviewer focus**: 1-2 points where the devcheck must look closely.
   - The manual QA decision (the `**Manual QA:**` line of the template) — the
     devcheck uses it to pick the ticket's final status.
-  - With QA: the test cases (see "DevReport QA section").
+  - With QA: the test cases (see "DevReport comment template").
 
   The ticket status does not change — the developer decides when it enters
   the devcheck queue.
@@ -171,7 +171,9 @@ record it, so it goes in this PR.
 
 For each repository and branch of the ticket, with
 `<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
-through its REST API; see "Setup" in `devcheck`):
+through its REST API). It says that a credential, an owner, a login or a
+token scope is missing → read `<skills>/devcheck/references/git-host-setup.md` and
+tell the person what to set. Any other error: do not open that file.
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on a shared branch (`git-conventions`).
@@ -242,6 +244,10 @@ merge with each PR approved by another person.
 
 ### DevReport comment template
 
+Manual QA needed → read `<skills>/self-review/references/manual-qa.md` now,
+before you write: it has the rest of the section `## QA`. Not needed: do not
+open that file.
+
 ```markdown
 # DevReport
 
@@ -265,53 +271,7 @@ coverage (or "not applicable"); spec reviewer: N/N criteria met>
 **Manual QA:** <needed | not needed — short reason>
 
 <if not needed: which automated tests cover the change; end of section>
-
-**Automated QA:** <yes | no — reason, e.g. only runs on the developer machine>
-**Environment:** <qa | local | another named environment>
-**Services:** <app (namespace)>, ...
-**User:** <the product's QA user | not needed>
-**Test data:** <recipe + parameters | none>
-
-| TC | Criterion | How | Environment |
-|---|---|---|---|
-| TC1 | AC1 <summary> | API / database / screen | qa / local |
-| TC-R | Regression: <main flow> | ... | qa |
-
-**TC1 — <title>**
-Given: <initial state / test data of the TC>
-1. <executable action>
-Expected: <observable>
 ```
-
-The required labels of the QA section are in the contract
-`references/devreport-qa.fields`: `devcheck` checks the section with
-`<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
-QA and an incomplete section back to **Ready for Dev**.
-
-### DevReport QA section
-
-The section holds for every product. Its reader is the QA skill
-(`qa-ticket` with the team profile), which runs each TC with no human (API,
-SQL, browser driven by the agent). Write commands and observables, in short
-lines.
-
-- **TCs**: every acceptance criterion covered by at least one TC (the error
-  path of a criterion is its own TC) + **TC-R**, the regression of the main
-  flow touched.
-- **Automated QA**: `yes` when QA runs in the QA environment, without the
-  developer machine. `no`, with the reason, when it only runs locally (e.g.
-  it takes a shared service down).
-- **Environment**: where QA runs.
-- **Services**: each app QA checks as deployed, with its namespace.
-- **Test data**: how to build the scenario of each TC: the recipe call with
-  its parameters (a seed script, a mock flag plus a config key). With no
-  recipe, the steps or the minimal SQL marked `qa-<SLUG>`.
-- **User**: the product's QA user. A password never goes into the DevReport.
-- **Step** = one action: `METHOD /path` + body, SQL with the database,
-  triggering a job or flow, or a screen (URL + element + action). Up to ~5
-  per TC.
-- **Expected** = a checkable observable: a column or status in the database,
-  HTTP code + field, an event on a topic, text on the screen.
 
 ## References
 

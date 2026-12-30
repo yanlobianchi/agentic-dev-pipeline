@@ -106,17 +106,12 @@ section `## Domain rules` are in "Profile" of `git-conventions`.
      10 minutes, ask whether the person will log in now or stops.
   4. `playwright-cli -s=qa-<SLUG> state-save <scratchpad>/qa-<SLUG>/session.json`
      and `playwright-cli -s=qa-<SLUG> close`.
-  5. To test, open the headless session as in `qa-core` ("Screen and
-     screenshots"), `state-load <scratchpad>/qa-<SLUG>/session.json` and
+  5. To test, read `<skills>/qa-core/references/screen.md`, open the headless
+     session as it says, `state-load <scratchpad>/qa-<SLUG>/session.json` and
      `goto <URL>`. If the session expires, repeat from step 1.
 
 ## Screen
 
-- Before leaving a screen with a changed form, run
-  `eval "window.onbeforeunload = null; window.addEventListener('beforeunload', e => e.stopImmediatePropagation(), true)"`.
-  The second command silences the warnings registered through
-  `addEventListener`. If the "Leave site?" dialog still shows, use
-  `dialog-dismiss` and go on in a new tab.
 - An item with no screen (job, flow, robot, migration, event consumer): test
   it through the observable effect. Examples: the run or rerun of the flow and
   its events, the migration run screen, the grid or the file it produces.
@@ -136,10 +131,3 @@ section `## Domain rules` are in "Profile" of `git-conventions`.
   can act on a real external system, even in QA. Before triggering it, ask, in
   the same question as the test data. The mock the profile names is not a real
   external system.
-
-## New team
-
-Copy `profiles/example.md` to `<QA_PROFILES_DIR>/<team>.md`, fill in the
-frontmatter (fields of section "Profile") and the sections of the table. Extra
-files of the profile (a module with scripts) go in
-`<QA_PROFILES_DIR>/<team>/`. The skill does not change.

@@ -40,7 +40,7 @@ One file per repository, in a temporary folder outside the repositories. A brief
 Then delete from it what concerns only the other repositories. A contract shared by two repositories stays, with the same text, in both briefs.
 
 ## 3. Start the agents
-One agent per repository, all in parallel, with the role agent of the table when the session has it. Name: `<role>-<SLUG>`, in lowercase. Each one starts with an empty context: it must not inherit this conversation, which holds the whole plan and is paid again by every agent. A start tool that copies the conversation by default has an option to turn the copy off: use it. Follow the tasks and their "Depends on" in the session's task list, when it has one. Prompt, in this form and nothing else:
+One agent per repository, all in parallel, with the role agent of the table when the session has it. Name: `<role>-<SLUG>`, in lowercase. Each one starts with an empty context: it must not inherit this conversation, which holds the whole plan and is paid again by every agent. A start tool that copies the conversation by default has an option to turn the copy off: use it. An agent that inherited it: start it again. Follow the tasks and their "Depends on" in the session's task list, when it has one. Prompt, in this form and nothing else:
 
 ```
 Ticket: <id of tracker.sh read>. Repository: <absolute path>.
@@ -75,12 +75,6 @@ All ✅ → the `implement-ticket` Closing, run by you in each repository. Close
 ## Common mistakes
 | Mistake | Fix |
 |---|---|
-| Two agents in the same repository or file | One agent per repository; tasks of the same repository in sequence |
 | An agent committed or touched another repository | Undo it with the developer; reinforce `teammate.md` in the next prompt |
-| Agents started before the briefs exist, or a brief with the whole spec or plan | Section 2 first, with its command |
-| An agent that inherited the conversation of the coordinator | Start it again with an empty context: section 3 |
-| Closing the work after the first report, with another agent still working | Wait again: section 3, last paragraph |
-| Accepting DONE without running the Verify | Step 4.1, always |
-| Changing a contract only in the conversation | An answer goes to the briefs; a change goes through `plan-ticket` (and `spec-ticket` Step 6 when it changes the spec) before going on |
 | A resumed session expecting the agents back | They may not come back; recreate them from the ⬜ and 🔄 tasks of the plan |
 | An agent "idle" with a background run and no notice | Check the run's artifacts (`build/test-results`, logs) and ask for the `teammate.md` notice |

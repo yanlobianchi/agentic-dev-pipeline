@@ -76,8 +76,10 @@ A project profile (`git-conventions`) can turn off only QA (station 6).
 
 - Ratchet rule: a new line only after a real failure; it leaves when
   obsolete; at most about 60 lines.
-- A pointer to a reference is a condition and an action: `<case> → read <path>`.
-  For a rare case, add: any other case, do not open it.
+- Text for only one case goes to a file in `references/` of its skill. The
+  criterion is the case, not the subject: what a normal ticket reads stays in
+  the `SKILL.md`. The pointer is a condition and an action,
+  `<case> → read <path>`; add: any other case, do not open it.
 - A new skill is a workflow (steps, evidence, exit criteria), not
   documentation.
 - No machine paths in a skill: scripts through `<skills>/<skill>/` (defined at
