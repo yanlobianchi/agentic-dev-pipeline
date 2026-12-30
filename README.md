@@ -62,7 +62,7 @@ writes at all). Automatic QA and screenshots in the report are for Jira only.
 
 The ticket changes status as it goes through the stations:
 
-[![Ticket status: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release and Done. With no manual QA, the ticket goes from Peer Review to Ready for Release. A critical finding in Peer Review or a rejection in QA takes it back to Ready for Dev.](docs/images/status.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551941)
+[![Ticket status: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release and Done. dev-ticket takes the ticket from Backlog or from Ready for Dev to In Progress. With no manual QA, the ticket goes from Peer Review to Ready for Release. A critical finding in Peer Review or a rejection in QA takes it back to Ready for Dev.](docs/images/status.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551941)
 
 ## Scripts
 

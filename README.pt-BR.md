@@ -62,7 +62,7 @@ nenhuma escrita). O QA automático e as capturas de tela no relatório são só 
 
 O ticket muda de status ao passar pelas estações:
 
-[![Status do ticket: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release e Done. Sem QA manual, o ticket vai de Peer Review para Ready for Release. Um achado crítico em Peer Review ou uma reprovação em QA leva o ticket de volta para Ready for Dev.](docs/images/status.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303854)
+[![Status do ticket: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release e Done. A dev-ticket leva o ticket de Backlog ou de Ready for Dev para In Progress. Sem QA manual, o ticket vai de Peer Review para Ready for Release. Um achado crítico em Peer Review ou uma reprovação em QA leva o ticket de volta para Ready for Dev.](docs/images/status.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303854)
 
 ## Scripts
 
