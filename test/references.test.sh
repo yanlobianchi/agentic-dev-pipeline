@@ -46,8 +46,11 @@ clean; rm -r "$T/core/skills"; refuses "no skills" "no skill"
 # The limits: the last size that passes and the first that does not
 clean; bytes 6000 > "$T/core/skills/x/references/a.md"; passes "a reference of 6000 bytes"
 bytes 6001 > "$T/core/skills/x/references/a.md"; refuses "a reference of 6001 bytes" "6001 bytes"
-clean; bytes $((134000 - $(cat "$T"/core/skills/*/SKILL.md | wc -c))) >> "$T/core/skills/x/SKILL.md"; passes "skills of 134000 bytes"
-printf x >> "$T/core/skills/x/SKILL.md"; refuses "skills of 134001 bytes" "134001 bytes"
+clean; bytes $((18000 - $(wc -c < "$T/core/skills/x/SKILL.md"))) >> "$T/core/skills/x/SKILL.md"; passes "a skill of 18000 bytes"
+printf x >> "$T/core/skills/x/SKILL.md"; refuses "a skill of 18001 bytes" "skills/x/SKILL.md has 18001 bytes"
+clean; for i in 1 2 3 4 5 6; do mkdir "$T/core/skills/s$i"; bytes 18000 > "$T/core/skills/s$i/SKILL.md"; done
+bytes $((115000 - $(cat "$T"/core/skills/*/SKILL.md | wc -c))) >> "$T/core/skills/x/SKILL.md"; passes "skills of 115000 bytes"
+printf x >> "$T/core/skills/x/SKILL.md"; refuses "skills of 115001 bytes" "115001 bytes"
 
 # One place for the forms of a credential, and each station that judges a candidate points to it
 cd "$HERE/.." || exit 1
