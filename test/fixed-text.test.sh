@@ -16,7 +16,7 @@ unset LESSONS_DENYLIST GITHUB_STATUS_LABELS GH_REPO JIRA_QA_FIELD DRY_RUN
 
 # block <file> <heading>: the first code block after that line
 block() { awk -v h="$2" 'index($0, h) == 1 {f = 1} f && /^```$/ && p {exit} p {print} f && /^```/ {p = 1}' "$1"; }
-block "$S/self-review/SKILL.md" '### DevReport comment template' > "$T/devreport"
+{ block "$S/self-review/SKILL.md" '### DevReport comment template'; block "$S/self-review/references/manual-qa.md" '## Template'; } > "$T/devreport"
 block "$S/qa-core/SKILL.md" '## QA Report template' > "$T/qa-report"
 block "$S/dev-ticket/references/lessons.md" '## Format' > "$T/lessons"
 block "$S/spec-ticket/references/improvement.md" '# Spec template' > "$T/spec"
@@ -33,18 +33,44 @@ for f in ../AGENTS.md dev-ticket/SKILL.md dev-ticket/references/lessons.md plan-
   if tr '\n' ' ' < "$S/$f" | grep -qE 'anguage[^.]*`ste-writing`'; then ok "$f points to the rule"; else bad "$f does not point to the rule"; fi
 done
 
-# ---- AC2: each text that is read is in a template or in the rule
-{ cat "$T"/{devreport,qa-report,lessons,spec,bug,plan,adr} | tr -d '*'; tr -d '*' <<<"$rule"; } > "$T/written"
-read_by() { # read_by <who> <text>
-  if grep -qF -- "$2" "$T/written"; then ok "$1 reads '$2', and it is in a template or in the rule"; else bad "$1 reads '$2', but no template and no rule has it"; fi
+# ---- AC2: each text that is read is in the template that has to have it, or in the rule
+echo "$rule" > "$T/rule"
+templates_of() { # templates_of <label with its value>: where a label that the text cites in `code` has to be. A new label needs a line here
+  case $1 in
+    BLOCKED:* | Workaround:* | "Contract answer:"*) echo rule ;;
+    "Human review: yes"*) echo spec bug ;;   # the line of the spec; the one of the DevReport has "needed"
+    "Human review:"* | "Manual QA:"* | Environment:* | Given:* | Expected:*) echo devreport ;;
+    Supersedes:*) echo adr ;;
+    *) echo none ;;
+  esac
 }
-while IFS= read -r l; do read_by "check-devreport-qa.sh" "$l:"; done < <(grep -vE '^(#|$)' "$S/self-review/references/devreport-qa.fields")
-# The labels that a regular expression of a script has, such as "Manual QA:"
-while IFS= read -r l; do read_by "a script" "$l"; done < <(cat "$S"/{qa-core/scripts/gate.sh,devcheck/scripts/check-devreport-qa.sh} |
-  grep -vE '^ *#' | grep -oE '\]\*[A-Z][A-Za-z]+ [A-Za-z]+:' | cut -c3- | sort -u)
-# The labels that a skill cites in `code`, such as `Human review: needed`
-while IFS= read -r l; do read_by "a skill" "$l"; done < <(grep -rhoE '`[*]*[A-Z][A-Za-z]+( [A-Za-z]+)*:[*]*[^`]*`' "$S" --include=SKILL.md | tr -d '`*' | grep -oE '^[A-Z][A-Za-z ]+:' | sort -u)
-for h in $(grep -oE '\([A-Z][A-Za-z| ]+\)' "$T/brief.sh" | tr -d '()' | tr ' ' '_' | tr '|' ' '); do read_by "team-ticket" "## ${h//_/ }"; done
+# reads: each text that a script or a skill looks for, as "<who>|<text>|<templates>"
+reads() {
+  local l h
+  grep -vE '^(#|$)' "$S/self-review/references/devreport-qa.fields" | sed 's/.*/check-devreport-qa.sh|&:|devreport/'
+  # The labels that a regular expression of a script has, such as "Manual QA:"
+  cat "$S"/{qa-core/scripts/gate.sh,devcheck/scripts/check-devreport-qa.sh} | grep -vE '^ *#' | grep -oE '\]\*[A-Z][A-Za-z]+ [A-Za-z]+:' | cut -c3- | sort -u | sed 's/.*/a script|&|devreport/'
+  # The labels that a skill or a reference cites in `code`, such as `Human review: needed`. Two are rows of an ADR that only a person reads
+  while IFS= read -r l; do echo "a skill|${l%%:*}:|$(templates_of "$l")"; done < <(grep -rhoE '`[*]*[A-Z][A-Za-z]+( [A-Za-z]+)*:[*]*[^`]*`' "$S" --include='*.md' |
+    tr -d '`*' | grep -vE '^(No difference|Decision):' | sort -u) | sort -u
+  for h in $(grep -oE '\([A-Z][A-Za-z| ]+\)' "$T/brief.sh" | tr -d '()' | tr ' ' '_' | tr '|' ' '); do
+    case $h in Root* | Fix | Reg*) l=bug ;; Limits) l='spec bug' ;; *) l=spec ;; esac; echo "team-ticket|## ${h//_/ }|$l"; done
+}
+# lost <folder>: each text that is not in one of its templates
+lost() {
+  local who text where w
+  while IFS='|' read -r who text where; do
+    for w in $where; do tr -d '*' < "$1/$w" 2> /dev/null | grep -qF -- "$text" || echo "$who reads '$text', and it is not in: $w"; done
+  done < "$T/reads"
+}
+reads > "$T/reads"
+n=$(wc -l < "$T/reads"); if [ "$n" -ge 20 ]; then ok "$n texts to look for"; else bad "only $n texts to look for: $(cat "$T/reads")"; fi
+out=$(lost "$T"); if [ -z "$out" ]; then ok "each text that is read is in its template"; else bad "$out"; fi
+# A label that changes in only one template is found, also when another template has the same label
+while IFS='|' read -r f l; do
+  rm -rf "${T:?}/mutant"; mkdir "$T/mutant"; cp "$T"/{devreport,spec,bug,adr,rule} "$T/mutant"; sed -i "s/$l:/Renamed:/" "$T/mutant/$f"
+  if [ "$(lost "$T/mutant" | grep -cF "'$l:', and it is not in: $f")" -ge 1 ]; then ok "caught: '$l:' renamed only in $f"; else bad "not caught: '$l:' renamed only in $f"; fi
+done <<< $'devreport|Human review\ndevreport|Manual QA\ndevreport|Environment\nspec|Human review\nbug|Human review\nadr|Supersedes\nrule|BLOCKED'
 # The examples of the rule are real: each one is in a template
 while IFS= read -r x; do
   if grep -qF -- "$x" "$T"/{devreport,qa-report,lessons,spec,plan}; then ok "the example '$x' of the rule is in a template"; else bad "the rule cites '$x', but no template has it"; fi

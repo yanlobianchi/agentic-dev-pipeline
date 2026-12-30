@@ -1,7 +1,7 @@
 # Contract of the "## QA" section of the DevReport: required labels when manual QA is needed.
 # One per line, without the markdown **. Read by devcheck/scripts/check-devreport-qa.sh (devcheck and qa-ticket).
 # Besides the labels, the checker requires the step-by-step (a numbered step and an "Expected:").
-# Changed a label? Change the template in self-review/SKILL.md too: check-devreport-qa.test.sh compares them.
+# Changed a label? Change the template in self-review/references/manual-qa.md too: check-devreport-qa.test.sh compares them.
 Automated QA
 Environment
 Services
