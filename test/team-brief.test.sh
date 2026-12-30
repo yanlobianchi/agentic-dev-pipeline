@@ -6,8 +6,8 @@ T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
 fails=0
 # template <file> <heading>: the markdown block under that heading
 template() { awk -v h="$2" '$0 == h {f=1} f && /^```$/ {exit} p {print} f && /^```markdown$/ {p=1}' "$1"; }
-template "$S/spec-ticket/SKILL.md" "## Template — Bug" > "$T/Bug.md"
-template "$S/spec-ticket/SKILL.md" "## Template — Improvement / Task" > "$T/Improvement.md"
+template "$S/spec-ticket/references/bug.md" "# Spec template: bug" > "$T/Bug.md"
+template "$S/spec-ticket/references/improvement.md" "# Spec template: improvement or task" > "$T/Improvement.md"
 template "$S/plan-ticket/SKILL.md" "## Template" > "$T/plan.md"
 printf '\n#### T2 — task of another repository\n' >> "$T/plan.md"
 cmd=$(awk '/^## 2\. /{f=1} f && /^```$/ {exit} p {print} f && /^```bash$/ {p=1}' "$S/team-ticket/SKILL.md")
