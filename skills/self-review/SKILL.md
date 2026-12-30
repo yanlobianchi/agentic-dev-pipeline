@@ -152,7 +152,7 @@ also for their language.
   - **Reviewer focus**: 1-2 points where the devcheck must look closely.
   - The manual QA decision (the `**Manual QA:**` line of the template) — the
     devcheck uses it to pick the ticket's final status.
-  - With QA: the test cases (in `manual-qa.md`).
+  - With QA: the test cases (see "DevReport comment template").
 
   The ticket status does not change — the developer decides when it enters
   the devcheck queue.
@@ -171,8 +171,9 @@ record it, so it goes in this PR.
 
 For each repository and branch of the ticket, with
 `<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
-through its REST API). It says that a credential, an owner or a login is
-missing → read `<skills>/devcheck/references/git-host-setup.md`.
+through its REST API). It says that a credential, an owner, a login or a
+token scope is missing → read `<skills>/devcheck/references/git-host-setup.md` and
+tell the person what to set. Any other error: do not open that file.
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on a shared branch (`git-conventions`).

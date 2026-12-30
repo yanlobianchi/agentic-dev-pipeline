@@ -46,6 +46,6 @@ Expected: <observable>
 ```
 
 The required labels of the QA section are in the contract
-`<skills>/self-review/references/devreport-qa.fields`: `devcheck` checks the section with
-`<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
+`<skills>/self-review/references/devreport-qa.fields`: `devcheck` checks the
+section with `<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
 QA and an incomplete section back to **Ready for Dev**.

@@ -2,9 +2,9 @@
 
 1. Research how the code already solves a similar problem, and primary
    sources (official docs).
-2. No decision covers the choice → build 2-3 options with pros and cons (complexity,
-   maintenance, risk, effort) and a recommendation. **Always show them to the developer**,
-   even when they already have an approach: theirs joins the comparison.
+2. No decision covers the choice → build 2-3 options with pros and cons
+   (complexity, maintenance, risk, effort) and a recommendation. **Always show
+   them to the developer**, even when they already have an approach: theirs joins the comparison.
 3. Design patterns (Strategy, Template Method, Adapter, Chain of
    Responsibility…): consider them when there are many variations or
    integrations; adopt one only if it makes the code simpler to maintain

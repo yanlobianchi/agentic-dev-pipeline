@@ -5,6 +5,7 @@ DevReport, description) and a human script (a comment by a person on the
 ticket that says how to test — developer, analyst, product owner, another
 QA, any title or format; bots do not count), merge both into an optimized
 QA, with the human points first:
+
 - Every human scenario, step and expected result goes in whole, in its
   order and with its test data, and goes first, so it is the last to suffer
   from a budget or usage limit.

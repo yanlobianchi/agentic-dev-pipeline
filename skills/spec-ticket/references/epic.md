@@ -8,9 +8,9 @@ the list; **create the children only with the developer's explicit OK**
 estimate. Each child goes through `spec-ticket` later (lighter), starting
 from the epic spec.
 
-**Save** in the description of the epic (Step 5): read it, keep everything before the `Spec — <KEY>`
-heading intact and replace only the section from it on (or append it when
-missing); save it per "Writes with no operation" of the contract. Never
+**Save** in the description of the epic (Step 5): read it, keep everything
+before the `Spec — <KEY>` heading intact and replace only the section from it
+on (or append it when missing); save it per "Writes with no operation" of the contract. Never
 delete the original text.
 
 ## Template

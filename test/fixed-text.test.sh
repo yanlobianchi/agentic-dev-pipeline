@@ -16,7 +16,8 @@ unset LESSONS_DENYLIST GITHUB_STATUS_LABELS GH_REPO JIRA_QA_FIELD DRY_RUN
 
 # block <file> <heading>: the first code block after that line
 block() { awk -v h="$2" 'index($0, h) == 1 {f = 1} f && /^```$/ && p {exit} p {print} f && /^```/ {p = 1}' "$1"; }
-{ block "$S/self-review/SKILL.md" '### DevReport comment template'; block "$S/self-review/references/manual-qa.md" '## Template'; } > "$T/devreport"
+block "$S/self-review/SKILL.md" '### DevReport comment template' > "$T/main"   # the part that each DevReport has, also with no manual QA
+{ cat "$T/main"; block "$S/self-review/references/manual-qa.md" '## Template'; } > "$T/devreport"
 block "$S/qa-core/SKILL.md" '## QA Report template' > "$T/qa-report"
 block "$S/dev-ticket/references/lessons.md" '## Format' > "$T/lessons"
 block "$S/spec-ticket/references/improvement.md" '# Spec template' > "$T/spec"
@@ -39,7 +40,8 @@ templates_of() { # templates_of <label with its value>: where a label that the t
   case $1 in
     BLOCKED:* | Workaround:* | "Contract answer:"*) echo rule ;;
     "Human review: yes"*) echo spec bug ;;   # the line of the spec; the one of the DevReport has "needed"
-    "Human review:"* | "Manual QA:"* | Environment:* | Given:* | Expected:*) echo devreport ;;
+    "Human review:"* | "Manual QA:"*) echo main devreport ;;
+    Environment:* | Given:* | Expected:*) echo devreport ;;
     Supersedes:*) echo adr ;;
     *) echo none ;;
   esac
@@ -68,9 +70,9 @@ n=$(wc -l < "$T/reads"); if [ "$n" -ge 20 ]; then ok "$n texts to look for"; els
 out=$(lost "$T"); if [ -z "$out" ]; then ok "each text that is read is in its template"; else bad "$out"; fi
 # A label that changes in only one template is found, also when another template has the same label
 while IFS='|' read -r f l; do
-  rm -rf "${T:?}/mutant"; mkdir "$T/mutant"; cp "$T"/{devreport,spec,bug,adr,rule} "$T/mutant"; sed -i "s/$l:/Renamed:/" "$T/mutant/$f"
+  rm -rf "${T:?}/mutant"; mkdir "$T/mutant"; cp "$T"/{main,devreport,spec,bug,adr,rule} "$T/mutant"; sed -i "s/$l:/Renamed:/" "$T/mutant/$f"
   if [ "$(lost "$T/mutant" | grep -cF "'$l:', and it is not in: $f")" -ge 1 ]; then ok "caught: '$l:' renamed only in $f"; else bad "not caught: '$l:' renamed only in $f"; fi
-done <<< $'devreport|Human review\ndevreport|Manual QA\ndevreport|Environment\nspec|Human review\nbug|Human review\nadr|Supersedes\nrule|BLOCKED'
+done <<< $'main|Human review\nmain|Manual QA\ndevreport|Human review\ndevreport|Manual QA\ndevreport|Environment\nspec|Human review\nbug|Human review\nadr|Supersedes\nrule|BLOCKED'
 # The examples of the rule are real: each one is in a template
 while IFS= read -r x; do
   if grep -qF -- "$x" "$T"/{devreport,qa-report,lessons,spec,plan}; then ok "the example '$x' of the rule is in a template"; else bad "the rule cites '$x', but no template has it"; fi

@@ -20,8 +20,9 @@ The developer's request to ship already authorizes the merges, the bump and
 the transition.
 
 PRs: `bash <skills>/devcheck/scripts/githost.sh` (`find-pr`, `get-pr`,
-`merge-pr`, `ci`). It says that a credential, an owner or a login is missing →
-read `<skills>/devcheck/references/git-host-setup.md`. Ticket:
+`merge-pr`, `ci`). It says that a credential, an owner, a login or a token
+scope is missing → read `<skills>/devcheck/references/git-host-setup.md` and tell the
+person what to set. Any other error: do not open that file. Ticket:
 `<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh` (contract in
 `<skills>/dev-ticket/references/tracker.md`).
 
@@ -50,7 +51,7 @@ bumps, and no PR is closed, missing or aimed at the wrong destination.
 
 The inventory has a library or a pending bump → read
 `<skills>/ship-ticket/references/libraries.md` and do its steps 2 and 3 before
-the merge of the service. Only services with no bump: do not open that file,
+the merge of a service that uses the library or has the bump. Only services with no bump: do not open that file,
 and go to step 4.
 
 ## 4. Services: merge

@@ -106,8 +106,8 @@ section `## Domain rules` are in "Profile" of `git-conventions`.
      10 minutes, ask whether the person will log in now or stops.
   4. `playwright-cli -s=qa-<SLUG> state-save <scratchpad>/qa-<SLUG>/session.json`
      and `playwright-cli -s=qa-<SLUG> close`.
-  5. To test, open the headless session as in `qa-core` ("Screen and
-     screenshots"), `state-load <scratchpad>/qa-<SLUG>/session.json` and
+  5. To test, read `<skills>/qa-core/references/screen.md`, open the headless
+     session as it says, `state-load <scratchpad>/qa-<SLUG>/session.json` and
      `goto <URL>`. If the session expires, repeat from step 1.
 
 ## Screen

@@ -48,8 +48,9 @@ merge.
    request:
    `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
    — never assume a PR exists without checking. The script says that a
-   credential, an owner or a login is missing → read
-   `<skills>/devcheck/references/git-host-setup.md`.
+   credential, an owner, a login or a token scope is missing → read
+   `<skills>/devcheck/references/git-host-setup.md` and tell the person what to set.
+   Any other error: do not open that file.
 4. Update each branch against the PR origin and destination.
    - **A conflict that breaks business logic** → do not resolve it alone: add
      a report on the ticket and send the status back to **Ready for Dev**.

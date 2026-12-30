@@ -5,6 +5,7 @@ earlier `QA REJECTED` comment or a QA → Ready for Dev transition in the
 changelog (either is enough; with no comment, the failed TCs come from what
 the developer wrote when sending it back). The order is fixed and wins over
 the merge:
+
 1. the TCs that failed, with the previous QA's test data (steps, values and
    screenshots from the comment; data not written there, rebuild it from
    the comment and the DevReport and say in the report it was rebuilt);
@@ -14,9 +15,11 @@ the merge:
    without repeating what 1 and 2 cover;
 4. the regression, adding the old script's (which serves only for that)
    and the new one.
+
 A script written before the send-back does not create a new TC, because the
 fix may have changed what held. The report says it is a retest and names
 the original rejection (date and TC).
+
 **Lean retest** (only when the person asks, with `lean` after the key; the
 default is always the full retest): only items 1 and 2 run, and the
 regression is limited to the flow and screens the fix touched, plus the

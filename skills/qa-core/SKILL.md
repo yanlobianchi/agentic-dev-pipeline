@@ -82,6 +82,13 @@ With no MCP (in a pod, for example), use the next form that proves the same:
 the database through `psql` instead of a domain MCP, `kubectl logs` instead
 of the observability tool.
 
+## GitHub issue
+
+The ticket is a GitHub issue → read
+`<skills>/qa-core/references/github-issue.md` before the preflight: it
+replaces the Jira scripts of the steps below. A Jira ticket: do not open that
+file.
+
 ## Before testing
 
 `bash <skills>/qa-core/scripts/preflight.sh` prints `OK <item>`,
@@ -89,12 +96,6 @@ of the observability tool.
 Exit 1: an essential item is missing (`jq`, `curl`, Jira credential, the QA
 environment); say why and stop. `MISSING` with exit 0: go on, and the TC that
 depends on the item is "not validated", with the reason.
-
-## GitHub issue
-
-The ticket is a GitHub issue → read
-`<skills>/qa-core/references/github-issue.md` before the gate: it replaces the
-Jira scripts of the steps below. A Jira ticket: do not open that file.
 
 ## 1. Gate
 

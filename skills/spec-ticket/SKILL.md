@@ -51,12 +51,14 @@ ticket type, with a "Done when" that holds an executable command.
 - **Complex or technical improvement** (touches more than one service, brings
   a new technology or integration, changes the architecture or the data
   model, or has a rule with many variations) → on top of the item above, read
-  `<skills>/spec-ticket/references/complex-improvement.md` and follow it. Any
-  other bug, improvement or task: do not open that file.
+  `<skills>/spec-ticket/references/complex-improvement.md` and follow it. With
+  neither this case nor the next one: do not open that file.
 - **The choice is expensive to reverse, or other tickets must follow it**, in
   any type → read `<skills>/spec-ticket/references/decision.md` and follow it
   before the options: a decision can exist already, and a new one needs a
-  matrix and an ADR. Any other choice: do not open that file.
+  matrix and an ADR. No decision covers it → read
+  `<skills>/spec-ticket/references/complex-improvement.md` too, and show the
+  options as its item 2 says. Any other choice: do not open that file.
 - **Epic** → read `<skills>/spec-ticket/references/epic.md` and
   `<skills>/spec-ticket/references/complex-improvement.md`, and follow both.
 
@@ -114,7 +116,8 @@ description; otherwise `.handoff.local.md`. The other destinations mirror it.
    `<tracker> comment <id> <spec file> --spec`. It edits the comment that
    starts with `# Spec — <KEY>`, or creates it. Never create a second spec
    comment.
-3. Epic description: save it as `epic.md` says.
+3. Epic description → read `<skills>/spec-ticket/references/epic.md` and save
+   as its "Save" says. Never delete the original text.
 4. `docs/specs/<SLUG>.md` (Improvement; Task with service code): on the
    ticket branch (`git-conventions`), commit
    `docs: <KEY> spec for <short description>` (GitHub issue:
