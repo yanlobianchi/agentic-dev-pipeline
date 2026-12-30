@@ -10,12 +10,28 @@ description: >
 # ASD-STE100 writing
 
 Text for people follows ASD-STE100 (Simplified Technical English). The reader
-understands it on the first read, without having followed the session. The
-template of the calling skill stays the same: STE changes the sentences, not
-the sections or the fields.
+understands it on the first read, without having followed the session.
 
-Text in Portuguese (or another language) follows the same writing rules,
-adapted: see `references/portuguese.md`.
+## Language
+
+| Text | Language |
+|---|---|
+| Conversation: questions, reports, approvals | the one that the person asks for; with no request, the one that the person writes in |
+| Spec, plan, DevReport, devcheck and QA reports, lessons | the same one, with the fixed text in English |
+| Commits, branches, code | the one of the repository |
+| Automatic QA, with no person | `QA_LANGUAGE` of `pipeline.env`; empty: the one of the ticket |
+
+**Fixed text**: scripts and other skills look for it, so never translate it.
+Copy it from the template of the calling skill, with the same `:` and digits:
+
+- each heading and each label: `## Proof`, `**Environment:**`, `Expected:`;
+- each value that the template gives to choose: `needed`, `not needed`, `yes`,
+  `no`, `none`, `APPROVED`;
+- the marks `BLOCKED:`, `Workaround:` and `Contract answer:`.
+
+The text in the place of `<...>` is content: write it in the language of the
+table. The rules below apply to every language; for Portuguese, read
+`references/portuguese.md`.
 
 ## Rules
 

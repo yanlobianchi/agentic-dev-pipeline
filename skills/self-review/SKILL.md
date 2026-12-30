@@ -282,9 +282,7 @@ Given: <initial state / test data of the TC>
 Expected: <observable>
 ```
 
-Keep the `**Manual QA:**` (`needed` / `not needed`) and `**Human review:**`
-(`needed` / `not needed`) lines exactly in this format — `devcheck` looks
-for them. The required labels of the QA section are in the contract
+The required labels of the QA section are in the contract
 `references/devreport-qa.fields`: `devcheck` checks the section with
 `<skills>/devcheck/scripts/check-devreport-qa.sh` and sends a ticket with
 QA and an incomplete section back to **Ready for Dev**.

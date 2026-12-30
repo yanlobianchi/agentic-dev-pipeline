@@ -41,6 +41,8 @@ Nobody answers questions. Where this skill or the profile says to ask:
 - "Show before writing" becomes a record: the report says what you wrote,
   where, and how you undid it.
 - The gate runs with `--auto` (step 1).
+- Before any text on the ticket, read "Language" in `ste-writing`. The
+  preflight prints the setting.
 
 ## Rules
 
