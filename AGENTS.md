@@ -69,7 +69,8 @@ A project profile (`git-conventions`) can turn off only QA (station 6).
   extract, never copy logic); ponytail decides **whether** to abstract,
   SOLID/DDD **how**. Review → `ponytail:ponytail-review`. None of this relaxes
   tests, linters, coverage or the limits.
-- Written text for people (reports, comments) → `ste-writing`.
+- Text for people (reports, comments), and the language of a station →
+  `ste-writing`.
 
 ## Keeping this file
 

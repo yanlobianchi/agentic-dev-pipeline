@@ -114,7 +114,9 @@ permanent, so `lessons.sh` checks each lesson before the commit.
 | `LESSONS_DENYLIST` | empty | path of a file with the names of customers and employers, one on each line. A line that starts with `#` is a comment. Keep the file out of git |
 
 - A term with 4 or more characters matches inside a word, in capitals or not. A
-  shorter one matches only a whole word. Write each form of a name, with and
+  shorter one matches only a whole word, but not in Japanese, Chinese or Thai,
+  which have no space between words, or in Korean, which joins a particle to the
+  name. Write each form of a name, with and
   without accents.
 - With no list, the script gives a warning and goes on. A path that does not
   exist is an error.
@@ -160,6 +162,7 @@ qa: off
 | `PG_QA` | empty | `psql` connection string of the QA database (empty: preflight skips it) |
 | `KUBE_CONTEXT` | empty | kubectl context of the QA cluster; `-` uses the in-cluster kubeconfig |
 | `QA_KUBECONFIG` | empty | kubeconfig used when `KUBECONFIG` is empty |
+| `QA_LANGUAGE` | empty | language of the text that automatic QA writes, such as `Portuguese`; empty: the language of the ticket. With a person, it has no effect |
 | `PROD_DOMAIN` | empty | production domain blocked by the browser hook (empty: the hook allows all) |
 | `QA_HOST_PREFIXES` | `qa` | first-label prefixes that mark a host as QA, space-separated |
 | `QA_PROFILES_DIR` | `skills/qa-ticket/profiles` | folder of the team profiles |

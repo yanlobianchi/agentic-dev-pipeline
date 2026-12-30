@@ -35,6 +35,7 @@ One case gives one lesson, from the station that finds it. With two triggers, us
 In wiki markup (the QA Report): `h2. Lessons (v1)`, `* *Lesson:* qa · sent-back`, `** *Context:* a context`.
 
 - The first line has the station where the case showed up (`spec`, `plan`, `implement`, `self-review`, `devcheck`, `qa`, `ship`) and the trigger.
+- The language: "Language" in `ste-writing`.
 - Every field is necessary, with 300 characters at most. A report has 3 lessons at most.
 - **A person understands the lesson with only the repository.** The ticket and the PR can disappear when the project changes its host. In Evidence, give first what
   is in git: a commit, a path, a test. The number or the link of a PR or ticket only complements it. When the fact exists only outside git, summarize the fact.

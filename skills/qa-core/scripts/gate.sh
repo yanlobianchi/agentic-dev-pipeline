@@ -47,6 +47,6 @@ case "$rc" in
      echo "SEND_BACK $(sed -n 's/^missing: //p' <<<"$gaps" | paste -sd ';' - | sed 's/;/; /g')"; exit 0 ;;
   *) error "the DevReport checker failed (exit $rc): $CHECKER" ;;
 esac
-reason=$(sed -nE 's/^[[:space:]]*Automated QA:[[:space:]]*no[[:space:]]*[—–-]*[[:space:]]*//Ip' <<<"$text" | head -1)
+reason=$(sed -nE 's/^[[:space:]]*Automated QA:[[:space:]]*no[[:space:]]*(—|–|-)*[[:space:]]*//Ip' <<<"$text" | head -1)
 if grep -qiE '^[[:space:]]*Automated QA:[[:space:]]*no([^a-z]|$)' <<<"$text"; then echo "LOCAL_ONLY ${reason:-the DevReport says Automated QA: no}"; exit 0; fi
 echo GO

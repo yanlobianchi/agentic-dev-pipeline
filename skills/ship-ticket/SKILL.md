@@ -30,8 +30,7 @@ The branch names come from "Profile" of `git-conventions`.
 
 1. Read the ticket (`<tracker> read <ref>`): the stage is
    `ready-for-release`. In the comments,
-   read the **DevReport** (the PRs, the Release section and the
-   `Human review:` line) and the **devcheck** report (the medium findings).
+   read the **DevReport** (the PRs and the `Human review:` line) and the **devcheck** report (the medium findings).
 2. For each repository, `find-pr --repo <repo> --branch <ticket branch>`. The
    PR is open and the destination is the expected one.
 3. Classify each repository:

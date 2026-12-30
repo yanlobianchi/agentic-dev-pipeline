@@ -20,6 +20,9 @@ Every read and write of the ticket goes through
 `<skills>/dev-ticket/references/tracker.md` first: operations, stages, exit
 codes, and what to do with no credential.
 
+Before your first answer, read "Language" in `ste-writing`: the language to
+talk to the person in, and to write in.
+
 ## Read the state
 
 1. **Tracker** (wins over local): `<tracker> read <ref>` gives the `stage`,

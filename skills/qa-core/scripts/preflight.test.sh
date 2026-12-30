@@ -22,15 +22,21 @@ failures=0
 ok() { echo "ok - $1"; }
 bad() { echo "FAIL - $1"; failures=$((failures + 1)); }
 BASEENV=(PATH="$T/bin:$T/base" HOME="$T" TT="$T" PIPELINE_CONFIG=/dev/null KUBECONFIG=/dev/null QA_URL=https://qa.example QA_HEALTH_PATH=/health
-  PG_QA=postgresql://qa@db/app KUBE_CONTEXT=qa)
+  PG_QA=postgresql://qa@db/app KUBE_CONTEXT=qa QA_LANGUAGE=Japanese)
 pf() { : > "$T/psql.args"; : > "$T/kubectl.args"; : > "$T/curl.args"
   env -i "${BASEENV[@]}" JIRA_BASE=https://jira.example JIRA_EMAIL=qa@example.com JIRA_API_TOKEN=t "$@" bash "$DIR/preflight.sh" > "$T/out" 2>&1; }
 
 build; pf; rc=$?
-[ "$rc" = 0 ] && [ "$(grep -c '^OK ' "$T/out")" = 9 ] && ! grep -qE '^(MISSING|SKIP)' "$T/out" && ok "everything present: 9 OK, exit 0" || bad "everything present (rc=$rc): $(cat "$T/out")"
+[ "$rc" = 0 ] && [ "$(grep -c '^OK ' "$T/out")" = 10 ] && ! grep -qE '^(MISSING|SKIP)' "$T/out" && ok "everything present: 10 OK, exit 0" || bad "everything present (rc=$rc): $(cat "$T/out")"
 grep -q 'select 1' "$T/psql.args" && ok "Postgres checked with select 1" || bad "psql was not called"
 grep -q -- '--context qa' "$T/kubectl.args" && ok "cluster through the qa context" || bad "kubectl: $(cat "$T/kubectl.args")"
 grep -q 'https://qa.example/health' "$T/curl.args" && ok "QA environment checked at QA_URL + QA_HEALTH_PATH" || bad "curl: $(cat "$T/curl.args")"
+
+grep -qx 'OK language of automatic QA (Japanese)' "$T/out" && ok "prints QA_LANGUAGE" || bad "QA_LANGUAGE: $(cat "$T/out")"
+pf QA_LANGUAGE=; grep -q '^SKIP language of automatic QA: .*language of the ticket' "$T/out" && ok "no QA_LANGUAGE: the language of the ticket" || bad "no QA_LANGUAGE: $(cat "$T/out")"
+echo 'QA_LANGUAGE="Korean"' > "$T/pipeline.env"
+pf PIPELINE_CONFIG="$T/pipeline.env"; grep -q '(Japanese)' "$T/out" && ok "the environment wins over pipeline.env" || bad "environment: $(cat "$T/out")"
+env -i "${BASEENV[@]}" PIPELINE_CONFIG="$T/pipeline.env" bash -c 'unset QA_LANGUAGE; . "$0"' "$DIR/preflight.sh" > "$T/out" 2>&1; grep -q '(Korean)' "$T/out" && ok "QA_LANGUAGE from pipeline.env" || bad "pipeline.env: $(cat "$T/out")"
 
 build; pf KUBE_CONTEXT=-; grep -q -- '--context' "$T/kubectl.args" && bad "context - still passed --context" || ok "KUBE_CONTEXT=-: uses the environment kubeconfig (pod)"
 build; pf KUBE_CONTEXT= PG_QA=; rc=$?

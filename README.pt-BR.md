@@ -14,6 +14,10 @@ estação tem um gate, uma regra de evidência e um critério de saída. Assim, 
 constrói o que o ticket pede, prova que funciona e para onde uma pessoa precisa
 decidir.
 
+A esteira funciona em qualquer língua: ela conversa com você e escreve os relatórios
+na língua que você pedir ou, sem pedido, na que você usar. Só os títulos e os rótulos
+que os scripts leem continuam em inglês.
+
 [![Fluxo do ticket em sete estações: spec-ticket, plan-ticket, implement-ticket ou team-ticket, self-review, devcheck, qa-ticket e ship-ticket, com dev-ticket na entrada e retro-ticket sob pedido. Para cada estação: o que faz, quando o ticket avança, o que uma pessoa decide e a entrega. Um bloqueador, um achado crítico ou um QA reprovado leva o ticket de volta ao plano.](docs/images/flow.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538245922)
 
 Clique no diagrama para abrir no Miro ou veja o [SVG em tamanho cheio](docs/images/flow.pt-BR.svg).
