@@ -6,7 +6,9 @@
 # pod kubeconfig; empty skips the cluster), from the environment or pipeline.env.
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+_language=${QA_LANGUAGE-unset}
 . "$DIR/jira.sh"
+[ "$_language" = unset ] || QA_LANGUAGE=$_language   # the environment wins over pipeline.env
 . "$DIR/kube.sh"
 QA_URL="${QA_URL:-}" QA_HEALTH_PATH="${QA_HEALTH_PATH:-/}" PG_QA="${PG_QA:-}" KUBE_CONTEXT="${KUBE_CONTEXT:-}"
 kube_args "${KUBE_CONTEXT:--}"
@@ -30,4 +32,6 @@ elif command -v psql >/dev/null; then psql -X "$PG_QA" -Atqc 'select 1' >/dev/nu
 if [ -z "$KUBE_CONTEXT" ]; then skip "cluster" "KUBE_CONTEXT is not set"
 elif command -v kubectl >/dev/null; then kubectl "${KUBE_ARGS[@]}" get ns --request-timeout=8s >/dev/null 2>&1 && ok "cluster" ||
   missing "cluster" "kubectl has no access ($KUBE_CONTEXT)"; fi
+if [ -n "${QA_LANGUAGE:-}" ]; then ok "language of automatic QA ($QA_LANGUAGE)"
+else skip "language of automatic QA" "QA_LANGUAGE is not set, so it is the language of the ticket"; fi
 exit $essential

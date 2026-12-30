@@ -161,6 +161,7 @@ qa: off
 | `PG_QA` | empty | `psql` connection string of the QA database (empty: preflight skips it) |
 | `KUBE_CONTEXT` | empty | kubectl context of the QA cluster; `-` uses the in-cluster kubeconfig |
 | `QA_KUBECONFIG` | empty | kubeconfig used when `KUBECONFIG` is empty |
+| `QA_LANGUAGE` | empty | language of the text that automatic QA writes, such as `Portuguese`; empty: the language of the ticket. With a person, it has no effect |
 | `PROD_DOMAIN` | empty | production domain blocked by the browser hook (empty: the hook allows all) |
 | `QA_HOST_PREFIXES` | `qa` | first-label prefixes that mark a host as QA, space-separated |
 | `QA_PROFILES_DIR` | `skills/qa-ticket/profiles` | folder of the team profiles |
