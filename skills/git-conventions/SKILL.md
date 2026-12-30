@@ -41,15 +41,10 @@ differs.
   first.
 - Never create or rename a shared branch (the branches of the profile,
   `master`, `release`): the release flow owns them.
-- A `<hotfix-branch>` other than `<release-branch>` is temporary: CI takes it
-  to `<release-branch>` and deletes it after that merge. The agent's work ends
-  when the ticket PR is merged into `<hotfix-branch>`; the merge into
-  `<release-branch>` is CI's only, never the agent's. The other direction is
-  the agent's: `<hotfix-branch>` behind → merge `<release-branch>` into it and
-  push (clean `git merge-tree` first; on a conflict, stop and ask). A ticket PR
-  aimed at a `<hotfix-branch>` that is gone from the remote → recreate it from
-  the updated `<release-branch>`, with no new commit:
-  `git fetch origin && git push origin origin/<release-branch>:refs/heads/<hotfix-branch>`.
+- The PR goes to a `<hotfix-branch>` other than `<release-branch>` → read
+  `<skills>/git-conventions/references/hotfix.md` before the first git command,
+  and follow it: it says how to update that branch, and which merge is never
+  yours. Any other PR: do not open that file.
 
 ### Profile: the branches and the QA of a project
 
@@ -112,27 +107,10 @@ ci: <KEY> run the quality gate on pull requests
 
 ### GitHub issue
 
-The number goes at the end, in parentheses:
-
-```
-<type>[(scope)]: <description in the imperative> (#9)
-```
-
-```
-feat: add CSV export to the billing report (#9)
-fix: keep the retry count after a restart (#9)
-```
-
-GitHub closes an issue when a commit on the default branch has a closing
-keyword right before the reference: close, fix or resolve, also with -s, -es,
--d or -ed, with or without a colon. So the type `fix` with the number after it
-closes the issue at the merge, before QA. Only `ship-ticket` closes a ticket.
-
-- The rule is the same for every form of the reference: `#9`, `owner/repo#9`,
-  `GH-9` and the link.
-- It covers the commit message, the PR title (the merge can copy it to the
-  commit message) and the PR description. There, write `Part of #9`.
-- This rule wins over the history of the repository.
+The ticket is a GitHub issue → read
+`<skills>/git-conventions/references/github-issue.md` before the first commit
+message, PR title or PR description: a wrong one closes the issue at the
+merge. Any other ticket: do not open that file.
 
 ## Release footers: BREAKING CHANGE, DOWNTIME, RECREATE
 

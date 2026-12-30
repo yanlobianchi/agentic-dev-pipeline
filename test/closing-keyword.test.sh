@@ -18,11 +18,12 @@ done
 G=skills/git-conventions/SKILL.md
 types=$(sed -nE '/^## Commit messages/,/^## Release/s/^\| `([a-z]+)` \|.*/\1/p' $G)
 # The formats with #9 or <number>, in the convention and in the skills that write a commit or a PR title
-formats=$(grep -hoE '(<type>|build|docs)(\[\(scope\)\])?: [^`"]*#(9|<number>)[^`"]*' $G skills/{self-review,ship-ticket,spec-ticket}/SKILL.md)
+formats=$(grep -hoE '(<type>|build|docs)(\[\(scope\)\])?: [^`"]*#(9|<number>)[^`"]*' -r --include='*.md' skills/{git-conventions,self-review,ship-ticket,spec-ticket})
 check "the convention lists the types" '[ "$(wc -w <<<"$types")" -ge 9 ] && grep -qw fix <<<"$types"'
 for s in git-conventions self-review ship-ticket spec-ticket; do
-  check "$s has the format for a GitHub issue" 'grep -qE "(<type>|build|docs)(\[\(scope\)\])?: [^\`\"]*#(9|<number>)" skills/$s/SKILL.md'
+  check "$s has the format for a GitHub issue" 'grep -qE "(<type>|build|docs)(\[\(scope\)\])?: [^\`\"]*#(9|<number>)" -r --include="*.md" skills/$s'
 done
+check "the file of the GitHub case has the format with the scope" 'grep -qF "<type>[(scope)]: <description in the imperative> (#9)" skills/git-conventions/references/github-issue.md'
 while IFS= read -r f; do
   for t in $types; do
     for m in "${f/<type>\[(scope)\]/$t}" "${f/<type>\[(scope)\]/$t(api)}"; do
