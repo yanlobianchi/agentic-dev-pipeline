@@ -146,7 +146,7 @@ for x in 'password: ${DB_PASSWORD}' 'the basic responsibilities of the class' '/
   '91234567-1234-4abc-8def-123456789012' '1.0.9-SNAPSHOT' '20261228-1030' 'run 1735387200' 'PROJ-12345-6789' 'lines 12000-12500' 'jdk 21.0.13+100000002.0.LTS' 'port 5432 to 5433'; do
   c "$(section "$(lesson 'qa · escaped' "$x")")"; check "ordinary text is not a leak: $x" '[ $rc = 0 ]'
 done
-printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n東芝\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
+printf '\xef\xbb\xbfFirst Name Co\n# customers\nAcme Health\nACM\n\n  Zeta+Co \r\n東芝\n삼성\n' > "$T/deny"; export LESSONS_DENYLIST="$T/deny"
 leak 'local list' 'the ACME HEALTH system'
 leak 'local list' 'first name co'
 leak 'local list' 'Acme-Health'
@@ -155,6 +155,7 @@ leak 'local list' 'acm_api'
 leak 'local list' 'the AcmeHealthClient class'
 leak 'local list' 'zeta+co'
 leak 'local list' 'システムは東芝の環境で停止した'   # no space between words: a short name is inside the text
+leak 'local list' '이것은 삼성의 환경이다'
 c "$(section "$(lesson 'qa · escaped' 'an acmatic word')")"; check "a short term matches only a whole word; with a list there is no warning" '[ $rc = 0 ] && [ ! -s "$T/err" ]'
 c "$(section "$(lesson 'qa · escaped' "a b" 'Acme
     Health in two lines')")"; check "a term in two lines is found" '[ $rc = 1 ]'

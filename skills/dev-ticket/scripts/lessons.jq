@@ -24,8 +24,8 @@ def leaks:
     (if $t | test("/(home|Users)/[^/\\s]|[A-Za-z]:\\\\+Users\\\\") then "home path" else empty end),
     (if $t | test("[0-9]{3}\\.[0-9]{3}\\.[0-9]{3}-[0-9]{2}|[0-9]{11,}") or ($t | cnpj or phone) then "personal number" else empty end),
     (ascii_downcase as $raw | " \(words) " as $v | if any($terms[]; ascii_downcase as $x | (words | gsub("^ | $"; "")) as $n
-        | if ($n | length) < 2 then $raw | contains($x) else ($n | gsub(" "; "")) as $one   # a name with no space, as in a class. Japanese, Chinese and Thai have no spaces: a short name is never a whole word there
-          | ($v | test(if ($n | length) < 4 and ($n | test("[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Thai}]") | not) then " \($n) " else $n end; "i")) or (($one | length) > 5 and ($v | contains($one))) end) then "local list" else empty end) ];
+        | if ($n | length) < 2 then $raw | contains($x) else ($n | gsub(" "; "")) as $one   # a name with no space, as in a class. Japanese, Chinese and Thai have no spaces, and Korean joins a particle: a short name is not a whole word there
+          | ($v | test(if ($n | length) < 4 and ($n | test("[\\p{Han}\\p{Hiragana}\\p{Katakana}\\p{Thai}\\p{Hangul}]") | not) then " \($n) " else $n end; "i")) or (($one | length) > 5 and ($v | contains($one))) end) then "local list" else empty end) ];
 # scan: gsub is slow in a long text, so the lessons go line by line. The text: each line alone, and the whole text for what can break in two lines: a name, or 6 words in sequence of a lesson
 def scan:
   (words | split(" ") | map(select(. != ""))) as $w | ([$scan[0][] | " \(split("\n") | map(words | split(" ")[] | select(. != "")) | join(" ")) "]) as $lessons

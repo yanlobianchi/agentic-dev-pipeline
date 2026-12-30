@@ -29,7 +29,7 @@ for f in devreport qa-report lessons spec bug plan adr brief.sh; do [ -s "$T/$f"
 # ---- AC1: one place
 rule=$(awk '/^## / {p = /^## Language$/} p' "$S/ste-writing/SKILL.md")
 is "the rule is in one file" "$(grep -rlE 'Fixed text\*\*|the one that the person (asks|writes)' "$S" "$S/../AGENTS.md" | sort | tr '\n' ' ')" "$S/ste-writing/SKILL.md "
-for f in ../AGENTS.md dev-ticket/SKILL.md dev-ticket/references/lessons.md qa-core/SKILL.md; do
+for f in ../AGENTS.md dev-ticket/SKILL.md dev-ticket/references/lessons.md plan-ticket/SKILL.md qa-core/SKILL.md; do
   if tr '\n' ' ' < "$S/$f" | grep -qE 'anguage[^.]*`ste-writing`'; then ok "$f points to the rule"; else bad "$f does not point to the rule"; fi
 done
 

@@ -3,7 +3,7 @@
 # Usage: bash preflight.sh   → one line per item: "OK <item>", "MISSING <item>: <reason>" or "SKIP <item>: <reason>"
 # Exit 1 when an essential item is missing (jq, curl, Jira credential, QA environment). The rest only warns: the test
 # cases that depend on it become "not validated". Settings: QA_URL, QA_HEALTH_PATH, PG_QA, KUBE_CONTEXT ("-" uses the
-# pod kubeconfig; empty skips the cluster), from the environment or pipeline.env.
+# pod kubeconfig; empty skips the cluster), QA_LANGUAGE, from the environment or pipeline.env.
 set -uo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 _language=${QA_LANGUAGE-unset}

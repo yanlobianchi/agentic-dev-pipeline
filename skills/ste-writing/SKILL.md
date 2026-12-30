@@ -17,7 +17,7 @@ understands it on the first read, without having followed the session.
 | Text | Language |
 |---|---|
 | Conversation: questions, reports, approvals | the one that the person asks for; with no request, the one that the person writes in |
-| Spec, plan, DevReport, devcheck and QA reports, lessons | the same one, with the fixed text in English |
+| Spec, ADR, plan, DevReport, devcheck and QA reports, lessons | the same one, with the fixed text in English |
 | Commits, branches, code | the one of the repository |
 | Automatic QA, with no person | `QA_LANGUAGE` of `pipeline.env`; empty: the one of the ticket |
 
@@ -26,7 +26,8 @@ Copy it from the template of the calling skill, with the same `:` and digits:
 
 - each heading and each label: `## Proof`, `**Environment:**`, `Expected:`;
 - each value that the template gives to choose: `needed`, `not needed`, `yes`,
-  `no`, `none`, `APPROVED`;
+  `no`, `none`, `APPROVED`; also the station and the trigger of a lesson, and
+  the status of an ADR;
 - the marks `BLOCKED:`, `Workaround:` and `Contract answer:`.
 
 The text in the place of `<...>` is content: write it in the language of the
