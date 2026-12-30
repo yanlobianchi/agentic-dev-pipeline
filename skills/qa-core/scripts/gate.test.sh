@@ -36,6 +36,8 @@ ticket "Ready for QA" '[]' ""; [[ "$(gate)" == "SEND_BACK no DevReport" ]] && ok
 ticket "Ready for QA" '[]' "$(grep -v '^\*Environment' <<<"$DR")"; [[ "$(gate)" == "SEND_BACK Environment" ]] && ok "incomplete section: SEND_BACK with the gap" || bad "incomplete: $(gate)"
 ticket "Ready for QA" '[]' "$(sed 's/^\*Automated QA:\* yes/*Automated QA:* no — takes down the shared Redis/' <<<"$DR")"
 [[ "$(gate)" == "LOCAL_ONLY takes down the shared Redis" ]] && ok "Automated QA no: LOCAL_ONLY with the reason" || bad "local only: $(gate)"
+ticket "Ready for QA" '[]' "$(sed 's/^\*Automated QA:\* yes/*Automated QA:* no “共有 Redis”/' <<<"$DR")"
+[ "$(LC_ALL=C gate)" = "LOCAL_ONLY “共有 Redis”" ] && ok "LC_ALL=C: the reason keeps its first character" || bad "reason with LC_ALL=C: $(LC_ALL=C gate)"
 ticket "Ready for QA" '[]' 'h1. DevReport
 h2. QA
 *Manual QA:* not needed — refactor covered by the tests'

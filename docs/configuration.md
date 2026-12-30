@@ -114,7 +114,8 @@ permanent, so `lessons.sh` checks each lesson before the commit.
 | `LESSONS_DENYLIST` | empty | path of a file with the names of customers and employers, one on each line. A line that starts with `#` is a comment. Keep the file out of git |
 
 - A term with 4 or more characters matches inside a word, in capitals or not. A
-  shorter one matches only a whole word. Write each form of a name, with and
+  shorter one matches only a whole word, but not in Japanese, Chinese or Thai,
+  which have no space between words. Write each form of a name, with and
   without accents.
 - With no list, the script gives a warning and goes on. A path that does not
   exist is an error.
