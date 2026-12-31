@@ -7,15 +7,16 @@
 4. python3 docs/demo/record.py <path of agg> docs/images/demo.gif
 5. Look at the frames before you publish the file: the model writes a different text in each run.
 
-Everything is in the temporary folder WORK: the repository of the ticket, the home folder and a `gh` that talks to no server.
-Only the login comes from your real Claude Code folder. The script types what the person types.
+The repository of the ticket, the home folder and a `gh` that talks to no server are in the temporary folder WORK. The script types
+what the person types. The login comes from your real Claude Code folder, so Claude Code writes there too: the script takes out its
+settings file and its backups at the end. The CLAUDE.md of the ticket's repository asks for short messages, for the small terminal.
 
 The screens are the ones of the terminal, with two changes. What Claude Code says about itself is out: the lines of the
 start (version, plan, news), its tips and the status bar below the input box. The waiting time is cut: a screen where only the
 waiting indicator moves is not a new screen, and each screen stays for CAP seconds at most, or less when the recording has more
-than TOTAL seconds.
+than TOTAL seconds. The question of the gate and the last screen stay longer.
 """
-import json, os, re, shutil, subprocess, sys, tempfile, time
+import json, os, re, shutil, signal, subprocess, sys, tempfile, time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -92,8 +93,9 @@ def cut(shots, cap=CAP):
 
 def leaks(text, names):
     """What must not be in a frame: an e-mail, a token, a home folder, and the names of this machine and of its user."""
+    text += "\n" + re.sub(r"\s*\n\s*", "", text)   # the terminal cuts a long word in two lines
     found = re.findall(r"[\w.+-]+@[\w-]+\.\w+|(?:sk-|gh[a-z]_|github_pat_)\w+|/(?:home|Users|media|mnt)/\S+", text)
-    return found + [n for n in names if n and re.search(rf"\b{re.escape(n)}\b", text, re.I)]
+    return found + [n for n in names if n and n.lower() in text.lower()]
 
 
 def sh(*cmd, **kw):
@@ -101,7 +103,6 @@ def sh(*cmd, **kw):
 
 
 def setup():
-    if WORK.exists(): sys.exit(f"{WORK} exists: remove it first")
     shop, home = WORK / "bakery", WORK / "home"
     for d in (shop / ".claude", shop / "docs/specs", home, WORK / "bin", WORK / "pipeline"): d.mkdir(parents=True)
     # A copy: a link to the clone would show its path on the screen
@@ -131,8 +132,8 @@ def config():
     return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
 
 
-def tmux(*args):
-    return sh("tmux", "-L", "demo", *args)
+def tmux(*args, **kw):
+    return sh("tmux", "-L", "demo", *args, **kw)
 
 
 def no_tips(lines):
@@ -149,6 +150,16 @@ def screen(hide=()):
     lines = ["" if plain(line).strip() in hide or plain(line).endswith("/buddy") else line for line in no_tips(lines)]
     end = max((i for i, line in enumerate(lines) if re.match("─{20}", plain(line))), default=len(lines) - 1)
     return "\n".join(lines[: end + 1])
+
+
+def clean(before):
+    """Takes out of the real Claude Code folder what the run wrote, and puts back the backups that Claude Code deleted for its own."""
+    backups = config() / "backups"
+    for f in backups.glob(".claude.json.backup.*"):
+        if f.name not in before and (str(WORK) in (text := f.read_text()) or '"projects"' not in text): f.unlink()
+    for name, data in before.items():
+        if not (f := backups / name).exists():
+            f.touch(mode=0o600); f.write_bytes(data)
 
 
 def record():
@@ -171,9 +182,9 @@ def record():
 
     # Asked before the first run in a folder: the theme, the security notes and the trust in WORK/bakery
     first = {"Choose the text style": "Enter", "Press Enter to continue": "Enter", "❯ Yes, I trust": "Enter", "Trust this folder?": "Down"}
-    tmux("-f", "/dev/null", "new-session", "-d", "-s", "demo", "-x", str(COLS), "-y", str(ROWS), "-c", str(shop), "env", "-i",
-         *(f"{k}={v}" for k, v in env.items()), "claude", "--setting-sources", "project", "--strict-mcp-config",
-         "--model", "sonnet", "--effort", "low", "--allowedTools", "Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep")
+    tmux("-f", "/dev/null", "new-session", "-d", "-s", "demo", "-x", str(COLS), "-y", str(ROWS), "-c", str(shop),
+         "env", "TERM=xterm-256color", "claude", "--setting-sources", "project", "--strict-mcp-config",
+         "--model", "sonnet", "--effort", "low", "--allowedTools", "Bash", "Read", "Write", "Edit", "Skill", "Glob", "Grep", env=env)   # env, and not arguments: `ps` shows the arguments
     for _ in range(60):
         time.sleep(1)
         text = plain(tmux("capture-pane", "-p", "-t", "demo"))
@@ -195,12 +206,18 @@ def record():
 def main(agg, gif):
     mine = config() / ".claude.json"
     new = not mine.exists()
+    backups = {f.name: f.read_bytes() for f in (config() / "backups").glob(".claude.json.backup.*")}
+    try: WORK.mkdir(mode=0o700)
+    except FileExistsError: sys.exit(f"{WORK} exists: another recording runs, or remove it first")
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit("stopped"))   # so that `finally` runs
     try: frames = record()
     finally:
         subprocess.run(["tmux", "-L", "demo", "kill-server"], capture_output=True)
         if new: mine.unlink(missing_ok=True)
+        clean(backups)
     text = "\n".join(plain(s) for _, s in frames)
     if bad := leaks(text, [os.environ.get("USER"), os.uname().nodename]): sys.exit(f"private data on the screen: {sorted(set(bad))}")
+    if frames[-1][0] + LAST > 30: sys.exit("more than 30 seconds: record it again")
     cast = WORK / "demo.cast"
     rows = max(s.count("\n") for _, s in frames) + 1
     with open(cast, "w") as f:
