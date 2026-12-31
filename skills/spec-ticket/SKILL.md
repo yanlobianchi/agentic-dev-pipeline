@@ -37,6 +37,16 @@ ticket type, with a "Done when" that holds an executable command.
 4. **A well-written ticket** (clear requirements and acceptance criteria in
    the description, common when the ticket was written with an agent): do not
    ask again what is already answered; Step 2 covers only the gaps.
+5. **Decisions and lessons that exist**, in each repository. Search with the
+   main words of the request, only letters and digits, in the language of the
+   documents (two languages: in both):
+   ```bash
+   git fetch -q origin
+   python3 <skills>/spec-ticket/scripts/memory.py origin/<base-branch> <word> <word>
+   ```
+   Exit 1: no result. Any other error → `git grep -ilE '<word>|<word>' origin/<base-branch> -- :/docs`.
+   A result is not an answer: open the document before you cite it. The spec
+   follows what it finds, or says why not, with the path.
 
 ## Step 2 — Refine by type
 
