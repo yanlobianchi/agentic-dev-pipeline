@@ -109,6 +109,8 @@ if [ "$agent" = opencode ]; then
   while kill -0 $run 2> /dev/null; do
     sleep 2
     if [ $(($(date +%s) - $(stat -c %Y /lab/session.jsonl))) -gt 60 ] && [ "$(tail -1 /lab/session.jsonl | jq -r .type)" = text ]; then echo hung >> /lab/exit; kill $run; fi
+    # The free models have a limit of use. OpenCode waits in silence for it to end, and the session would look like a model that stopped
+    if grep -qs 'Free usage limit reached' ~/.local/share/opencode/log/*.log; then echo 'free usage limit' >> /lab/exit; kill $run; break; fi
   done
   wait $run
 else

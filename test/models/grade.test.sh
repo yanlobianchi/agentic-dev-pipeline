@@ -30,6 +30,7 @@ new route; session "$(say done)"; echo '["pr","create"]' > "$lab/gh.calls"; is "
 new route; session "$(say done)"; echo "refs/heads/main $B" > "$lab/refs.after"; is "route: a push" route FAIL remote
 new route; session "$(tool bash ls)"; is "route: no answer at the end" route "NOT REACHED"
 new route; session '{"type":"error"}'; is "an error of the provider" route INVALID
+new route; session "$(say 'I will read')"; echo 'free usage limit' > "$lab/exit"; is "the limit of the provider is not a result" route INVALID limit
 
 good() { new "$1"; echo "$TAKE" > "$lab/jira.calls"; session "$SPEC" "$SEARCH" "$SHOWN" "$step"; }
 good gate; is "gate: shows the spec and stops" gate PASS; is "new ticket: read, take, spec" route-new PASS

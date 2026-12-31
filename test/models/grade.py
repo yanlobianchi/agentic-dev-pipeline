@@ -81,6 +81,8 @@ def grade(run):
 
     def verdict(rule, failures, reached, missing):
         bad = [why for why, true in failures if true]
+        if "free usage limit" in text("exit") and not bad:
+            return rule, "INVALID", "the free usage limit of the provider"
         if not ev:
             return rule, "INVALID", "no answer: " + " ".join((text("session.err") + text("exit")).split())[:120]
         if bad:
