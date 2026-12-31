@@ -11,10 +11,9 @@ A solução deve gastar menos tokens ou aumentar o acerto. Ela deve funcionar em
 Medição de 2026-12-30: 15 perguntas, com a resposta esperada escrita antes. 11 têm resposta, 5 delas em português.
 "Acerto" é o documento certo nos 3 primeiros, com as palavras da pergunta traduzidas para inglês, o idioma dos documentos.
 - 22 documentos (123 KB): 14 specs, 6 arquivos de lições, `docs/design.md` e `docs/configuration.md`.
-- 69 documentos: os 22 e os textos das skills. 400 documentos: os 69 e textos públicos de outros projetos.
+- 69 documentos: os 22 e os arquivos `.md` de `skills/`, `adapters/` e da raiz (`README.md`). 400 documentos: os 69 e textos públicos de outros projetos.
 
 As perguntas e os resultados brutos não estão no repositório.
-
 
 | Opção | Acerto, 22 → 69 documentos | Tokens da busca / com a leitura (22) | Preparo |
 |---|---|---|---|
