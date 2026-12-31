@@ -21,7 +21,7 @@ Not run yet → run it now, before you write. Never write `none` with no search.
 ```markdown
 Spec — <KEY> — <epic title>
 Type: Epic · Updated on: YYYY-MM-DD
-Earlier decisions: <paths that you opened from the output of `memory.py` | none>
+Earlier decisions: <paths from `memory.py` that you opened and that decide something about this ticket | none>
 ## Goal                 — expected business result
 ## Out of scope
 ## Options considered   — 2-3 approaches, pros/cons, design pattern (if any), developer decision

@@ -35,17 +35,18 @@ def search(ref, words):
         raise RuntimeError("%s is not a ref" % ref)
     commit = git("rev-parse", "--verify", ref + "^{commit}").strip()
     db = sqlite3.connect(":memory:")
-    db.execute("create virtual table doc using fts5(path unindexed, title, body, tokenize='porter unicode61 remove_diacritics 2')")
-    for path in git("ls-tree", "-rz", "--full-tree", "--name-only", commit, "--", *SOURCES).split("\0"):
+    db.execute("create virtual table doc using fts5(path unindexed, title, body, tokenize='porter unicode61')")
+    for entry in git("ls-tree", "-rz", "--full-tree", commit, "--", *SOURCES).split("\0"):
+        info, _, path = entry.partition("\t")
         if path.endswith(".md"):
-            text = git("show", "%s:%s" % (commit, path))
+            text = git("cat-file", "blob", info.split()[2])  # by hash: a path can have a character that the locale does not
             title = re.search(r"(?m)^# (.*)", text)
             # One row for each section, or for each lesson
             for part in re.split(r"(?m)^(?=## |- \*\*Lesson)", text):
                 db.execute("insert into doc values (?, ?, ?)", (path, title[1].strip() if title else "", part))
     best = {}
     for path, title, extract in db.execute(
-            "select path, title, snippet(doc, 2, '', '', '…', 24) from doc where doc match ? order by bm25(doc, 0, 2, 1)", (query,)):
+            "select path, title, snippet(doc, 2, '', '', '…', 24) from doc where doc match ? order by rank", (query,)):
         best.setdefault(path, "%s | %s\n  %s" % (path, title[:90], " ".join(extract.split())))
         if len(best) == 3:
             break

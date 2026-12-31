@@ -10,7 +10,7 @@ ok() { echo "ok - $1"; }
 bad() { echo "FAIL - $1"; failures=$((failures + 1)); }
 # run <folder> <args>: sets rc, out (stdout) and err (stderr)
 run() { local d=$1; shift; out=$(cd "$d" && python3 "$DIR/memory.py" "$@" 2> "$T/err"); rc=$?; err=$(cat "$T/err"); }
-paths() { grep -oE '^docs/[^ ]+\.md \|' <<<"$out" | tr -d ' |'; }
+paths() { sed -n 's/ | .*//p' <<<"$out" | grep '^docs/'; }
 # refused <name> <rc>: this exit code, a message, and nothing that looks like a result
 refused() { [ "$rc" = "$2" ] && [ -n "$err" ] && [ -z "$out" ] && [[ $err != *Traceback* ]] && ok "$1" || bad "$1: rc=$rc out=$out err=$err"; }
 
@@ -18,14 +18,15 @@ refused() { [ "$rc" = "$2" ] && [ -n "$err" ] && [ -z "$out" ] && [[ $err != *Tr
 if ! git -C "$DIR" cat-file -e "$PIN^{commit}" 2> /dev/null; then
   bad "the commit $PIN is not in this clone, so nobody measured the search. In a shallow clone, run: git fetch --unshallow"
 else
-  hits=0 asked=0
-  while IFS='|' read -r id _ words expected; do
+  hits=0 raw=0 asked=0
+  while IFS='|' read -r id question words expected; do
     asked=$((asked + 1))
     # shellcheck disable=SC2086  # the words are separate arguments
     run "$DIR" "$PIN" $words
     if [ -z "$expected" ]; then [ "$rc" -le 1 ] || bad "$id: rc=$rc $err"; continue; fi
     if paths | grep -qxF "$(tr ' ' '\n' <<<"$expected")"; then hits=$((hits + 1)); else echo "  miss $id: $(paths | xargs)"; fi
     [ "$(paths | wc -l)" -le 3 ] || bad "$id: more than 3 documents"
+    run "$DIR" "$PIN" "$question"; paths | grep -qxF "$(tr ' ' '\n' <<<"$expected")" && raw=$((raw + 1))
   done <<'Q'
 Q01|Did we already decide where the lessons log lives?|lessons log lives place|docs/specs/12.md docs/design.md
 Q02|Do the ADR files have a sequential number or a date in the name?|ADR file name number date|docs/specs/15.md docs/design.md
@@ -44,6 +45,7 @@ Q14|Qual banco de dados guarda o histórico das revisões?|database stores revie
 Q15|Já decidimos usar Terraform para a infraestrutura?|Terraform infrastructure|
 Q
   [ "$asked" = 15 ] && [ "$hits" = 11 ] && ok "11 of 11 expected documents in the first 3 results" || bad "$hits of 11 expected documents ($asked questions)"
+  [ "$raw" -ge 8 ] && ok "with the question itself, 8 of 11 as in the ADR" || bad "with the question itself: $raw of 11"
 fi
 
 # --- Edge cases: a project with only docs/lessons and docs/adr
@@ -51,6 +53,7 @@ R="$T/repo"; mkdir -p "$R/docs/lessons" "$R/docs/adr" "$R/docs/other" "$R/src/de
 git -C "$R" init -q; git -C "$R" config user.email t@example.com; git -C "$R" config user.name t
 printf '# Lessons of 7\n\n- **Lesson:** qa\n  - the zebra queue stops\n' > "$R/docs/lessons/7.md"
 printf -- '---\nid: 1\n---\n# Usar fila de decisão\n\nA migração usa girafa.\n' > "$R/docs/adr/2026-01-01-decisão.md"
+printf '# Bad name\n\nokapi\n' > "$R/docs/adr/$(printf 'b\351.md')"
 echo '# Other: zebra' > "$R/docs/other/x.md"; echo 'zebra' > "$R/docs/lessons/notes.txt"
 git -C "$R" add .; git -C "$R" commit -qm x
 echo '# Not committed: zebra unicorn' > "$R/docs/lessons/8.md"
@@ -60,7 +63,9 @@ run "$R/src/deep" HEAD zebra
   ok "from a subfolder, only the committed .md files of the sources, with title and extract" || bad "subfolder: rc=$rc $out $err"
 run "$R" HEAD decisao
 [ "$rc" = 0 ] && grep -qF 'docs/adr/2026-01-01-decisão.md | Usar fila de decisão' <<<"$out" && ok "accents in the word, the text and the file name; the title after a front matter" || bad "accents: rc=$rc $out $err"
-out=$(cd "$R" && LC_ALL=C python3 "$DIR/memory.py" HEAD girafa 2>&1) && grep -q 'decisão' <<<"$out" && ok "works with LC_ALL=C" || bad "LC_ALL=C: $out"
+run "$R" HEAD zebras; [ "$(paths)" = docs/lessons/7.md ] && ok "another form of the word" || bad "zebras: rc=$rc $out $err"
+out=$(cd "$R" && LC_ALL=C PYTHONUTF8=0 PYTHONCOERCECLOCALE=0 python3 "$DIR/memory.py" HEAD girafa 2>&1) && grep -q 'decisão' <<<"$out" && ok "works with LC_ALL=C" || bad "LC_ALL=C: $out"
+run "$R" HEAD okapi; [ "$rc" = 0 ] && grep -q "Bad name" <<<"$out" && ok "a file name out of UTF-8 does not stop the search" || bad "file name: rc=$rc $err"
 
 # The words are data: FTS5 operators, quotes, options of git and shell syntax
 n=$failures
@@ -84,7 +89,7 @@ for f in nofts nosqlite; do export PYTHONPATH="$T/$f"; run "$R" HEAD zebra; unse
 
 # --- The two commands of the skill, as an agent runs them: in a subfolder, with the placeholders replaced
 git clone -q "$R" "$T/clone"; mkdir -p "$T/clone/src/deep"; branch=$(git -C "$R" symbolic-ref --short HEAD)
-for start in 'python3 <skills>' 'git grep -ilE'; do
+for start in 'python3 <skills>' 'git grep --full-name -ilE'; do
   cmd=$(grep -oE "$start"'[^`]*' "$DIR/../SKILL.md" | sed -e "s|<skills>|$DIR/../..|" -e "s|<base-branch>|$branch|" -e 's/<word>/zebra/' -e 's/<word>/queue/')
   out=$(cd "$T/clone/src/deep" && bash -c "$cmd" 2>&1); rc=$?
   [ "$rc" = 0 ] && [[ $cmd != *'<'* ]] && grep -q 'docs/lessons/7\.md' <<<"$out" && ok "the command of the skill works in a subfolder: $start" || bad "skill <$cmd>: rc=$rc $out"

@@ -6,7 +6,7 @@ Not run yet → run it now, before you write. Never write `none` with no search.
 ```markdown
 # Spec — <KEY> — <title>
 Type: Bug · Ticket: <link> · Updated on: YYYY-MM-DD
-Earlier decisions: <paths that you opened from the output of `memory.py` | none>
+Earlier decisions: <paths from `memory.py` that you opened and that decide something about this ticket | none>
 ## Symptom
 ## Reproduction         — minimal steps/data
 ## Root cause           — with evidence (file:line, log, trace, query)
