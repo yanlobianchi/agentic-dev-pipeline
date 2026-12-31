@@ -54,7 +54,7 @@
 <rect x="300" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
 <text font-size="18" fill="#1a1a1a"><tspan x="316" y="587.79">Lê o status, os comentários e o </tspan><tspan x="316" y="612.09">handoff local, assume o ticket e </tspan><tspan x="316" y="636.39">chama a estação certa. Depois lê </tspan><tspan x="316" y="660.69">o estado de novo e segue até </tspan><tspan x="316" y="684.99">uma parada.</tspan></text>
 <rect x="720" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
-<text font-size="18" fill="#1a1a1a"><tspan x="736" y="587.79">Bug: causa raiz com evidência. </tspan><tspan x="736" y="612.09">Melhoria: perguntas só sobre as </tspan><tspan x="736" y="636.39">lacunas. Caso complexo: 2 ou 3 </tspan><tspan x="736" y="660.69">opções comparadas. Épico: vira </tspan><tspan x="736" y="684.99">entregas.</tspan></text>
+<text font-size="18" fill="#1a1a1a"><tspan x="736" y="563.49">Primeiro procura as decisões e </tspan><tspan x="736" y="587.79">lições anteriores. Bug: causa raiz </tspan><tspan x="736" y="612.09">com evidência. Melhoria: </tspan><tspan x="736" y="636.39">perguntas só sobre as lacunas. </tspan><tspan x="736" y="660.69">Caso complexo: 2 ou 3 opções </tspan><tspan x="736" y="684.99">comparadas. Épico: vira </tspan><tspan x="736" y="709.29">entregas.</tspan></text>
 <rect x="1140" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
 <text font-size="18" fill="#1a1a1a"><tspan x="1156" y="587.79">Separa fato, suposição e lacuna. </tspan><tspan x="1156" y="612.09">Valida primeiro a suposição mais </tspan><tspan x="1156" y="636.39">arriscada. Cria de 1 a 7 tarefas, </tspan><tspan x="1156" y="660.69">cada uma com cerca de um </tspan><tspan x="1156" y="684.99">commit.</tspan></text>
 <rect x="1560" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
@@ -108,7 +108,7 @@
 <rect x="300" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
 <text font-size="18" fill="#14315E"><tspan x="316" y="1254.24">Ticket em andamento, com </tspan><tspan x="316" y="1278.54">responsável e estimativa.</tspan></text>
 <rect x="720" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
-<text font-size="18" fill="#14315E"><tspan x="736" y="1242.09">Spec no handoff local, no ticket </tspan><tspan x="736" y="1266.39">e, conforme o tipo, em </tspan><tspan x="736" y="1290.69">docs/specs.</tspan></text>
+<text font-size="18" fill="#14315E"><tspan x="736" y="1229.94">Spec no handoff local, no ticket </tspan><tspan x="736" y="1254.24">e, conforme o tipo, em </tspan><tspan x="736" y="1278.54">docs/specs. Uma escolha cara de </tspan><tspan x="736" y="1302.84">reverter ganha um ADR.</tspan></text>
 <rect x="1140" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
 <text font-size="18" fill="#14315E"><tspan x="1156" y="1254.24">Plano no handoff local, com o </tspan><tspan x="1156" y="1278.54">status de cada tarefa.</tspan></text>
 <rect x="1560" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
