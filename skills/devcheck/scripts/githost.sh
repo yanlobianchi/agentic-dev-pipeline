@@ -18,7 +18,7 @@ OWNER="${GIT_HOST_OWNER:-}"
 BB_API="${BITBUCKET_API_BASE:-https://api.bitbucket.org/2.0}"
 
 # the folder as it was called, with links: the agent can open a path in the folder of its skills
-SETUP="setup: read $(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/references/git-host-setup.md, then tell the developer what to set. Never ask for a token."
+SETUP="setup: read $(cd "$(dirname "${BASH_SOURCE[0]}")/.." > /dev/null && pwd)/references/git-host-setup.md, then tell the developer what to set. Never ask for a token."
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -57,7 +57,7 @@ bb() { # bb <method> <path> [json body]
   out=$(curl -K <(printf 'user = "%s:%s"\n' "$BITBUCKET_EMAIL" "$BITBUCKET_API_TOKEN") "${args[@]}" "$BB_API$path")
   status=${out##*$'\n'}; out=${out%$'\n'*}
   if [ "$status" -ge 400 ]; then jq . <<<"$out" >&2 2>/dev/null || echo "$out" >&2
-    [ "$status" != 401 ] && ! grep -qi 'scopes' <<<"$out" || die "Bitbucket API call failed (HTTP $status)"$'\n'"$SETUP"
+    [ "$status" != 401 ] && ! grep -qE 'privilege scopes|no Bitbucket scopes' <<<"$out" || die "Bitbucket API call failed (HTTP $status)"$'\n'"$SETUP"
     die "Bitbucket API call failed (HTTP $status)"
   fi
   printf '%s\n' "$out"

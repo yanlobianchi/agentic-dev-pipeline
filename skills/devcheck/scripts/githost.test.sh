@@ -77,6 +77,7 @@ setup "no owner" 'no owner' 1 GIT_HOST_OWNER= "$find"
 setup "no Bitbucket credential" 'missing Bitbucket credentials' 1 GIT_HOST=bitbucket "$find"
 setup "Bitbucket, wrong token" 'HTTP 401' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"Token is invalid, expired, or not supported for this endpoint."}}\n401' "$find"
 setup "Bitbucket, no scope" 'HTTP 403' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"Your credentials lack one or more required privilege scopes."}}\n403' "$create"
+setup "Bitbucket, a token with no scope" 'HTTP 403' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"API Token provided has no Bitbucket scopes."}}\n403' "$find"
 setup "gh, no login" 'please run' 4 GH_EXIT=4 GH_SAYS='To get started with GitHub CLI, please run:  gh auth login' "$find"
 setup "gh, exit 4 with another text" 'authentication' 4 GH_EXIT=4 GH_SAYS='authentication required' "get-pr --repo app --id 7"
 setup "gh, wrong token" 'HTTP 401' 1 GH_EXIT=1 GH_SAYS='HTTP 401: Bad credentials (https://api.github.com/graphql)' "$find"
@@ -85,6 +86,7 @@ This API operation needs the "read:org" scope. To request it, run:  gh auth refr
 error: your authentication token is missing required scopes [repo]
 GraphQL: Your token has not been granted the required scopes to execute this query.
 GraphQL: Resource not accessible by personal access token (createPullRequest)
+GraphQL: Resource not accessible by integration (createPullRequest)
 refusing to allow an OAuth App to create or update workflow `.github/workflows/ci.yml` without `workflow` scope
 M
 while IFS= read -r m; do other "gh: $m" "$m" 1 GH_EXIT=1 "GH_SAYS=$m" "$create"; done <<'M'
@@ -98,9 +100,12 @@ other "a gh that works and has a notice" 'gh auth refresh' 0 GH_SAYS='notice: gh
 grep -q '^#7' "$T/out" && ok "the notice does not change the list" || bad "list with a notice: $(cat "$T/out")"
 other "Bitbucket, no permission" 'HTTP 403' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"Access denied. You must have write access."}}\n403' "$create"
 other "Bitbucket, not found" 'HTTP 404' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"Repository acme/app not found"}}\n404' "$find"
+other "Bitbucket, a name with the word scopes" 'HTTP 404' 1 "${bb[@]}" BB_SAYS=$'{"error":{"message":"Repository acme/oauth-scopes not found"}}\n404' "$find"
 other "Bitbucket, no network" 'Could not resolve host' 6 "${bb[@]}" BB_EXIT=6 "$find"
 other "unknown host" 'unknown GIT_HOST' 1 GIT_HOST=gitlab "$find"
 other "no --repo" 'needs --repo' 1 find-pr
 other "no command" 'usage:' 2 ''
+out=$(cd "$T/agent/skills" && CDPATH=. GIT_HOST_OWNER= bash devcheck/scripts/githost.sh list-prs --repo app 2>&1 | tail -1)
+[[ $out == "setup: read $SETUP, then "* ]] && ok "the path is absolute with a relative call and CDPATH" || bad "path with CDPATH: $out"
 
 [ "$failures" = 0 ] && echo "ok: githost.sh" || { echo "FAIL ($failures)"; exit 1; }
