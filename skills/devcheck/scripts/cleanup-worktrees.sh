@@ -46,4 +46,5 @@ for repo in "$@"; do
   done < <(git -C "$repo" worktree list --porcelain)  # each block ends with an empty line
   [ "$found" = 1 ] || echo "no worktree of $TICKET in $main"
 done
+[ "$rc" = 0 ] || echo "to do: put each kept line, with its reason, in the summary to the developer. Then the cleanup is done."
 exit "$rc"

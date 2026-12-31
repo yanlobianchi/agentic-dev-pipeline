@@ -47,10 +47,8 @@ merge.
 3. Read the ticket's branches and check that **every one** has an open pull
    request:
    `bash <skills>/devcheck/scripts/githost.sh find-pr --repo <repo> --branch <ticket branch>`
-   — never assume a PR exists without checking. The script says that a
-   credential, an owner, a login or a token scope is missing → read
-   `<skills>/devcheck/references/git-host-setup.md` and tell the person what to set.
-   Any other error: do not open that file.
+   — never assume a PR exists without checking. With no command,
+   the script prints the commands and their options.
 4. Update each branch against the PR origin and destination.
    - **A conflict that breaks business logic** → do not resolve it alone: add
      a report on the ticket and send the status back to **Ready for Dev**.
@@ -210,12 +208,3 @@ or the report says why it does not.
   lesson goes in the report.
 - In both cases, last, remove the ticket worktrees:
   `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
-  Done when the script exits 0, or each `kept` line is in the summary to the
-  developer, with its reason.
-
-## References
-
-- Commit convention and the release-footer commit: `git-conventions`.
-- The review rule: `review-rubric`.
-- PR access: `<skills>/devcheck/scripts/githost.sh`; with no command, it prints
-  the commands and their options.
