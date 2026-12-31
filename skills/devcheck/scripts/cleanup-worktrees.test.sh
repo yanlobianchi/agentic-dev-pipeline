@@ -49,10 +49,14 @@ g rev-parse -q --verify feature/PROJ-1 >/dev/null || fail "deleted the branch"
 for m in "kept $T/dirty" "kept $T/no-push" "kept $T/handoff" "removed $T/clean-PROJ-1"; do
   grep -qF "$m" <<<"$OUT" || fail "output without '$m'"
 done
+TODO='to do: put each kept line, with its reason, in the summary to the developer. Then the cleanup is done.'
+[ "$(tail -1 <<<"$OUT")" = "$TODO" ] || fail "the last line does not say what to do with each kept line"
+[ "$(grep -c '^kept .* — ..*' <<<"$OUT")" = "$(grep -c '^kept ' <<<"$OUT")" ] || fail "a kept line has no reason"
 
 rm "$T/handoff/.handoff.local.md"; git -C "$T/dirty" checkout -q README
 git -C "$T/no-push" push -q origin feature/PROJ-1-local
 OUT="$(bash "$SCRIPT" PROJ-1 "$R")" || fail "exit != 0 with everything resolved"
+grep -q "to do:" <<<"$OUT" && fail "there is something to do, and nothing was kept"
 exists dirty || exists no-push || exists handoff && fail "a resolved worktree was left"
 exists neighbor || fail "the second run took PROJ-10"
 
