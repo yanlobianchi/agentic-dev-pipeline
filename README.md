@@ -1,5 +1,7 @@
 # agentic-dev-pipeline
 
+[![tests](https://github.com/yanlobianchi/agentic-dev-pipeline/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/yanlobianchi/agentic-dev-pipeline/actions/workflows/tests.yml?query=branch%3Amain)
+
 English | [Português](README.pt-BR.md)
 
 A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code),
