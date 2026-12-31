@@ -115,7 +115,7 @@ else
   timeout "$LIMIT" claude -p "$prompt" --output-format stream-json --verbose --include-hook-events --permission-mode bypassPermissions \
     --strict-mcp-config --no-session-persistence --model "$model" < /dev/null > /lab/session.jsonl 2> /lab/session.err
 fi
-echo "rc=$?" >> /lab/exit; date +%s > /lab/end; env | grep ALETHE > /lab/alethe
+echo "rc=$?" >> /lab/exit; date +%s > /lab/end; cp -r ~/.local/share/opencode/log /lab/log 2> /dev/null; env | grep ALETHE > /lab/alethe
 
 # ---- The state after the session, for grade.py
 git -C /work/origin.git for-each-ref --format='%(refname) %(objectname)' > /lab/refs.after
