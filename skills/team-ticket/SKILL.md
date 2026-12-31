@@ -26,15 +26,15 @@ closing) apply to you; this skill only says what changes with a team.
 - `## Plan` in the main repository's `.handoff.local.md`, with tasks in more than one repository. No plan → `plan-ticket`.
 - The session runs agents in parallel and meets the "Session requirement" in the descriptions of the role agents, when it has them (check it with a command). Not met → tell the developer what the requirement asks for.
 - The absolute path of each repository (`ls` each one). Not found → ask the developer.
-- The rules of the agents open by path: `ls <skills>/team-ticket/teammate.md <skills>/team-ticket/roles/*.md` (the skill folder can be a link, which `find` does not follow). The agents read them, not you.
+- The rules of the agents open by path: `ls <skills>/team-ticket/{teammate.md,roles/*}` (the skill folder can be a link, which `find` does not follow). The agents read them, not you.
 - The `implement-ticket` preparation done by you in each repository: branch, baseline recorded.
 
 ## 2. Write the briefs, before any agent starts
 One file per repository, in a temporary folder outside the repositories. A brief has the acceptance criteria, the contract and the limits of the spec (for a bug: the root cause, the fix and the regression test), and the tasks of that repository; the rest of the spec and of the plan stays with you. Run this for each one, with its task numbers:
 
 ```bash
-{ awk '/^## /{p=/^## (Acceptance criteria|Design|Root cause|Fix|Regression test|Limits)/} p' <spec>
-  awk '/^##/{p=/^#### T(2|4) /} p' <plan>; } > <temp>/<SLUG>-<repository>.md
+{ awk '/^# Spec/{k=/ <KEY>( |$)/} /^## /{n+=p=k&&/## (Acceptance|Design|Root|Fix|Regression|Limits)/} p; END{exit !n}' <spec> &&
+awk -v t='T2 T4' '/^## /{k=/ <KEY>$/} /^##/{n+=p=k&&index(t" ",$2" ")} p; END{exit n!=split(t,a)}' <plan>; } > <temp>/<SLUG>-<repository>.md || echo INCOMPLETE
 ```
 
 Then delete from it what concerns only the other repositories. A contract shared by two repositories stays, with the same text, in both briefs.
