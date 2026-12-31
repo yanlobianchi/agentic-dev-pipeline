@@ -1,22 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2588" height="914" viewBox="0 0 2588 914" xml:lang="en" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
-<title id="title">One neutral core for three agents</title>
+<title id="title">One neutral core for four agents</title>
 <defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker></defs>
 <rect width="2588" height="914" fill="#ffffff"/>
-<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">One neutral core for three agents</tspan></text>
+<text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">One neutral core for four agents</tspan></text>
 <text font-size="33" fill="#595959"><tspan x="64" y="196">A change of agent, tracker or git host does not change the skills. Only with Jira: automatic QA and screenshots in the report.</tspan></text>
 <g transform="translate(64 240)">
 <rect x="40" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="190" y="285.1">Repository: skills, </tspan><tspan x="190" y="312.1">AGENTS.md and </tspan><tspan x="190" y="339.1">adapters/claude</tspan></text>
 <rect x="452" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="602" y="298.6">install.sh --target, with </tspan><tspan x="602" y="325.6">--rules for the rules</tspan></text>
-<rect x="864" y="130" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
-<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="182.1">Claude Code</tspan></text>
-<rect x="864" y="260" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
-<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="312.1">Codex CLI</tspan></text>
-<rect x="864" y="390" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
-<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="442.1">Copilot CLI</tspan></text>
+<rect x="864" y="95" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="147.1">Claude Code</tspan></text>
+<rect x="864" y="205" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="257.1">Codex CLI</tspan></text>
+<rect x="864" y="315" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="367.1">Copilot CLI</tspan></text>
+<rect x="864" y="425" width="300" height="90" fill="#B8ACFB" stroke="#7D6DD4" stroke-width="2"/>
+<text font-size="20" fill="#231266" text-anchor="middle"><tspan x="1014" y="477.1">OpenCode</tspan></text>
 <rect x="1276" y="245" width="300" height="120" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
-<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1426" y="298.6">The same stations in the </tspan><tspan x="1426" y="325.6">three agents</tspan></text>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="1426" y="298.6">The same stations in the </tspan><tspan x="1426" y="325.6">four agents</tspan></text>
 <rect x="1276" y="470" width="300" height="100" fill="#ffffff" stroke="#757575" stroke-width="2"/>
 <text font-size="18" fill="#1a1a1a" text-anchor="middle"><tspan x="1426" y="514.24">Settings: pipeline.env and </tspan><tspan x="1426" y="538.54">the team profile</tspan></text>
 <rect x="1688" y="95" width="300" height="90" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
@@ -36,12 +38,14 @@
 <rect x="2100" y="480" width="300" height="90" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
 <text font-size="20" fill="#14315E" text-anchor="middle"><tspan x="2250" y="532.1">QA cluster (Kubernetes)</tspan></text>
 <path d="M340 305L436 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M752 305L808 305L808 175L848 175" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M752 305L848 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M752 305L808 305L808 435L848 435" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M1164 175L1220 175L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M1164 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
-<path d="M1164 435L1220 435L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 140L848 140" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 250L848 250" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 360L848 360" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M752 305L808 305L808 470L848 470" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 140L1220 140L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 250L1220 250L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 360L1220 360L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M1164 470L1220 470L1220 305L1260 305" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M1426 470L1426 381" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M1576 305L1632 305L1632 140L1672 140" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M1576 305L1632 305L1632 360L1672 360" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>

@@ -8,7 +8,7 @@ ok() { echo "ok - $1"; }
 bad() { echo "FAIL - $1"; failures=$((failures + 1)); }
 clean() {
   rm -rf "${T:?}/core"; mkdir -p "$T/core/skills/x"
-  printf '%s\n' 'Read the ticket and the `CLAUDE.md`, `.claudeignore` and `.claude/skills/` of the project.' \
+  printf '%s\n' 'Read the ticket and the `CLAUDE.md`, `.claudeignore`, `.claude/skills/` and `.opencode/skills/` of the project.' \
     | tee "$T/core/skills/x/SKILL.md" "$T/core/AGENTS.md" "$T/core/CLAUDE.md" > "$T/core/pipeline.env.example"
 }
 
@@ -58,6 +58,12 @@ Register a SessionStart hook
 Only in Claude Code
 Only in Codex
 Only in Copilot
+Only in OpenCode
+Set OPENCODE_CONFIG_DIR
+Look in ~/.config/opencode/skills
+Run opencode run "hi"
+Edit opencode.json
+Allow it in external_directory
 S
 
 for p in AGENTS.md CLAUDE.md pipeline.env.example; do

@@ -5,7 +5,7 @@
 [English](README.md) | Português
 
 Uma esteira de desenvolvimento, do ticket à release, para o [Claude Code](https://claude.com/claude-code),
-com instalação também para o Codex CLI e o GitHub Copilot CLI. Agentes fazem o trabalho de
+com instalação também para o Codex CLI, o GitHub Copilot CLI e o OpenCode. Agentes fazem o trabalho de
 cada estação, da spec ao merge, e param onde uma pessoa precisa decidir.
 
 ## Um ticket real, do início ao fim
@@ -63,6 +63,8 @@ que os scripts leem continuam em inglês.
   cenários não rodaram de novo com o texto final. No Codex, com o único modelo testado, o agente
   comparou as opções e não registrou a decisão. Ninguém testou o Copilot
   ([devcheck, "Medium", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
+- No OpenCode, dois modelos gratuitos rodaram só `dev-ticket` e `spec-ticket`, com um ticket inventado. A
+  proteção contra hosts de produção [não existe lá](docs/configuration.md#production-host-guard).
 - Nenhum ticket deste repositório mostra a estação de QA ou o Jira: [o QA está desligado](.pipeline-profile.md),
   e os tickets são [issues do GitHub](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
 - Uma única conta do GitHub publicou todos os registros do #15. A IA gerou toda a mudança
@@ -91,7 +93,7 @@ Mais em [docs/design.md](docs/design.md) (em inglês).
 
 ## Início rápido
 
-Requisitos: Claude Code, Codex CLI ou Copilot CLI; `bash`, `git`, `jq`, `curl`; Python 3 com SQLite FTS5
+Requisitos: Claude Code, Codex CLI, Copilot CLI ou OpenCode; `bash`, `git`, `jq`, `curl`; Python 3 com SQLite FTS5
 para a busca de decisões (sem ele, `git grep`); `gh` para o GitHub,
 `kubectl`, `psql` e `playwright-cli`
 para o QA. Plugins recomendados: `superpowers`, `ponytail`; opcional:
@@ -103,6 +105,7 @@ cd agentic-dev-pipeline
 ./install.sh --rules                    # Claude Code (padrão)
 ./install.sh --target codex --rules     # Codex CLI
 ./install.sh --target copilot --rules   # Copilot CLI
+./install.sh --target opencode --rules  # OpenCode, com o modelo que você escolher
 ```
 
 Depois, preencha `~/.config/agentic-dev-pipeline/pipeline.env` (site do Jira,

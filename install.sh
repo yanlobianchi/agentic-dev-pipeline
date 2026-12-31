@@ -3,19 +3,21 @@
 # adapters/claude/agents/), and creates ~/.config/agentic-dev-pipeline/pipeline.env from the example when missing.
 # Idempotent and non-interactive (safe to run from a daily job). Links, so a `git pull` here updates the install; run it again
 # when a pull adds or moves a skill or an agent.
-# Usage: ./install.sh [--target claude|codex|copilot] [--rules] [--dry-run] [--uninstall]
+# Usage: ./install.sh [--target claude|codex|copilot|opencode] [--rules] [--dry-run] [--uninstall]
 #   --target     the provider, one for each run (default claude); the other options act only on it
 #   --rules      claude: import CLAUDE.md into ~/.claude/CLAUDE.md (one marked line, added once)
-#                codex, copilot: copy AGENTS.md into a marked block of ~/.codex/AGENTS.md or ~/.copilot/copilot-instructions.md.
+#                codex, copilot, opencode: copy AGENTS.md into a marked block of ~/.codex/AGENTS.md,
+#                ~/.copilot/copilot-instructions.md or ~/.config/opencode/AGENTS.md.
 #                The block is a copy: run this again after each `git pull`
 #   --dry-run    print what would change, change nothing
 #   --uninstall  remove the links and the import line or block (keeps pipeline.env)
 # CLAUDE_HOME (default ~/.claude), CODEX_HOME (~/.codex), COPILOT_HOME (~/.copilot) and PIPELINE_CONFIG_DIR
 # (default ~/.config/agentic-dev-pipeline) override the targets. Codex reads skills from ~/.agents/skills only.
+# OpenCode: OPENCODE_CONFIG_DIR, or opencode/ in XDG_CONFIG_HOME (default ~/.config).
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 CFG_DIR="${PIPELINE_CONFIG_DIR:-$HOME/.config/agentic-dev-pipeline}"
-usage() { echo "usage: install.sh [--target claude|codex|copilot] [--rules] [--dry-run] [--uninstall]" >&2; exit 2; }
+usage() { echo "usage: install.sh [--target claude|codex|copilot|opencode] [--rules] [--dry-run] [--uninstall]" >&2; exit 2; }
 target='' rules=0 dry=0 uninstall=0
 while [ $# -gt 0 ]; do
   case $1 in
@@ -32,6 +34,7 @@ case ${target:=claude} in
   claude) CLAUDE_HOME="${CLAUDE_HOME:-$HOME/.claude}"; DIRS=("$CLAUDE_HOME/skills" "$CLAUDE_HOME/agents"); RULES_FILE="$CLAUDE_HOME/CLAUDE.md" ;;
   codex) CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"; DIRS=("$HOME/.agents/skills"); RULES_FILE="$CODEX_HOME/AGENTS.md" ;;
   copilot) COPILOT_HOME="${COPILOT_HOME:-$HOME/.copilot}"; DIRS=("$COPILOT_HOME/skills"); RULES_FILE="$COPILOT_HOME/copilot-instructions.md" ;;
+  opencode) OC_DIR="${OPENCODE_CONFIG_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/opencode}"; DIRS=("$OC_DIR/skills"); RULES_FILE="$OC_DIR/AGENTS.md" ;;
   *) usage ;;
 esac
 IMPORT="@$REPO/CLAUDE.md"
@@ -110,7 +113,22 @@ if [ ! -f "$CFG_DIR/pipeline.env" ]; then
   echo "config $CFG_DIR/pipeline.env (from the example: fill it in)"
 fi
 
+# OpenCode reads ~/.claude/CLAUDE.md only while its own AGENTS.md does not exist: true when our block creates that file (it is
+# the start of the file), CLAUDE.md has more than our import, and the "instructions" list does not have it.
+# OC_CONFIG: the file with the list that counts, because the list of opencode.jsonc replaces the one of opencode.json.
+# shortcut: a text search, so a commented line counts too. Parse the JSON if the warning is ever wrong for someone.
+hides_claude_md() {
+  OC_CONFIG=$OC_DIR/opencode.jsonc
+  if ! grep -qsF '"instructions"' "$OC_CONFIG" && grep -qsF '"instructions"' "$OC_DIR/opencode.json"; then OC_CONFIG=$OC_DIR/opencode.json; fi
+  { [ ! -e "$RULES_FILE" ] || [ "$(head -c ${#BEGIN} "$RULES_FILE" 2> /dev/null | tr '\0' '?')" = "$BEGIN" ]; } &&
+    [ -n "$(grep -avxF "$IMPORT" "$HOME/.claude/CLAUDE.md" 2> /dev/null | tr -d '[:space:]\0')" ] &&
+    ! grep -qsF '.claude/CLAUDE.md' "$OC_CONFIG"
+}
+
 if [ "$rules" = 1 ]; then
+  if [ "$target" = opencode ] && hides_claude_md; then
+    echo "warn   $RULES_FILE takes the place of ~/.claude/CLAUDE.md in OpenCode. To keep your rules, add \"~/.claude/CLAUDE.md\" to the \"instructions\" list of $OC_CONFIG (create the list if it is missing)"
+  fi
   if [ "$target" != claude ]; then rules_block add
   elif [ -f "$RULES_FILE" ] && grep -qxF "$IMPORT" "$RULES_FILE"; then :
   elif [ "$dry" = 1 ]; then echo "[dry-run] import CLAUDE.md into $RULES_FILE"
@@ -147,5 +165,9 @@ MSG
     It covers browsers run from the shell. The name of the Playwright MCP tools in Copilot is not confirmed: test it before you trust it.
     {"version": 1, "hooks": {"PreToolUse": [{"type": "command", "matcher": "Bash|mcp__playwright__.*",
       "command": "$hook"}]}}
+MSG
+  opencode) cat <<MSG ;;
+  - Rules: the block of --rules is a copy. Run this again after each git pull.
+  - The production host guard for browser QA is not available: OpenCode has no command hooks.
 MSG
 esac

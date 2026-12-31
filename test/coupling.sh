@@ -7,11 +7,11 @@ CORE=(skills AGENTS.md CLAUDE.md pipeline.env.example)
 PATTERNS=(
   '`(Skill|Agent|Explore|Monitor|Read|Write|Edit|Bash|Glob|Grep)`'
   'AskUserQuestion|TodoWrite|Task(Create|Update)|SendMessage|Web(Fetch|Search)|ExitPlanMode|subagent_type|mcp__claude'
-  'CLAUDE_[A-Z]'
-  '(^|[^[:alnum:]_./-])claude -|DRY_RUN=1 claude|--add-dir'
-  '(~|HOME\}?"?)/\.(claude|codex|copilot)'
+  '(CLAUDE|OPENCODE)_[A-Z]'
+  '(^|[^[:alnum:]_./-])(claude -|opencode )|DRY_RUN=1 claude|--add-dir'
+  '(~|HOME\}?"?)/\.(claude|codex|copilot)|\.config/opencode|opencode\.json|external_directory'
   '(Pre|Post)ToolUse|SessionStart'
-  'Claude|Codex|Copilot'
+  'Claude|Codex|Copilot|OpenCode'
 )
 [ ${#PATTERNS[@]} -gt 0 ] || { echo "     the pattern list is empty in test/coupling.sh"; exit 1; }
 for p in "${CORE[@]}"; do
