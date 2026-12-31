@@ -35,7 +35,7 @@ The ticket changes status as it goes through the stations:
 
 Each script answers one question with a fixed set of outputs:
 
-[![Eight questions, the script that answers each one and its output: preflight.sh, gate.sh, deployed-version.sh, check-devreport-qa.sh, scan-credentials.sh, profile.sh, lessons.sh and publish-report.sh.](images/scripts.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551943)
+[![Nine questions, the script that answers each one and its output: preflight.sh, gate.sh, deployed-version.sh, check-devreport-qa.sh, scan-credentials.sh, profile.sh, lessons.sh, publish-report.sh and memory.py.](images/scripts.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551943)
 
 | Script | Output |
 |---|---|

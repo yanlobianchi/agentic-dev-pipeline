@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="1838" viewBox="0 0 1420 1838" xml:lang="pt-BR" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="2024" viewBox="0 0 1420 2024" xml:lang="pt-BR" role="img" aria-labelledby="title" font-family="Noto Sans, Arial, sans-serif">
 <title id="title">Scripts decidem, sem LLM</title>
 <defs><marker id="a1a1a1a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="14" refX="0" refY="7" orient="auto"><path d="M0 0L16 7L0 14Z" fill="#1a1a1a"/></marker></defs>
-<rect width="1420" height="1838" fill="#ffffff"/>
+<rect width="1420" height="2024" fill="#ffffff"/>
 <text font-size="67" fill="#1a1a1a" font-weight="bold"><tspan x="64" y="130">Scripts decidem, sem LLM</tspan></text>
 <text font-size="33" fill="#595959"><tspan x="64" y="196">A mesma entrada dá sempre a mesma resposta.</tspan></text>
 <g transform="translate(64 240)">
@@ -21,6 +21,8 @@
 <text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="250" y="1224.6">A lição pode entrar no histórico do </tspan><tspan x="250" y="1251.6">git?</tspan></text>
 <rect x="40" y="1342" width="420" height="150" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
 <text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="250" y="1410.6">Como publicar o relatório de QA e </tspan><tspan x="250" y="1437.6">mover o ticket no Jira?</tspan></text>
+<rect x="40" y="1528" width="420" height="150" fill="#9CE6FF" stroke="#4FB1D3" stroke-width="2"/>
+<text font-size="20" fill="#1C4657" text-anchor="middle"><tspan x="250" y="1596.6">O projeto já decidiu isso ou aprendeu </tspan><tspan x="250" y="1623.6">uma lição sobre o assunto?</tspan></text>
 <rect x="510" y="40" width="320" height="150" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="670" y="122.1">preflight.sh</tspan></text>
 <rect x="510" y="226" width="320" height="150" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
@@ -37,6 +39,8 @@
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="670" y="1238.1">lessons.sh</tspan></text>
 <rect x="510" y="1342" width="320" height="150" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
 <text font-size="20" fill="#574900" text-anchor="middle"><tspan x="670" y="1424.1">publish-report.sh</tspan></text>
+<rect x="510" y="1528" width="320" height="150" fill="#FFE86D" stroke="#CBB333" stroke-width="2"/>
+<text font-size="20" fill="#574900" text-anchor="middle"><tspan x="670" y="1610.1">memory.py</tspan></text>
 <rect x="880" y="40" width="372" height="150" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
 <text font-size="20" fill="#273920" text-anchor="middle"><tspan x="1066" y="122.1">OK, MISSING ou SKIP por item</tspan></text>
 <rect x="880" y="226" width="372" height="150" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
@@ -53,6 +57,8 @@
 <text font-size="20" fill="#273920" text-anchor="middle"><tspan x="1066" y="1224.6">Aceita e grava em docs/lessons, </tspan><tspan x="1066" y="1251.6">ou recusa</tspan></text>
 <rect x="880" y="1342" width="372" height="150" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
 <text font-size="20" fill="#273920" text-anchor="middle"><tspan x="1066" y="1410.6">Comentário, capturas de tela e </tspan><tspan x="1066" y="1437.6">novo status</tspan></text>
+<rect x="880" y="1528" width="372" height="150" fill="#BDD1B9" stroke="#879983" stroke-width="2"/>
+<text font-size="20" fill="#273920" text-anchor="middle"><tspan x="1066" y="1596.6">Os 3 documentos mais próximos, </tspan><tspan x="1066" y="1623.6">com um trecho</tspan></text>
 <path d="M460 115L494 115" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M460 301L494 301" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M460 487L494 487" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
@@ -61,6 +67,7 @@
 <path d="M460 1045L494 1045" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M460 1231L494 1231" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M460 1417L494 1417" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M460 1603L494 1603" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M830 115L864 115" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M830 301L864 301" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M830 487L864 487" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
@@ -69,5 +76,6 @@
 <path d="M830 1045L864 1045" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M830 1231L864 1231" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 <path d="M830 1417L864 1417" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
+<path d="M830 1603L864 1603" fill="none" stroke="#1a1a1a" stroke-width="2" marker-end="url(#a1a1a1a)"/>
 </g>
 </svg>

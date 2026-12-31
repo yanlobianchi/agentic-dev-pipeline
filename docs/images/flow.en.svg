@@ -54,7 +54,7 @@
 <rect x="300" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
 <text font-size="18" fill="#1a1a1a"><tspan x="316" y="587.79">Reads the status, the comments </tspan><tspan x="316" y="612.09">and the local handoff, takes the </tspan><tspan x="316" y="636.39">ticket and calls the right station. </tspan><tspan x="316" y="660.69">Then it reads the state again and </tspan><tspan x="316" y="684.99">goes on until a stop.</tspan></text>
 <rect x="720" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
-<text font-size="18" fill="#1a1a1a"><tspan x="736" y="587.79">Bug: root cause with evidence. </tspan><tspan x="736" y="612.09">Improvement: questions only </tspan><tspan x="736" y="636.39">about the gaps. Complex case: 2 </tspan><tspan x="736" y="660.69">or 3 options compared. Epic: </tspan><tspan x="736" y="684.99">becomes deliverables.</tspan></text>
+<text font-size="18" fill="#1a1a1a"><tspan x="736" y="563.49">First searches the earlier </tspan><tspan x="736" y="587.79">decisions and lessons. Bug: root </tspan><tspan x="736" y="612.09">cause with evidence. </tspan><tspan x="736" y="636.39">Improvement: questions only </tspan><tspan x="736" y="660.69">about the gaps. Complex case: 2 </tspan><tspan x="736" y="684.99">or 3 options compared. Epic: </tspan><tspan x="736" y="709.29">becomes deliverables.</tspan></text>
 <rect x="1140" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
 <text font-size="18" fill="#1a1a1a"><tspan x="1156" y="599.94">Separates fact, assumption and </tspan><tspan x="1156" y="624.24">gap. Validates the riskiest </tspan><tspan x="1156" y="648.54">assumption first. Creates 1 to 7 </tspan><tspan x="1156" y="672.84">tasks of about one commit each.</tspan></text>
 <rect x="1560" y="500" width="340" height="260" fill="#ffffff" stroke="#757575" stroke-width="2"/>
@@ -108,7 +108,7 @@
 <rect x="300" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
 <text font-size="18" fill="#14315E"><tspan x="316" y="1254.24">Ticket in progress, with an </tspan><tspan x="316" y="1278.54">assignee and an estimate.</tspan></text>
 <rect x="720" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
-<text font-size="18" fill="#14315E"><tspan x="736" y="1242.09">Spec in the local handoff, on the </tspan><tspan x="736" y="1266.39">ticket and, for some types, in </tspan><tspan x="736" y="1290.69">docs/specs.</tspan></text>
+<text font-size="18" fill="#14315E"><tspan x="736" y="1217.79">Spec in the local handoff, on the </tspan><tspan x="736" y="1242.09">ticket and, for some types, in </tspan><tspan x="736" y="1266.39">docs/specs. A choice that is </tspan><tspan x="736" y="1290.69">expensive to reverse gets an </tspan><tspan x="736" y="1314.99">ADR.</tspan></text>
 <rect x="1140" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>
 <text font-size="18" fill="#14315E"><tspan x="1156" y="1254.24">Plan in the local handoff, with the </tspan><tspan x="1156" y="1278.54">status of each task.</tspan></text>
 <rect x="1560" y="1180" width="340" height="160" fill="#A0C4FB" stroke="#6A8BBF" stroke-width="2"/>

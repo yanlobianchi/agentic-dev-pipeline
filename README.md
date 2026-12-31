@@ -58,7 +58,7 @@ station has a gate, an evidence rule and an exit criterion, so the agent
 builds what the ticket asks for, proves it, and stops where a person has to
 decide.
 
-[![Ticket flow in seven stations: spec-ticket, plan-ticket, implement-ticket or team-ticket, self-review, devcheck, qa-ticket and ship-ticket, with dev-ticket as the entry and retro-ticket on request. For each station: what it does, when the ticket goes on, what a person decides and the output. A blocker, a critical finding or a QA rejection takes the ticket back to the plan.](docs/images/flow.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551940)
+[![Ticket flow in seven stations: spec-ticket, plan-ticket, implement-ticket or team-ticket, self-review, devcheck, qa-ticket and ship-ticket, with dev-ticket as the entry and retro-ticket on request. For each station: what it does, when the ticket goes on, what a person decides and the output. The spec starts with a search of the earlier decisions and lessons, and a choice that is expensive to reverse gets an ADR. A blocker, a critical finding or a QA rejection takes the ticket back to the plan.](docs/images/flow.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551940)
 
 Click the diagram to open it in Miro, or see the [full-size SVG](docs/images/flow.en.svg).
 
