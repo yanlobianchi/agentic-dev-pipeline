@@ -33,8 +33,8 @@ closing) apply to you; this skill only says what changes with a team.
 One file per repository, in a temporary folder outside the repositories. A brief has the acceptance criteria, the contract and the limits of the spec (for a bug: the root cause, the fix and the regression test), and the tasks of that repository; the rest of the spec and of the plan stays with you. Run this for each one, with its task numbers:
 
 ```bash
-{ awk '/^# Spec/{k=/ <KEY> /} /^## /{p=k&&/## (Acceptance|Design|Root|Fix|Regression|Limits)/} p' <spec>
-awk '/^## /{k=/ <KEY>$/} /^##/{p=k&&/# T(2|4) /} p' <plan>; } > <temp>/<SLUG>-<repository>.md
+{ awk '/^# Spec/{k=/ <KEY>( |$)/} /^## /{n+=p=k&&/## (Acceptance|Design|Root|Fix|Regression|Limits)/} p; END{exit !n}' <spec> &&
+awk -v t='T2 T4' '/^## /{k=/ <KEY>$/} /^##/{n+=p=k&&index(t" ",$2" ")} p; END{exit n!=split(t,a)}' <plan>; } > <temp>/<SLUG>-<repository>.md || echo INCOMPLETE
 ```
 
 Then delete from it what concerns only the other repositories. A contract shared by two repositories stays, with the same text, in both briefs.
