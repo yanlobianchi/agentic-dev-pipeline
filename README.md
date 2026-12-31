@@ -22,9 +22,10 @@ this repository.
 3. **Plan.** The plan is a working file, so it is not public.
    [The skill](skills/plan-ticket/SKILL.md) says what a plan must have.
 4. **Implementation.** [The commits](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33/commits) have the change and its test.
-   In the first runs, Codex did not open the new instructions, so
+   In the first runs that needed the new instructions, Codex did not open them
+   ([decision log](docs/specs/15.md#decision-log)), so
    [a commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/a729577) put the pointer to them in an earlier place.
-5. **Self-review.** A separate reviewer checked the work against the spec
+5. **Self-review.** A [separate agent](skills/self-review/SKILL.md) checked the work against the spec
    ([DevReport](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)). From a subfolder, the new search
    found nothing and gave no error. [A commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/e8fc6f1) corrected it.
 6. **Devcheck.** [The review](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838) asked for more runs, and one failed:
@@ -40,12 +41,14 @@ In another ticket, #16, the owner did not accept the first proposal and chose a 
 
 **Not proven yet:**
 
-- In #15, the tests with agents are few, and they prove the new rule only in Claude. In Codex, the
-  agent compared the options and did not record the decision. Nobody tested Copilot
+- In #15, the tests with agents are few, and they prove the new rule only in Claude. Two of the four
+  scenarios did not run again with the final text. In Codex, with the one model tested, the agent
+  compared the options and did not record the decision. Nobody tested Copilot
   ([devcheck, "Medium"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
 - No ticket of this repository shows the QA station or Jira: [QA is off](.pipeline-profile.md),
   and the tickets are [GitHub issues](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
-- One GitHub account published all the records of #15, and
+- One GitHub account published all the records of #15. AI generated all of the change
+  ([DevReport, "Risk"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)), and
   [the pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) has no approval from a second account.
 
 ## How it works

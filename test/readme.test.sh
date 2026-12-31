@@ -18,6 +18,8 @@ for f in README docs/reference; do
   fi
   for page in "$f.md" "$f.pt-BR.md"; do
     [ -s "$page" ] || { echo "FAIL $page does not exist"; fails=1; continue; }
+    case $page in *.pt-BR.md) other=en;; *) other=pt-BR;; esac
+    grep -qF ".$other.svg" "$page" && { echo "FAIL $page: an image of the other language"; fails=1; }
     while IFS= read -r t; do
       case $t in http*) continue;; '#'*) p=$page;; *) p=$(dirname "$page")/${t%%#*};; esac
       [ -e "$p" ] || { echo "FAIL $page: no such path: $t"; fails=1; }

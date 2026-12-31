@@ -22,9 +22,10 @@ Os registros da lista abaixo estão em inglês.
 3. **Plano.** O plano é um arquivo de trabalho, por isso não é público.
    [A skill](skills/plan-ticket/SKILL.md) diz o que um plano precisa ter.
 4. **Implementação.** [Os commits](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33/commits) têm a mudança e o teste dela.
-   Nas primeiras rodadas, o Codex não abriu as instruções novas. Por isso,
+   Nas primeiras rodadas que precisavam das instruções novas, o Codex não as abriu
+   ([registro das decisões](docs/specs/15.md#decision-log)). Por isso,
    [um commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/a729577) pôs a indicação delas em um ponto anterior.
-5. **Self-review.** Um revisor separado conferiu o trabalho com a spec
+5. **Self-review.** Um [agente separado](skills/self-review/SKILL.md) conferiu o trabalho com a spec
    ([DevReport](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)). Em uma subpasta, a busca nova
    não achava nada e não dava erro. [Um commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/e8fc6f1) corrigiu a busca.
 6. **Devcheck.** [A revisão](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838) pediu mais rodadas, e uma falhou:
@@ -40,12 +41,14 @@ Em outro ticket, o #16, o dono não aceitou a primeira proposta e escolheu outra
 
 **Ainda sem prova:**
 
-- No #15, os testes com agentes são poucos e provam a regra nova só no Claude. No Codex, o
-  agente comparou as opções e não registrou a decisão. Ninguém testou o Copilot
+- No #15, os testes com agentes são poucos e provam a regra nova só no Claude. Dois dos quatro
+  cenários não rodaram de novo com o texto final. No Codex, com o único modelo testado, o agente
+  comparou as opções e não registrou a decisão. Ninguém testou o Copilot
   ([devcheck, "Medium", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
 - Nenhum ticket deste repositório mostra a estação de QA ou o Jira: [o QA está desligado](.pipeline-profile.md),
   e os tickets são [issues do GitHub](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
-- Uma única conta do GitHub publicou todos os registros do #15, e
+- Uma única conta do GitHub publicou todos os registros do #15. A IA gerou toda a mudança
+  ([DevReport, "Risk", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)), e
   [o pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) não tem aprovação de uma segunda conta.
 
 ## Como funciona
