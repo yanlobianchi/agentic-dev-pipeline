@@ -32,9 +32,19 @@ ticket type, with a "Done when" that holds an executable command.
    where it is when you cannot find it); read the project `CLAUDE.md`
    and `AGENTS.md`, whichever exist, and the profile's `## Domain rules`
    (`git-conventions`, "Profile").
-3. Affected code: a code graph (for example the `codebase-memory` MCP) or
+3. **Run the search of decisions and lessons**, in each repository and in every
+   ticket. The words: the main ones of the request, only letters and digits, in
+   the language of the documents (two languages: in both).
+   ```bash
+   git fetch -q origin
+   python3 <skills>/spec-ticket/scripts/memory.py origin/<base-branch> <word> <word>
+   ```
+   The fetch fails → search anyway. Exit 1: no result. Any other error of the search → `git grep --full-name -ilE '<word>|<word>' origin/<base-branch> -- :/docs`.
+   A result is not an answer: open the document before you cite it. The spec
+   follows what it finds, or says why not, with the path.
+4. Affected code: a code graph (for example the `codebase-memory` MCP) or
    search — who calls it, what changes.
-4. **A well-written ticket** (clear requirements and acceptance criteria in
+5. **A well-written ticket** (clear requirements and acceptance criteria in
    the description, common when the ticket was written with an agent): do not
    ask again what is already answered; Step 2 covers only the gaps.
 

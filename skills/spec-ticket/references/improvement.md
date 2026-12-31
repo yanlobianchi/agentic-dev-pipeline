@@ -1,8 +1,12 @@
 # Spec template: improvement or task
 
+`Earlier decisions` comes from the output of the search in Step 1 (`memory.py`).
+Not run yet → run it now, before you write. Never write `none` with no search.
+
 ```markdown
 # Spec — <KEY> — <title>
 Type: Improvement · Ticket: <link> · Updated on: YYYY-MM-DD
+Earlier decisions: <paths from `memory.py` that you opened and that decide something about this ticket | none>
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
 ## Out of scope

@@ -161,8 +161,17 @@ change the winner, and a sum looks measured when it is not.
 The ADR is in the repository, with the date in the name: two parallel branches
 never take the same number, and the name keeps its meaning after a change of
 tracker. `docs/adr/context.md` has the cost, the team and the business of the
-project, so the developer answers one time. One `git grep` finds the decisions
-that exist. There is no index to maintain.
+project, so the developer answers one time.
+
+Before a spec proposes, `spec-ticket` runs `memory.py`: a BM25 search in the
+specs, the lessons, the ADRs and `docs/design.md` of the base branch. It prints
+3 paths with an extract, so the agent opens one document and not all of them.
+The index is in memory and lives for one search: there is nothing to maintain,
+and nothing gets old. The search compares words, so the agent writes them in the
+language of the documents. With no Python 3 or no FTS5, the agent uses
+`git grep`. `plan-ticket` does not search: it uses what the spec cites. The
+measurement is in `docs/adr/2026-12-30-bm25-memory-search.md`. When a choice
+needs an ADR, one `git grep` still lists the status of each ADR.
 
 ## Safety
 
