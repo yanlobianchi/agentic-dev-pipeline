@@ -80,6 +80,10 @@ A project profile (`git-conventions`) can turn off only QA (station 6).
   criterion is the case, not the subject: what a normal ticket reads stays in
   the `SKILL.md`. The pointer is a condition and an action,
   `<case> → read <path>`; add: any other case, do not open it.
+- The pointer goes before the first step that the case changes, and in each
+  skill that a person can call directly. A pointer that fails after two
+  corrections: put the text back in the skill.
+- A new step asks for its result in the template that the agent fills.
 - A new skill is a workflow (steps, evidence, exit criteria), not
   documentation.
 - No machine paths in a skill: scripts through `<skills>/<skill>/` (defined at
