@@ -18,6 +18,7 @@ delete the original text.
 ```markdown
 Spec — <KEY> — <epic title>
 Type: Epic · Updated on: YYYY-MM-DD
+Earlier decisions: <paths that `memory.py` found (Step 1) and you opened | none>
 ## Goal                 — expected business result
 ## Out of scope
 ## Options considered   — 2-3 approaches, pros/cons, design pattern (if any), developer decision

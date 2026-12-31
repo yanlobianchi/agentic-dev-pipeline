@@ -3,6 +3,7 @@
 ```markdown
 # Spec — <KEY> — <title>
 Type: Improvement · Ticket: <link> · Updated on: YYYY-MM-DD
+Earlier decisions: <paths that `memory.py` found (Step 1) and you opened | none>
 ## Goal                 — what and why, 1-2 sentences
 ## Acceptance criteria  — AC1, AC2…; each with "how to prove"
 ## Out of scope

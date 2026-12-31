@@ -89,5 +89,9 @@ for start in 'python3 <skills>' 'git grep -ilE'; do
   out=$(cd "$T/clone/src/deep" && bash -c "$cmd" 2>&1); rc=$?
   [ "$rc" = 0 ] && [[ $cmd != *'<'* ]] && grep -q 'docs/lessons/7\.md' <<<"$out" && ok "the command of the skill works in a subfolder: $start" || bad "skill <$cmd>: rc=$rc $out"
 done
+# An agent skipped the search when no output asked for its result
+for f in bug improvement epic; do
+  grep -q '^Earlier decisions: <.*memory\.py' "$DIR/../references/$f.md" && ok "the template asks for the result of the search: $f.md" || bad "$f.md has no line 'Earlier decisions:'"
+done
 
 [ "$failures" = 0 ] && echo OK || { echo "FAIL ($failures)"; exit 1; }

@@ -3,6 +3,7 @@
 ```markdown
 # Spec — <KEY> — <title>
 Type: Bug · Ticket: <link> · Updated on: YYYY-MM-DD
+Earlier decisions: <paths that `memory.py` found (Step 1) and you opened | none>
 ## Symptom
 ## Reproduction         — minimal steps/data
 ## Root cause           — with evidence (file:line, log, trace, query)
