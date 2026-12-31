@@ -1,5 +1,7 @@
 # agentic-dev-pipeline
 
+[![tests](https://github.com/yanlobianchi/agentic-dev-pipeline/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/yanlobianchi/agentic-dev-pipeline/actions/workflows/tests.yml?query=branch%3Amain)
+
 [English](README.md) | Português
 
 Uma esteira de desenvolvimento, do ticket à release, para o [Claude Code](https://claude.com/claude-code),
