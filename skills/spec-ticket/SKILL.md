@@ -39,7 +39,7 @@ ticket type, with a "Done when" that holds an executable command.
    git fetch -q origin
    python3 <skills>/spec-ticket/scripts/memory.py origin/<base-branch> <word> <word>
    ```
-   Exit 1: no result. Any other error → `git grep --full-name -ilE '<word>|<word>' origin/<base-branch> -- :/docs`.
+   The fetch fails → search anyway. Exit 1: no result. Any other error of the search → `git grep --full-name -ilE '<word>|<word>' origin/<base-branch> -- :/docs`.
    A result is not an answer: open the document before you cite it. The spec
    follows what it finds, or says why not, with the path.
 4. Affected code: a code graph (for example the `codebase-memory` MCP) or
