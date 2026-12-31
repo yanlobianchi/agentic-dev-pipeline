@@ -39,18 +39,6 @@ this repository.
 In another ticket, #16, the owner did not accept the first proposal and chose a different search
 ([decision log, in Portuguese](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/16#issuecomment-8239491693)).
 
-**Not proven yet:**
-
-- In #15, the tests with agents are few, and they prove the new rule only in Claude. Two of the four
-  scenarios did not run again with the final text. In Codex, with the one model tested, the agent
-  compared the options and did not record the decision. Nobody tested Copilot
-  ([devcheck, "Medium"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
-- No ticket of this repository shows the QA station or Jira: [QA is off](.pipeline-profile.md),
-  and the tickets are [GitHub issues](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
-- One GitHub account published all the records of #15. AI generated all of the change
-  ([DevReport, "Risk"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)), and
-  [the pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) has no approval from a second account.
-
 ## How it works
 
 The ticket is in Jira or in GitHub Issues, and each station has its own skill.
@@ -68,6 +56,16 @@ Click the diagram to open it in Miro, or see the [full-size SVG](docs/images/flo
 The pipeline works in any language: it talks to you and writes its reports in
 the one that you ask for, or in the one that you write in. Only the headings
 and labels that the scripts read stay in English.
+
+## Not proven yet
+
+- In [ticket #15](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15), the example above, the new rule is to compare the options with facts
+  and record the decision. The tests with agents are few, and they prove this rule only in Claude. Two of the four
+  scenarios did not run again with the final text. In Codex, with the one model tested, the agent
+  compared the options and did not record the decision. Nobody tested Copilot
+  ([devcheck, "Medium"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
+- No ticket of this repository shows the QA station or Jira: [QA is off](.pipeline-profile.md),
+  and the tickets are [GitHub issues](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
 
 ## Why
 
