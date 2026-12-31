@@ -59,6 +59,9 @@ on that target. All targets share `pipeline.env`.
   `~/.agents/skills`. Each skill appears one time. The links open the same
   files, so it does not matter which folder wins. Its log can have
   `duplicate skill name` lines.
+- **OpenCode, models**: only the models of [models.md](models.md) ran the pipeline
+  there. A free model can reach the limit of the provider and wait with no message:
+  look for `Free usage limit reached` in `~/.local/share/opencode/log`.
 - **OpenCode, variables**: with `OPENCODE_CONFIG_DIR`, give the same value to
   `install.sh` and to OpenCode.
 

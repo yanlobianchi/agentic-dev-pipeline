@@ -98,6 +98,6 @@ install.sh                 instala no Claude Code, no Codex CLI, no Copilot CLI 
 docs/                      design, configuração, referência e os diagramas (images/)
 docs/specs, lessons, adr   os registros dos tickets deste repositório
 *.pt-BR.md                 o README e a referência em português: mude as duas línguas juntas
-test/                      executor dos testes e testes da instalação
+test/                      executor dos testes, testes da instalação e os cenários para outros modelos (models/)
 .github/workflows/         a CI: test/run-all.sh em cada pull request e na main
 ```
