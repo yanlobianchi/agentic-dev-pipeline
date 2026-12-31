@@ -50,7 +50,7 @@ In another ticket, #16, the owner did not accept the first proposal and chose a 
 
 ## How it works
 
-The ticket is in Jira or in GitHub Issues, and each station is one skill.
+The ticket is in Jira or in GitHub Issues, and each station has its own skill.
 Say "work on PROJ-123" or "work on #9" in Claude Code. `dev-ticket` reads the ticket's state
 and calls the right station: spec, plan, implement, self-review, devcheck,
 QA or ship. The devcheck is the complete review of a ticket before QA. Each

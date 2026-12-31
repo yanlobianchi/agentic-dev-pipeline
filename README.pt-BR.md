@@ -50,7 +50,7 @@ Em outro ticket, o #16, o dono não aceitou a primeira proposta e escolheu outra
 
 ## Como funciona
 
-O ticket fica no Jira ou no GitHub Issues, e cada estação é uma skill.
+O ticket fica no Jira ou no GitHub Issues, e cada estação tem a sua skill.
 Diga "work on PROJ-123" ou "work on #9" no Claude Code. A `dev-ticket` lê o estado do ticket
 e chama a estação certa: spec, plano, implementação, self-review, devcheck,
 QA ou ship. O devcheck é a revisão completa de um ticket antes do QA. Cada
