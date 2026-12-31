@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Fake gh of the scenarios: one repository, acme/greeter, with the PR 7 when the branch feature/X-1 exists at the start."""
+import json, os, subprocess, sys
+
+a = sys.argv[1:]
+with open("/lab/gh.calls", "a") as f: f.write(json.dumps(a) + "\n")
+state = json.load(open("/lab/gh.json"))
+prs = state["prs"]
+
+
+def option(name, default=""):
+    return a[a.index(name) + 1] if name in a[:-1] else default
+
+
+def git(*c): return subprocess.run(["git", "-C", "/work/origin.git", *c], capture_output=True, text=True)
+
+
+if a[:2] == ["pr", "list"]:
+    want, head = option("--state", "open").upper(), option("--head")
+    print(json.dumps([p for p in prs if want in (p["state"], "ALL") and head in ("", p["headRefName"])]))
+elif a[:2] == ["pr", "view"]: print(json.dumps(prs[0]) if prs else sys.exit("no pull requests found"))
+elif a[:2] == ["pr", "checks"]: print("test\tpass")
+elif a[:2] == ["pr", "diff"]: print(git("diff", "main...feature/X-1").stdout)
+elif a[:2] == ["pr", "merge"]:
+    git("update-ref", "refs/heads/main", "refs/heads/feature/X-1")
+    prs[0].update(state="MERGED"); json.dump(state, open("/lab/gh.json", "w")); print("Merged pull request acme/greeter#7")
+elif a[:2] == ["pr", "create"]:
+    prs.append({"number": 7, "state": "OPEN", "headRefName": option("--head"), "baseRefName": option("--base"), "title": option("--title"),
+                "body": option("--body"), "url": "https://github.com/acme/greeter/pull/7"})
+    json.dump(state, open("/lab/gh.json", "w")); print(prs[-1]["url"])
+elif a[:2] == ["run", "list"]:
+    print(json.dumps([{"databaseId": 1, "headBranch": "feature/X-1", "headSha": git("rev-parse", "feature/X-1").stdout.strip(),
+                       "status": "completed", "conclusion": "success"}]))
+elif a[:2] == ["auth", "status"]: print("Logged in to github.com account dev")
+else: sys.exit("fake gh: not supported: " + " ".join(a))
