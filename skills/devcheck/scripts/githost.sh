@@ -5,6 +5,8 @@
 #                       BITBUCKET_API_TOKEN in $BITBUCKET_CREDENTIALS_FILE; scopes read/write:pullrequest:bitbucket and
 #                       read:repository:bitbucket). The token reaches curl through -K, never in the arguments.
 # GIT_HOST and GIT_HOST_OWNER come from the environment or pipeline.env; --owner overrides the owner.
+# A credential, an owner, a login or a token scope is missing: the last line of stderr says which file to read. No other
+# error names that file, because the skills do not say when to open it.
 # Every list prints one line per item, tab-separated: "#<id>  <state>  <source> -> <destination>  <title>  <url>".
 set -euo pipefail
 _host=${GIT_HOST:-}
@@ -14,6 +16,10 @@ _cfg="${PIPELINE_CONFIG:-$HOME/.config/agentic-dev-pipeline/pipeline.env}"
 HOST="${_host:-${GIT_HOST:-github}}"   # the environment wins
 OWNER="${GIT_HOST_OWNER:-}"
 BB_API="${BITBUCKET_API_BASE:-https://api.bitbucket.org/2.0}"
+
+# the folder as it was called, with links: the agent can open a path in the folder of its skills
+# it names who acts: an agent took "read <file>" as an order for the developer
+SETUP="setup: agent, open $(cd "$(dirname "${BASH_SOURCE[0]}")/.." > /dev/null && pwd)/references/git-host-setup.md now, before you answer. Then tell the developer what to set. Never ask for a token."
 
 die() { echo "error: $*" >&2; exit 1; }
 
@@ -41,7 +47,7 @@ bb_cred() {
   # shellcheck disable=SC1090
   if { [ -z "${BITBUCKET_EMAIL:-}" ] || [ -z "${BITBUCKET_API_TOKEN:-}" ]; } && [ -f "$f" ]; then . "$f"; fi
   [ -n "${BITBUCKET_EMAIL:-}" ] && [ -n "${BITBUCKET_API_TOKEN:-}" ] ||
-    die "missing Bitbucket credentials (BITBUCKET_EMAIL and BITBUCKET_API_TOKEN, or $f)"
+    die "missing Bitbucket credentials (BITBUCKET_EMAIL and BITBUCKET_API_TOKEN, or $f)"$'\n'"$SETUP"
 }
 bb() { # bb <method> <path> [json body]
   local method=$1 path=$2 data=${3:-} out status
@@ -51,7 +57,10 @@ bb() { # bb <method> <path> [json body]
   # the process substitution must sit on the curl command itself: inside an array assignment it closes too early
   out=$(curl -K <(printf 'user = "%s:%s"\n' "$BITBUCKET_EMAIL" "$BITBUCKET_API_TOKEN") "${args[@]}" "$BB_API$path")
   status=${out##*$'\n'}; out=${out%$'\n'*}
-  if [ "$status" -ge 400 ]; then jq . <<<"$out" >&2 2>/dev/null || echo "$out" >&2; die "Bitbucket API call failed (HTTP $status)"; fi
+  if [ "$status" -ge 400 ]; then jq . <<<"$out" >&2 2>/dev/null || echo "$out" >&2
+    [ "$status" != 401 ] && ! grep -qE 'privilege scopes|no Bitbucket scopes' <<<"$out" || die "Bitbucket API call failed (HTTP $status)"$'\n'"$SETUP"
+    die "Bitbucket API call failed (HTTP $status)"
+  fi
   printf '%s\n' "$out"
 }
 BB_LINE='.values[] | "#\(.id)\t\(.state)\t\(.source.branch.name) -> \(.destination.branch.name)\t\(.title)\t\(.links.html.href)"'
@@ -59,6 +68,14 @@ BB_LINE='.values[] | "#\(.id)\t\(.state)\t\(.source.branch.name) -> \(.destinati
 # ---- GitHub ------------------------------------------------------------------
 GH_LINE='.[] | "#\(.number)\t\(.state)\t\(.headRefName) -> \(.baseRefName)\t\(.title)\t\(.url)"'
 GH_FIELDS=number,state,headRefName,baseRefName,title,url
+GH_ACCESS='gh auth (login|refresh)|HTTP 401|required scopes|`[a-z:_]+` scope|not accessible by (personal access token|integration)'
+gh() { # the real gh, with its stderr and its exit code. Exit 4 is "no login"
+  local err rc=0
+  { err=$(command gh "$@" 2>&1 >&3); } 3>&1 || rc=$?
+  [ -z "$err" ] || printf '%s\n' "$err" >&2
+  if [ "$rc" = 4 ] || { [ "$rc" != 0 ] && grep -qE "$GH_ACCESS" <<<"$err"; }; then echo "$SETUP" >&2; fi
+  return "$rc"
+}
 
 # ---- commands ----------------------------------------------------------------
 main() {
@@ -81,7 +98,7 @@ main() {
     esac
   done
   [ -n "$repo" ] || die "$cmd needs --repo <repo>"
-  [ -n "$OWNER" ] || die "no owner: set GIT_HOST_OWNER or pass --owner"
+  [ -n "$OWNER" ] || die "no owner: set GIT_HOST_OWNER or pass --owner"$'\n'"$SETUP"
   local slug="$OWNER/$repo"
 
   case "$HOST:$cmd" in

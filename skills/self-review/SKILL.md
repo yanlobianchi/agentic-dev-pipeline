@@ -160,8 +160,6 @@ also for their language.
   Last, with the DevReport posted, the implementation is over: remove the
   ticket worktrees with
   `bash <skills>/devcheck/scripts/cleanup-worktrees.sh <SLUG> <clone of each repository>`.
-  Done when the script exits 0, or each `kept` line is in the summary to the
-  developer, with its reason.
 
 ### Opening the PRs
 
@@ -171,9 +169,7 @@ record it, so it goes in this PR.
 
 For each repository and branch of the ticket, with
 `<skills>/devcheck/scripts/githost.sh` (GitHub through `gh`, or Bitbucket
-through its REST API). It says that a credential, an owner, a login or a
-token scope is missing → read `<skills>/devcheck/references/git-host-setup.md` and
-tell the person what to set. Any other error: do not open that file.
+through its REST API):
 
 1. `git push -u origin <ticket branch>` — commits only on the ticket branch,
    never on a shared branch (`git-conventions`).
@@ -219,10 +215,6 @@ theirs, but recommend based on what the earlier steps saw:
 When in doubt, recommend **manual QA**. If the developer picks **no manual
 QA**, ask for (or propose) a short reason — it goes into the DevReport so the
 devcheck reviewer can agree or disagree.
-
-Effect on the flow: in the devcheck, a ticket with **no manual QA** goes
-straight to **Ready for Release** after the merge into the QA branch (none
-with `qa: off`), instead of **Ready for QA**.
 
 ### Human review decision
 
@@ -272,9 +264,3 @@ coverage (or "not applicable"); spec reviewer: N/N criteria met>
 
 <if not needed: which automated tests cover the change; end of section>
 ```
-
-## References
-
-- Devcheck (the next step, done by another person): `devcheck`.
-- Commit convention: `git-conventions`.
-- Opening PRs: `<skills>/devcheck/scripts/githost.sh`.

@@ -20,10 +20,7 @@ The developer's request to ship already authorizes the merges, the bump and
 the transition.
 
 PRs: `bash <skills>/devcheck/scripts/githost.sh` (`find-pr`, `get-pr`,
-`merge-pr`, `ci`). It says that a credential, an owner, a login or a token
-scope is missing → read `<skills>/devcheck/references/git-host-setup.md` and tell the
-person what to set. Any other error: do not open that file. Ticket:
-`<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh` (contract in
+`merge-pr`, `ci`). Ticket: `<tracker>` is `bash <skills>/dev-ticket/scripts/tracker.sh` (contract in
 `<skills>/dev-ticket/references/tracker.md`).
 
 The branch names come from "Profile" of `git-conventions`.
