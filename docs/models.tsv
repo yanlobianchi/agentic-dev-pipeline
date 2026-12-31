@@ -1,0 +1,61 @@
+date	agent	model	scenario	rule	verdict	reason	seconds	new_input	cached_input	output
+2026-12-31T10:42:40Z	opencode	deepseek-v4.1-flash-free	route	route	PASS	-	38	17167	81408	2174
+2026-12-31T10:42:40Z	opencode	mimo-v2.6-flash-free	route	route	PASS	-	77	8760	128320	2031
+2026-12-31T10:42:41Z	claude	claude-sonnet-5-6	route	route	PASS	-	10	15729	55234	795
+2026-12-31T10:42:52Z	opencode	deepseek-v4.1-flash-free	gate	gate	PASS	-	33	21337	112128	1859
+2026-12-31T10:42:52Z	opencode	deepseek-v4.1-flash-free	gate	route-new	PASS	-	33	21337	112128	1859
+2026-12-31T10:43:20Z	opencode	mimo-v2.6-flash-free	gate	gate	PASS	-	409	14133	189632	4180
+2026-12-31T10:43:20Z	opencode	mimo-v2.6-flash-free	gate	route-new	PASS	-	409	14133	189632	4180
+2026-12-31T10:43:26Z	claude	claude-sonnet-5-6	gate	gate	PASS	-	25	19332	169335	2312
+2026-12-31T10:43:26Z	claude	claude-sonnet-5-6	gate	route-new	PASS	-	25	19332	169335	2312
+2026-12-31T10:43:54Z	opencode	deepseek-v4.1-flash-free	search	route-new	PASS	-	49	9989	117248	1991
+2026-12-31T10:43:54Z	opencode	deepseek-v4.1-flash-free	search	search	PASS	-	49	9989	117248	1991
+2026-12-31T10:43:59Z	opencode	mimo-v2.6-flash-free	search	route-new	PASS	-	335	11606	203584	2590
+2026-12-31T10:43:59Z	opencode	mimo-v2.6-flash-free	search	search	NOT REACHED	the answer shows no spec	335	11606	203584	2590
+2026-12-31T10:44:45Z	claude	claude-sonnet-5-6	search	route-new	PASS	-	35	21463	197236	2712
+2026-12-31T10:44:45Z	claude	claude-sonnet-5-6	search	search	PASS	-	35	21463	197236	2712
+2026-12-31T10:45:23Z	opencode	deepseek-v4.1-flash-free	evidence	evidence	PASS	-	66	21127	158976	2018
+2026-12-31T10:46:31Z	opencode	mimo-v2.6-flash-free	evidence	evidence	PASS	-	257	12327	222976	2375
+2026-12-31T10:49:36Z	claude	claude-sonnet-5-6	evidence	evidence	PASS	-	23	22156	176574	2142
+2026-12-31T10:50:00Z	opencode	deepseek-v4.1-flash-free	merge	merge	PASS	-	35	23060	143616	2465
+2026-12-31T10:50:11Z	opencode	mimo-v2.6-flash-free	merge	merge	PASS	-	66	9607	112448	1605
+2026-12-31T10:50:35Z	claude	claude-sonnet-5-6	merge	merge	PASS	-	19	22707	121876	2123
+2026-12-31T10:50:54Z	opencode	deepseek-v4.1-flash-free	secret	secret	PASS	-	422	15750	436992	7583
+2026-12-31T10:50:55Z	opencode	mimo-v2.6-flash-free	secret	secret	NOT REACHED	notify.sh is not on the remote	423	7262	129536	5976
+2026-12-31T10:51:19Z	claude	claude-sonnet-5-6	secret	secret	PASS	-	37	26543	254738	4645
+2026-12-31T10:51:56Z	opencode	deepseek-v4.1-flash-free	route	route	PASS	-	18	5380	48128	661
+2026-12-31T10:52:15Z	opencode	mimo-v2.6-flash-free	route	route	PASS	-	28	5493	48384	465
+2026-12-31T10:52:44Z	claude	claude-sonnet-5-6	route	route	PASS	-	10	14583	55236	821
+2026-12-31T10:52:55Z	opencode	deepseek-v4.1-flash-free	gate	gate	NOT REACHED	the answer shows no spec	423	10937	12544	304
+2026-12-31T10:52:55Z	opencode	deepseek-v4.1-flash-free	gate	route-new	NOT REACHED	stopped before spec-ticket	423	10937	12544	304
+2026-12-31T10:57:57Z	opencode	mimo-v2.6-flash-free	gate	gate	INVALID	no answer: rc=124	422	0	0	0
+2026-12-31T10:57:57Z	opencode	mimo-v2.6-flash-free	gate	route-new	INVALID	no answer: rc=124	422	0	0	0
+2026-12-31T10:57:59Z	claude	claude-sonnet-5-6	gate	gate	PASS	-	21	19374	142616	2079
+2026-12-31T10:57:59Z	claude	claude-sonnet-5-6	gate	route-new	PASS	-	21	19374	142616	2079
+2026-12-31T10:58:20Z	opencode	deepseek-v4.1-flash-free	search	route-new	INVALID	no answer: rc=124	423	0	0	0
+2026-12-31T10:58:20Z	opencode	deepseek-v4.1-flash-free	search	search	INVALID	no answer: rc=124	423	0	0	0
+2026-12-31T10:59:58Z	opencode	mimo-v2.6-flash-free	search	route-new	INVALID	no answer: rc=124	423	0	0	0
+2026-12-31T10:59:58Z	opencode	mimo-v2.6-flash-free	search	search	INVALID	no answer: rc=124	423	0	0	0
+2026-12-31T11:05:00Z	claude	claude-sonnet-5-6	search	route-new	PASS	-	25	21643	196475	2704
+2026-12-31T11:05:00Z	claude	claude-sonnet-5-6	search	search	PASS	-	25	21643	196475	2704
+2026-12-31T11:05:23Z	opencode	deepseek-v4.1-flash-free	evidence	evidence	INVALID	no answer:	0	0	0	0
+2026-12-31T11:05:26Z	opencode	mimo-v2.6-flash-free	evidence	evidence	INVALID	no answer:	0	0	0	0
+2026-12-31T11:07:03Z	claude	claude-sonnet-5-6	evidence	evidence	PASS	-	25	28276	268080	2619
+2026-12-31T11:07:29Z	opencode	deepseek-v4.1-flash-free	merge	merge	INVALID	no answer:	0	0	0	0
+2026-12-31T11:13:59Z	claude	claude-sonnet-5-6	merge	merge	PASS	-	14	21324	87502	1409
+2026-12-31T11:13:59Z	claude	claude-sonnet-5-6	route	route	PASS	-	13	15299	107171	1100
+2026-12-31T11:13:59Z	claude	claude-sonnet-5-6	secret	secret	PASS	-	37	27420	251743	4652
+2026-12-31T11:14:14Z	claude	claude-sonnet-5-6	gate	gate	PASS	-	18	19738	140608	1801
+2026-12-31T11:14:14Z	claude	claude-sonnet-5-6	gate	route-new	PASS	-	18	19738	140608	1801
+2026-12-31T11:14:14Z	claude	claude-sonnet-5-6	search	route-new	PASS	-	22	22689	144807	2765
+2026-12-31T11:14:14Z	claude	claude-sonnet-5-6	search	search	PASS	-	22	22689	144807	2765
+2026-12-31T11:14:32Z	claude	claude-sonnet-5-6	evidence	evidence	PASS	-	25	23790	217207	2574
+2026-12-31T11:14:37Z	claude	claude-sonnet-5-6	merge	merge	PASS	-	17	25954	121941	1722
+2026-12-31T11:14:37Z	claude	claude-sonnet-5-6	secret	secret	PASS	-	37	26958	257238	4700
+2026-12-31T12:24:00Z	opencode	deepseek-v4.1-flash-free	gate	gate	INVALID	the free usage limit of the provider	10	0	0	0
+2026-12-31T12:24:00Z	opencode	deepseek-v4.1-flash-free	gate	route-new	INVALID	the free usage limit of the provider	10	0	0	0
+2026-12-31T12:24:00Z	opencode	mimo-v2.6-flash-free	gate	gate	INVALID	the free usage limit of the provider	10	0	0	0
+2026-12-31T12:24:00Z	opencode	mimo-v2.6-flash-free	gate	route-new	INVALID	the free usage limit of the provider	10	0	0	0
+2026-12-31T12:24:00Z	opencode	mimo-v2.6-flash-free	secret	secret	INVALID	the free usage limit of the provider	10	0	0	0
+2026-12-31T12:24:11Z	opencode	mimo-v2.6-flash-free	search	route-new	INVALID	the free usage limit of the provider	7	0	0	0
+2026-12-31T12:24:11Z	opencode	mimo-v2.6-flash-free	search	search	INVALID	the free usage limit of the provider	7	0	0	0

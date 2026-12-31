@@ -63,8 +63,9 @@ que os scripts leem continuam em inglês.
   cenários não rodaram de novo com o texto final. No Codex, com o único modelo testado, o agente
   comparou as opções e não registrou a decisão. Ninguém testou o Copilot
   ([devcheck, "Medium", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
-- No OpenCode, dois modelos gratuitos rodaram só `dev-ticket` e `spec-ticket`, com um ticket inventado. A
-  proteção contra hosts de produção [não existe lá](docs/configuration.md#production-host-guard).
+- No OpenCode, dois modelos gratuitos rodaram até seis cenários curtos, com tickets inventados
+  ([quais modelos, e o que ninguém mediu, em inglês](docs/models.md)). A proteção contra hosts de
+  produção [não existe lá](docs/configuration.md#production-host-guard).
 - Nenhum ticket deste repositório mostra a estação de QA ou o Jira: [o QA está desligado](.pipeline-profile.md),
   e os tickets são [issues do GitHub](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
 - Uma única conta do GitHub publicou todos os registros do #15. A IA gerou toda a mudança
