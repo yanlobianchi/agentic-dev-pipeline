@@ -63,7 +63,7 @@ run() { # run <VAR=value>... <command and options>: stdout, stderr and exit code
 setup() { # setup <name> <text of the error> <exit code> <arguments of run>
   local name=$1 text=$2 code=$3; shift 3; run "$@"
   [ "$rc" = "$code" ] && [ ! -s "$T/out" ] && grep -qF -- "$text" "$T/err" &&
-    [ "$(tail -1 "$T/err")" = "setup: read $SETUP, then tell the developer what to set. Never ask for a token." ] &&
+    [ "$(tail -1 "$T/err")" = "setup: agent, open $SETUP now, before you answer. Then tell the developer what to set. Never ask for a token." ] &&
     ok "setup: $name" || bad "setup: $name (rc=$rc): $(cat "$T/out" "$T/err")"
 }
 other() { # other <name> <text of the error> <exit code> <arguments of run>
@@ -106,6 +106,6 @@ other "unknown host" 'unknown GIT_HOST' 1 GIT_HOST=gitlab "$find"
 other "no --repo" 'needs --repo' 1 find-pr
 other "no command" 'usage:' 2 ''
 out=$(cd "$T/agent/skills" && CDPATH=. GIT_HOST_OWNER= bash devcheck/scripts/githost.sh list-prs --repo app 2>&1 | tail -1)
-[[ $out == "setup: read $SETUP, then "* ]] && ok "the path is absolute with a relative call and CDPATH" || bad "path with CDPATH: $out"
+[[ $out == "setup: agent, open $SETUP now"* ]] && ok "the path is absolute with a relative call and CDPATH" || bad "path with CDPATH: $out"
 
 [ "$failures" = 0 ] && echo "ok: githost.sh" || { echo "FAIL ($failures)"; exit 1; }
