@@ -17,17 +17,17 @@ Every setting can also come from the environment, which wins over the file.
 
 ## Install targets
 
-`./install.sh --target claude|codex|copilot` installs one provider for each
+`./install.sh --target claude|codex|copilot|opencode` installs one provider for each
 run. The default is `claude`. `--rules`, `--dry-run` and `--uninstall` act only
 on that target. All targets share `pipeline.env`.
 
-| | `claude` | `codex` | `copilot` |
-|---|---|---|---|
-| Skills | `~/.claude/skills` | `~/.agents/skills` | `~/.copilot/skills` |
-| Rules | `~/.claude/CLAUDE.md`, one import line | `~/.codex/AGENTS.md`, a block | `~/.copilot/copilot-instructions.md`, a block |
-| Role agents | `~/.claude/agents` | none | none |
-| Variable that moves the folder | `CLAUDE_HOME` (only `install.sh` reads it) | `CODEX_HOME` (rules and hook, not the skills) | `COPILOT_HOME` |
-| Call a skill by name | `/dev-ticket` | `$dev-ticket` | `/dev-ticket` |
+| | `claude` | `codex` | `copilot` | `opencode` |
+|---|---|---|---|---|
+| Skills | `~/.claude/skills` | `~/.agents/skills` | `~/.copilot/skills` | `~/.config/opencode/skills` |
+| Rules | `~/.claude/CLAUDE.md`, one import line | `~/.codex/AGENTS.md`, a block | `~/.copilot/copilot-instructions.md`, a block | `~/.config/opencode/AGENTS.md`, a block |
+| Role agents | `~/.claude/agents` | none | none | none |
+| Variable that moves the folder | `CLAUDE_HOME` (only `install.sh` reads it) | `CODEX_HOME` (rules and hook, not the skills) | `COPILOT_HOME` | `OPENCODE_CONFIG_DIR`, or `XDG_CONFIG_HOME` for its parent |
+| Call a skill by name | `/dev-ticket` | `$dev-ticket` | `/dev-ticket` | `/dev-ticket` |
 
 - **The block is a copy** of `AGENTS.md`. Run the same command again after each
   `git pull`. Do not edit the text between the two markers: the next run
@@ -45,6 +45,20 @@ on that target. All targets share `pipeline.env`.
 - **Codex and Copilot together**: Copilot also reads `~/.agents/skills`. It
   uses the first skill it finds with each name, and `~/.copilot/skills` comes
   first. There is no conflict.
+- **OpenCode, your own rules**: OpenCode reads `~/.claude/CLAUDE.md` only while
+  `~/.config/opencode/AGENTS.md` does not exist. When `--rules` creates that
+  file, `install.sh` prints a warning. To keep both texts, add
+  `"instructions": ["~/.claude/CLAUDE.md"]` to
+  `~/.config/opencode/opencode.jsonc`.
+- **OpenCode, imports**: it does not open the `@path` lines of a rules file. The
+  `claude` target gives it the skills, but not the rules: use
+  `--target opencode --rules`.
+- **OpenCode with another target**: it also reads `~/.claude/skills` and
+  `~/.agents/skills`. Each skill appears one time. The links open the same
+  files, so it does not matter which folder wins. Its log can have
+  `duplicate skill name` lines.
+- **OpenCode, variables**: with `OPENCODE_CONFIG_DIR`, give the same value to
+  `install.sh` and to OpenCode.
 
 ## Settings
 
@@ -192,6 +206,9 @@ blocks any browser tool call, or a Bash command that runs a browser
 | `codex` | `~/.codex/hooks.json` | Codex skips the hook until you approve it in `/hooks`. |
 | `copilot` | `~/.copilot/hooks/block-production-hosts.json` | It covers browsers run from the shell. The Copilot docs do not say the names of MCP tools, so the matcher `mcp__playwright__.*` is not confirmed. Test it before you trust it. |
 
+OpenCode has no command hooks, only plugins, so **the guard is not available**
+there. In a QA session, no tool stops a browser that opens a production host.
+
 Remove the registration before you run `--uninstall`. Without the script,
 `python3` exits with 2, and the provider blocks every call that the matcher
 selects.
@@ -210,6 +227,11 @@ one per stack you use.
   file. The sandbox must allow writes in every repository of the plan.
   In Codex CLI, use high reasoning effort: with the default model, only high
   completed the flow with a contract question; medium was not reliable.
+  In OpenCode, the `task` tool starts the agents in parallel, each one with an
+  empty context, and can continue an agent that ended. A session asks for
+  permission to use a folder outside its project, so allow each repository of
+  the plan in `permission.external_directory`. Nobody ran a whole `team-ticket`
+  there yet.
 
 ## Dry run
 

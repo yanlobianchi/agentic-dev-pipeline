@@ -37,9 +37,9 @@ generator and verifier, small always-loaded rules):
   in scripts, not in prose repeated across skills.
 - **A neutral core, thin adapters.** `skills/` names actions ("ask the
   developer"), not the tools of one agent. What only one provider has lives in
-  `adapters/<provider>/`: today, the role agents of Claude Code. Codex and
-  Copilot read the same skills, so they have no adapter: `install.sh --target`
-  changes only the folders, the way it installs the rules and the hook text.
+  `adapters/<provider>/`: today, the role agents of Claude Code. Codex,
+  Copilot and OpenCode read the same skills, so they have no adapter: `install.sh --target`
+  changes only the folders, the way it installs the rules and the final text.
   `test/coupling.sh` enforces it.
 
 ## Stations
