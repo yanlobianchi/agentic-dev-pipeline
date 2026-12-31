@@ -134,8 +134,8 @@ all() { # all <language> <text> <one letter>: every script that reads a report. 
   same "tracker comment --spec" "$(bash "$S/dev-ticket/scripts/tracker.sh" comment '#9' "$W/spec.md" --spec)" "edited comment 0 on a/b#9"
 
   for x in spec bug; do
-    headings "$x" "$2" '#9' > "$W/s.md"; { fill plan "$2"; printf '\n#### T5 — %s\n' "$2"; } > "$W/p.md"
-    local cmd; cmd=$(cat "$T/brief.sh"); cmd=${cmd//<spec>/$W/s.md}; cmd=${cmd//<plan>/$W/p.md}; cmd=${cmd//<temp>\/<SLUG>-<repository>.md/$W/brief}; bash -c "${cmd//T(2|4)/T(1)}"
+    headings "$x" "$2" '#9' > "$W/s.md"; { fill plan "$2" | sed 's/^## Plan.*/## Plan — #9/'; printf '\n#### T5 — %s\n' "$2"; } > "$W/p.md"
+    local cmd; cmd=$(cat "$T/brief.sh"); cmd=${cmd//<spec>/$W/s.md}; cmd=${cmd//<plan>/$W/p.md}; cmd=${cmd//<KEY>/#9}; cmd=${cmd//<temp>\/<SLUG>-<repository>.md/$W/brief}; bash -c "${cmd//T(2|4)/T(1)}"
     same "team-ticket brief of a $x" "$(grep -oE '^##+ [A-Z][A-Za-z0-9]*' "$W/brief" | tr -d '# ' | paste -sd ' ' -)" "$([ $x = bug ] && echo 'Root Fix Regression Limits T1' || echo 'Acceptance Design Limits T1')"
   done
 }
