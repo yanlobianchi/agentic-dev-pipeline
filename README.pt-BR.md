@@ -8,6 +8,10 @@ Uma esteira de desenvolvimento, do ticket à release, para o [Claude Code](https
 com instalação também para o Codex CLI, o GitHub Copilot CLI e o OpenCode. Agentes fazem o trabalho de
 cada estação, da spec ao merge, e param onde uma pessoa precisa decidir.
 
+![Gravação de um terminal com o Claude Code. Uma pessoa digita: work on #7. A skill dev-ticket lê o ticket e chama a spec-ticket. O agente mostra dois critérios de aceite e o design, pede a aprovação e para. A pessoa digita: approved. O agente salva a spec no ticket e em um commit, e chama a plan-ticket, a próxima estação.](docs/images/demo.gif)
+
+Uma execução real, em um ticket inventado. Os tempos de espera foram cortados. [Como gravar de novo](docs/demo/record.py).
+
 ## Um ticket real, do início ao fim
 
 Este repositório é desenvolvido com a própria esteira. No [ticket #15](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15) (em inglês),

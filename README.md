@@ -8,6 +8,10 @@ A ticket-to-release development pipeline for [Claude Code](https://claude.com/cl
 with install targets for Codex CLI, GitHub Copilot CLI and OpenCode. Agents do the work of
 each station, from the spec to the merge, and stop where a person has to decide.
 
+![Terminal recording of Claude Code. A person types: work on #7. The dev-ticket skill reads the ticket and calls spec-ticket. The agent shows two acceptance criteria and the design, asks for the approval and stops. The person types: approved. The agent saves the spec on the ticket and in a commit, and calls plan-ticket, the next station.](docs/images/demo.gif)
+
+A real run on an invented ticket. The waiting time is cut. [How to record it again](docs/demo/record.py).
+
 ## A real ticket, from start to end
 
 This repository is developed with its own pipeline. In [ticket #15](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15),
