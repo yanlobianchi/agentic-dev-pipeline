@@ -5,10 +5,43 @@
 [English](README.md) | Português
 
 Uma esteira de desenvolvimento, do ticket à release, para o [Claude Code](https://claude.com/claude-code),
-com instalação também para o Codex CLI e o GitHub Copilot CLI:
-uma skill por estação, do ticket (Jira ou GitHub Issues) à release com merge, e as
-decisões que não exigem julgamento ficam em scripts de shell pequenos e testados.
+com instalação também para o Codex CLI e o GitHub Copilot CLI. Agentes fazem o trabalho de
+cada estação, da spec ao merge, e param onde uma pessoa precisa decidir.
 
+## Um ticket real, do início ao fim
+
+Este repositório é desenvolvido com a própria esteira. No [ticket #15](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15) (em inglês),
+a esteira ganhou uma regra: quando é caro voltar atrás em uma escolha de tecnologia, o agente
+compara as opções com fatos e registra a decisão. "O dono" é o dono deste repositório.
+Os registros da lista abaixo estão em inglês.
+
+1. **Pedido.** [O issue](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15) pede cinco critérios e um registro de cada decisão.
+2. **Spec.** [A spec](docs/specs/15.md#options-considered) compara três formas de fazer a comparação.
+   **O dono decidiu**: fatos com fonte, sem notas. O dono também escolheu o arquivo
+   que guarda o contexto de um projeto e [aprovou a spec](docs/specs/15.md#decision-log).
+3. **Plano.** O plano é um arquivo de trabalho, por isso não é público.
+   [A skill](skills/plan-ticket/SKILL.md) diz o que um plano precisa ter.
+4. **Implementação.** [Os commits](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33/commits) têm a mudança e o teste dela.
+   Nas primeiras rodadas que precisavam das instruções novas, o Codex não as abriu
+   ([registro das decisões](docs/specs/15.md#decision-log)). Por isso,
+   [um commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/a729577) pôs a indicação delas em um ponto anterior.
+5. **Self-review.** Um [agente separado](skills/self-review/SKILL.md) conferiu o trabalho com a spec
+   ([DevReport](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)). Em uma subpasta, a busca nova
+   não achava nada e não dava erro. [Um commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/e8fc6f1) corrigiu a busca.
+6. **Devcheck.** [A revisão](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838) pediu mais rodadas, e uma falhou:
+   o agente abriu um arquivo que um ticket normal não usa.
+   [Um commit](https://github.com/yanlobianchi/agentic-dev-pipeline/commit/3eb0dfe) corrigiu o texto, e a segunda rodada da revisão aprovou.
+7. **QA.** Não rodou. Este repositório não tem ambiente de QA, e
+   [o perfil dele](.pipeline-profile.md) desliga o QA.
+8. **Ship.** [O pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) entrou na `main`, e o issue está fechado.
+   [Duas lições](docs/lessons/15.md) ficam no repositório para os próximos tickets.
+
+Em outro ticket, o #16, o dono não aceitou a primeira proposta e escolheu outra forma de busca
+([registro da decisão, em português](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/16#issuecomment-8239491693)).
+
+## Como funciona
+
+O ticket fica no Jira ou no GitHub Issues, e cada estação tem a sua skill.
 Diga "work on PROJ-123" ou "work on #9" no Claude Code. A `dev-ticket` lê o estado do ticket
 e chama a estação certa: spec, plano, implementação, self-review, devcheck,
 QA ou ship. O devcheck é a revisão completa de um ticket antes do QA. Cada
@@ -16,13 +49,25 @@ estação tem um gate, uma regra de evidência e um critério de saída. Assim, 
 constrói o que o ticket pede, prova que funciona e para onde uma pessoa precisa
 decidir.
 
+[![Fluxo do ticket em sete estações: spec-ticket, plan-ticket, implement-ticket ou team-ticket, self-review, devcheck, qa-ticket e ship-ticket, com dev-ticket na entrada e retro-ticket sob pedido. Para cada estação: o que faz, quando o ticket avança, o que uma pessoa decide e a entrega. A spec começa com a busca das decisões e lições anteriores, e uma escolha cara de reverter ganha um ADR. Um bloqueador, um achado crítico ou um QA reprovado leva o ticket de volta ao plano.](docs/images/flow.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538245922)
+
+Clique no diagrama para abrir no Miro ou veja o [SVG em tamanho cheio](docs/images/flow.pt-BR.svg).
+
 A esteira funciona em qualquer língua: ela conversa com você e escreve os relatórios
 na língua que você pedir ou, sem pedido, na que você usar. Só os títulos e os rótulos
 que os scripts leem continuam em inglês.
 
-[![Fluxo do ticket em sete estações: spec-ticket, plan-ticket, implement-ticket ou team-ticket, self-review, devcheck, qa-ticket e ship-ticket, com dev-ticket na entrada e retro-ticket sob pedido. Para cada estação: o que faz, quando o ticket avança, o que uma pessoa decide e a entrega. Um bloqueador, um achado crítico ou um QA reprovado leva o ticket de volta ao plano.](docs/images/flow.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538245922)
+## Limites conhecidos
 
-Clique no diagrama para abrir no Miro ou veja o [SVG em tamanho cheio](docs/images/flow.pt-BR.svg).
+- No #15, os testes com agentes são poucos e provam a regra nova só no Claude. Dois dos quatro
+  cenários não rodaram de novo com o texto final. No Codex, com o único modelo testado, o agente
+  comparou as opções e não registrou a decisão. Ninguém testou o Copilot
+  ([devcheck, "Medium", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
+- Nenhum ticket deste repositório mostra a estação de QA ou o Jira: [o QA está desligado](.pipeline-profile.md),
+  e os tickets são [issues do GitHub](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
+- Uma única conta do GitHub publicou todos os registros do #15. A IA gerou toda a mudança
+  ([DevReport, "Risk", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)), e
+  [o pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) não tem aprovação de uma segunda conta.
 
 ## Por quê
 
@@ -39,62 +84,10 @@ A esteira responde a isso com práticas de engenharia com agentes guiada por spe
 - **Determinístico onde for possível.** Gates, conferência de versão, busca de credenciais
   e publicação de relatórios são scripts com saída de uma linha e códigos de saída,
   testados sem rede.
-- **Regras sempre carregadas e curtas.** O `AGENTS.md` fica perto de 60 linhas; uma linha
-  só entra depois de uma falha real.
+- **Regras sempre carregadas e curtas.** Uma linha nova só entra no `AGENTS.md` depois de uma
+  falha real.
 
-Mais em [docs/design.md](docs/design.md).
-
-## O que tem dentro
-
-| Estação | Skill | O que faz |
-|---|---|---|
-| Entrada | [`dev-ticket`](skills/dev-ticket/SKILL.md) | Lê o status, os comentários e o handoff local; encaminha para a estação. |
-| 1 | [`spec-ticket`](skills/spec-ticket/SKILL.md) | Causa raiz para bugs, opções pesquisadas para trabalho complexo, critérios de aceite testáveis. |
-| 2 | [`plan-ticket`](skills/plan-ticket/SKILL.md) | Tarefas de cerca de um commit, cada uma com um teste e um comando que mostra o fim; a suposição mais arriscada vem primeiro. |
-| 3 | [`implement-ticket`](skills/implement-ticket/SKILL.md) | Linha de base, TDD, evidência só de saída vista, commit e push por tarefa, busca de credenciais. |
-| 3 | [`team-ticket`](skills/team-ticket/SKILL.md) | O mesmo com um agente por repositório, em paralelo; um coordenador revisa, faz os commits e responde às dúvidas de contrato. |
-| 4 | [`self-review`](skills/self-review/SKILL.md) | Verificador separado confere a spec e o plano; abre os PRs e publica o DevReport. |
-| 5 | [`devcheck`](skills/devcheck/SKILL.md) | Revisa os PRs, o impacto e a qualidade; faz o merge na branch de QA. |
-| 5 | [`review-rubric`](skills/review-rubric/SKILL.md) | O que conta como achado, com quais fatos, e o que bloqueia. |
-| 6 | [`qa-ticket`](skills/qa-ticket/SKILL.md) sobre [`qa-core`](skills/qa-core/SKILL.md) | Gate, roteiro de teste a partir do DevReport, conferência da versão implantada, massa de dados, execução, veredito, relatório com capturas de tela. O conhecimento de cada time fica em um [perfil](skills/qa-ticket/profiles/example.md). |
-| 7 | [`ship-ticket`](skills/ship-ticket/SKILL.md) | Merges, releases de bibliotecas, atualização de dependências, status de concluído. |
-| — | [`retro-ticket`](skills/retro-ticket/SKILL.md) | Sob pedido: transforma as lições registradas de um projeto em um PR aqui, com uma prova para cada mudança. Uma pessoa aprova. |
-| — | [`git-conventions`](skills/git-conventions/SKILL.md) | Branches, Conventional Commits com a chave do ticket, rodapés BREAKING CHANGE / DOWNTIME / RECREATE, commit de rodapé da release. |
-| — | [`ste-writing`](skills/ste-writing/SKILL.md) | Simplified Technical English para relatórios e comentários que pessoas leem. |
-
-O QA roda em três modos: manual (pergunta antes de escrever no ticket), automático
-(`--auto`, para um agente de chat ou uma fila de CI) e simulação (`DRY_RUN=1`, sem
-nenhuma escrita). O QA automático e as capturas de tela no relatório são só para o Jira.
-
-O ticket muda de status ao passar pelas estações:
-
-[![Status do ticket: Backlog, Ready for Dev, In Progress, Peer Review, Ready for QA, QA, Ready for Release e Done. A dev-ticket leva o ticket de Backlog ou de Ready for Dev para In Progress. Sem QA manual, o ticket vai de Peer Review para Ready for Release. Um achado crítico em Peer Review ou uma reprovação em QA leva o ticket de volta para Ready for Dev.](docs/images/status.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303854)
-
-## Scripts
-
-Cada script responde a uma pergunta com um conjunto fixo de saídas:
-
-[![Oito perguntas, o script que responde a cada uma e a saída dele: preflight.sh, gate.sh, deployed-version.sh, check-devreport-qa.sh, scan-credentials.sh, profile.sh, lessons.sh e publish-report.sh.](docs/images/scripts.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303856)
-
-| Script | Saída |
-|---|---|
-| `qa-core/scripts/preflight.sh` | `OK` / `MISSING` / `SKIP` por ferramenta e acesso |
-| `qa-core/scripts/gate.sh <KEY> [--auto]` | `GO` · `STOP <reason>` · `SEND_BACK <gaps>` · `LOCAL_ONLY <reason>` · `ERROR` |
-| `qa-core/scripts/deployed-version.sh` | `DEPLOYED` · `OUT` · `NOT_CHECKED` para o commit do ticket no cluster de QA |
-| `qa-core/scripts/send-back.sh` | comenta as lacunas e devolve o ticket para o desenvolvimento |
-| `qa-core/scripts/publish-report.sh` | anexa as capturas de tela, publica o relatório de QA, ajusta a largura das imagens, move o ticket |
-| `dev-ticket/scripts/tracker.sh` | uma única interface de ticket para Jira (REST) e GitHub Issues (`gh`): ler, assumir, comentar, mudar o status, ligar um PR ([contrato](skills/dev-ticket/references/tracker.md)) |
-| `dev-ticket/scripts/lessons.sh` | confere as lições de um ticket e as registra em `docs/lessons/` do projeto: no PR do ticket ou em um PR pequeno depois do merge ([contrato](skills/dev-ticket/references/lessons.md)) |
-| `retro-ticket/scripts/retro.sh` | as lições que nenhuma retro tratou e o PR conferido de uma retro neste repositório |
-| `spec-ticket/scripts/memory.py <ref> <palavra>...` | as 3 decisões ou lições do projeto que mais combinam com as palavras, com um trecho |
-| `qa-core/scripts/jira.sh` | funções para carregar com `source`: comentar, anexar, transições (Ready for QA → QA → destino), fila |
-| `devcheck/scripts/githost.sh` | uma única interface de PR para GitHub (`gh`) e Bitbucket (REST) |
-| `devcheck/scripts/scan-credentials.sh <base>` | possíveis credenciais no diff **e** no histórico da branch |
-| `devcheck/scripts/check-devreport-qa.sh` | campos que faltam na seção de QA do DevReport |
-| `devcheck/scripts/cleanup-worktrees.sh` | remove os worktrees de revisão cujas branches não existem mais |
-| `qa-ticket/scripts/profile.sh <id> [--repo <clone>]` | o perfil de um ticket: branches, QA ligado ou desligado e os campos do time |
-| `qa-ticket/hooks/block-production-hosts.py` | hook `PreToolUse`: as ferramentas de navegador nunca abrem a produção |
-| `git-conventions/scripts/release-footer.sh` | o commit de rodapé da release, o último da branch de um serviço |
+Mais em [docs/design.md](docs/design.md) (em inglês).
 
 ## Início rápido
 
@@ -112,28 +105,19 @@ cd agentic-dev-pipeline
 ./install.sh --target copilot --rules   # Copilot CLI
 ```
 
-Cada execução instala um provedor e só mexe nas pastas dele:
-
-| | Skills | Regras (`--rules`) | Agentes de papel |
-|---|---|---|---|
-| `claude` | `~/.claude/skills` | linha de importação em `~/.claude/CLAUDE.md` | `~/.claude/agents` |
-| `codex` | `~/.agents/skills` | bloco em `~/.codex/AGENTS.md` | nenhum |
-| `copilot` | `~/.copilot/skills` | bloco em `~/.copilot/copilot-instructions.md` | nenhum |
-
-O Codex pode precisar do nome da skill: comece com `$dev-ticket PROJ-123`.
-O alvo `copilot` foi testado só nas pastas e nos arquivos, não em uma sessão do
-Copilot CLI.
-
 Depois, preencha `~/.config/agentic-dev-pipeline/pipeline.env` (site do Jira,
 nomes dos status, host do git, ambiente de QA) e coloque o seu token do Jira em
 `~/.config/jira/credentials.env`. Todas as configurações estão descritas em
-[docs/configuration.md](docs/configuration.md).
+[docs/configuration.md](docs/configuration.md) (em inglês).
 
-O `install.sh` cria links para as skills, então `git pull` as atualiza. Rode-o de novo quando um
-pull adicionar ou mover uma skill ou um agente. No Codex e no Copilot, as regras são uma
-cópia: rode-o de novo com `--rules` depois de cada pull. Ele é idempotente e nunca
-substitui uma skill que não criou. `--uninstall` remove só o que ele
-instalou para o alvo.
+A [referência](docs/reference.pt-BR.md#alvos-de-instalação) diz o que cada alvo instala e como atualizar.
+
+## Documentação
+
+- [Referência](docs/reference.pt-BR.md): as estações, o status de um ticket, os scripts, os alvos de instalação e a estrutura.
+- [Configuração](docs/configuration.md) (em inglês): cada configuração e o hook `block-production-hosts.py`, que mantém as ferramentas de navegador fora da produção.
+- [Design](docs/design.md) (em inglês): os motivos da forma da esteira.
+- [Specs](docs/specs), [lições](docs/lessons) e [decisões](docs/adr) dos tickets deste repositório, em inglês ou em português.
 
 ## Testes
 
@@ -144,25 +128,7 @@ test/run-all.sh
 Roda todos os `*.test.sh` (`curl`, `kubectl` e `gh` falsos e repositórios git
 descartáveis, sem rede) e as verificações estáticas das skills. Uma delas,
 `test/coupling.sh`, falha quando o núcleo cita algo que só um provedor tem.
-
-## Estrutura
-
-As skills são as mesmas nos três agentes, e scripts as conectam ao
-tracker, ao host do git e ao cluster de QA:
-
-[![Arquitetura: o install.sh instala as skills e as regras do repositório no Claude Code, no Codex CLI e no Copilot CLI. As mesmas estações rodam nos três agentes, com a configuração do pipeline.env e do perfil do time. Elas usam tracker.sh para Jira e GitHub Issues, githost.sh para PRs do GitHub e do Bitbucket e deployed-version.sh para o cluster de QA no Kubernetes.](docs/images/architecture.pt-BR.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538303855)
-
-```
-skills/<name>/SKILL.md     uma skill por pasta, com os scripts ao lado
-adapters/claude/           o que só o Claude Code tem: os agentes de papel da team-ticket
-AGENTS.md                  regras da esteira: o único arquivo a editar
-CLAUDE.md                  uma linha que importa o AGENTS.md; --rules a importa em ~/.claude/CLAUDE.md
-pipeline.env.example       modelo de configuração da máquina
-install.sh                 instala no Claude Code, no Codex CLI ou no Copilot CLI
-docs/                      design, configuração e os diagramas do README (images/)
-README.pt-BR.md            este arquivo, em português: mude os dois juntos
-test/                      executor dos testes e testes da instalação
-```
+O GitHub Actions roda o mesmo comando em cada pull request e na `main`.
 
 ## Licença
 
