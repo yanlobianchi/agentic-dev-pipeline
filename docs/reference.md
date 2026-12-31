@@ -66,23 +66,26 @@ Each run installs one provider and touches only its folders:
 | `claude` | `~/.claude/skills` | import line in `~/.claude/CLAUDE.md` | `~/.claude/agents` |
 | `codex` | `~/.agents/skills` | block in `~/.codex/AGENTS.md` | none |
 | `copilot` | `~/.copilot/skills` | block in `~/.copilot/copilot-instructions.md` | none |
+| `opencode` | `~/.config/opencode/skills` | block in `~/.config/opencode/AGENTS.md` | none |
 
 Codex can need the name of the skill: start with `$dev-ticket PROJ-123`.
 The `copilot` target is tested on its folders and files only, not in a Copilot
-CLI session.
+CLI session. In OpenCode, a new `AGENTS.md` takes the place of
+`~/.claude/CLAUDE.md`: follow the warning of `install.sh` to keep your own rules
+([details](configuration.md#install-targets)).
 
 `install.sh` links the skills, so `git pull` updates them. Run it again when a
-pull adds or moves a skill or an agent. For Codex and Copilot, the rules are a
-copy: run it again with `--rules` after each pull. It is idempotent and never
+pull adds or moves a skill or an agent. For Codex, Copilot and OpenCode, the rules
+are a copy: run it again with `--rules` after each pull. It is idempotent and never
 replaces a skill it did not create. `--uninstall` removes only what it
 installed for the target.
 
 ## Layout
 
-The skills are the same for the three agents, and scripts connect them to the
+The skills are the same for the four agents, and scripts connect them to the
 tracker, the git host and the QA cluster:
 
-[![Architecture: install.sh installs the skills and the rules of the repository into Claude Code, Codex CLI and Copilot CLI. The same stations run in the three agents, with the settings of pipeline.env and the team profile. They use tracker.sh for Jira and GitHub Issues, githost.sh for GitHub and Bitbucket PRs, and deployed-version.sh for the QA cluster in Kubernetes.](images/architecture.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551942)
+[![Architecture: install.sh installs the skills and the rules of the repository into Claude Code, Codex CLI, Copilot CLI and OpenCode. The same stations run in the four agents, with the settings of pipeline.env and the team profile. They use tracker.sh for Jira and GitHub Issues, githost.sh for GitHub and Bitbucket PRs, and deployed-version.sh for the QA cluster in Kubernetes.](images/architecture.en.svg)](https://miro.com/app/board/uXjVE-txlGw=/?moveToWidget=3458764694538551942)
 
 ```
 skills/<name>/SKILL.md     one skill per folder, scripts next to it
@@ -91,7 +94,7 @@ adapters/claude/           what only Claude Code has: the team-ticket role agent
 AGENTS.md                  pipeline rules: the only file to edit
 CLAUDE.md                  one line that imports AGENTS.md; --rules imports it into ~/.claude/CLAUDE.md
 pipeline.env.example       machine settings template
-install.sh                 installs into Claude Code, Codex CLI or Copilot CLI
+install.sh                 installs into Claude Code, Codex CLI, Copilot CLI or OpenCode
 docs/                      design, configuration, reference and the diagrams (images/)
 docs/specs, lessons, adr   the records of the tickets of this repository
 *.pt-BR.md                 the README and the reference in Portuguese: change the two languages together

@@ -5,7 +5,7 @@
 English | [Português](README.pt-BR.md)
 
 A ticket-to-release development pipeline for [Claude Code](https://claude.com/claude-code),
-with install targets for Codex CLI and GitHub Copilot CLI. Agents do the work of
+with install targets for Codex CLI, GitHub Copilot CLI and OpenCode. Agents do the work of
 each station, from the spec to the merge, and stop where a person has to decide.
 
 ## A real ticket, from start to end
@@ -63,6 +63,8 @@ and labels that the scripts read stay in English.
   scenarios did not run again with the final text. In Codex, with the one model tested, the agent
   compared the options and did not record the decision. Nobody tested Copilot
   ([devcheck, "Medium"](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
+- In OpenCode, two free models ran only `dev-ticket` and `spec-ticket`, on an invented ticket. The
+  production host guard is [not available there](docs/configuration.md#production-host-guard).
 - No ticket of this repository shows the QA station or Jira: [QA is off](.pipeline-profile.md),
   and the tickets are [GitHub issues](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
 - One GitHub account published all the records of #15. AI generated all of the change
@@ -91,7 +93,7 @@ More in [docs/design.md](docs/design.md).
 
 ## Quick start
 
-Requirements: Claude Code, Codex CLI or Copilot CLI; `bash`, `git`, `jq`, `curl`; Python 3 with SQLite FTS5
+Requirements: Claude Code, Codex CLI, Copilot CLI or OpenCode; `bash`, `git`, `jq`, `curl`; Python 3 with SQLite FTS5
 for the search of decisions (without it, `git grep`); `gh` for GitHub,
 `kubectl`, `psql` and `playwright-cli`
 for QA. Recommended plugins: `superpowers`, `ponytail`; optional:
@@ -103,6 +105,7 @@ cd agentic-dev-pipeline
 ./install.sh --rules                    # Claude Code (default)
 ./install.sh --target codex --rules     # Codex CLI
 ./install.sh --target copilot --rules   # Copilot CLI
+./install.sh --target opencode --rules  # OpenCode, with the model you choose
 ```
 
 Then fill in `~/.config/agentic-dev-pipeline/pipeline.env` (Jira site,
