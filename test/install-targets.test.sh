@@ -4,7 +4,7 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 T=$(mktemp -d); trap 'rm -rf "${T:?}"' EXIT
-unset CLAUDE_HOME CODEX_HOME COPILOT_HOME PIPELINE_CONFIG_DIR   # the machine may export them: never touch its real folders
+unset CLAUDE_HOME CODEX_HOME COPILOT_HOME OPENCODE_CONFIG_DIR XDG_CONFIG_HOME PIPELINE_CONFIG_DIR   # the machine may export them: never touch its real folders
 fails=0
 check() { if (eval "$2"); then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
 . "$ROOT/test/fake-home.sh"
@@ -37,16 +37,17 @@ new_home claude; inst --rules; cp "$T/out" "$T/default.out"; default=$(tree)
 rm -rf "${HOME:?}"; mkdir -p "$HOME"; inst --target claude --rules
 check "--target claude is the default: same output and same files" 'cmp -s "$T/out" "$T/default.out" && [ "$(tree)" = "$default" ]'
 check "claude: tracker.sh runs from the installed path" 'tracker_runs "$HOME/.claude/skills"'
-check "claude touches no other provider" '[ ! -e "$HOME/.codex" ] && [ ! -e "$HOME/.agents" ] && [ ! -e "$HOME/.copilot" ]'
+check "claude touches no other provider" '[ ! -e "$HOME/.codex" ] && [ ! -e "$HOME/.agents" ] && [ ! -e "$HOME/.copilot" ] && [ ! -e "$HOME/.config/opencode" ]'
 
-# --- Codex and Copilot, in parallel: each one has its own folder
+# --- Codex, Copilot and OpenCode, in parallel: each one has its own folder
 pids=()
-for target in codex copilot; do (
+for target in codex copilot opencode; do (
   T="$T/run-$target" fails=0; mkdir "$T"
   new_home "$target"
   case $target in
-    codex) dir=.agents/skills rules=.codex/AGENTS.md others=".claude .copilot" hook=.codex/hooks.json ;;
-    copilot) dir=.copilot/skills rules=.copilot/copilot-instructions.md others=".claude .codex .agents" hook=.copilot/hooks ;;
+    codex) dir=.agents/skills rules=.codex/AGENTS.md others=".claude .copilot .config/opencode" hook=.codex/hooks.json ;;
+    copilot) dir=.copilot/skills rules=.copilot/copilot-instructions.md others=".claude .codex .agents .config/opencode" hook=.copilot/hooks ;;
+    opencode) dir=.config/opencode/skills rules=.config/opencode/AGENTS.md others=".claude .codex .agents .copilot" hook=.config/opencode/plugins ;;
   esac
   F="$HOME/$rules"
 
@@ -131,6 +132,10 @@ for target in codex copilot; do (
   done
   rm -f "$F"; inst --target "$target"
 
+  if [ "$target" = opencode ]; then
+    check "opencode: says that the production guard is not available, and prints no hook" 'grep -qi "guard.*not available" "$T/out" && ! grep -q PreToolUse "$T/out"'
+    [ "$fails" = 0 ]; exit
+  fi
   # Hook: the printed registration is valid JSON, and its command blocks production
   json=$(sed -n '/^ *{/,$p' "$T/out")
   cmd=$(jq -r '.hooks.PreToolUse[0] | (.command // .hooks[0].command)' <<< "$json")
@@ -144,7 +149,7 @@ for target in codex copilot; do (
   [ "$fails" = 0 ]
 ) > "$T/$target.log" 2>&1 & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p" || fails=$((fails + 1)); done
-cat "$T/codex.log" "$T/copilot.log"
+cat "$T/codex.log" "$T/copilot.log" "$T/opencode.log"
 
 # --- Codex only
 new_home codex-only; mkdir -p "$HOME/.codex"
@@ -155,6 +160,22 @@ echo mine > "$HOME/.codex/AGENTS.override.md"
 inst --target codex --rules; check "codex: warns when AGENTS.override.md hides the rules" 'grep -q "^warn .*AGENTS.override.md" "$T/out"'
 check "codex: says to approve the hook and to call the skill by name" 'grep -qF "/hooks" "$T/out" && grep -qF "\$dev-ticket" "$T/out"'
 
+# --- OpenCode only: a new AGENTS.md takes the place of ~/.claude/CLAUDE.md
+new_home opencode-only; C="$HOME/.claude/CLAUDE.md" O="$HOME/.config/opencode"; mkdir -p "$HOME/.claude" "$O"
+hides() { grep -q '^warn .*\.claude/CLAUDE\.md.*"instructions"' "$T/out"; }
+inst --target opencode --rules; check "opencode: no CLAUDE.md, no warning" '! hides'
+inst --target claude --rules; inst --target opencode --rules; check "opencode: a CLAUDE.md with only our import gives no warning" '! hides'
+echo '- my rule' >> "$C"; inst --target opencode; check "opencode: without --rules there is no warning" '! hides'
+inst --target opencode --rules; check "opencode: warns in each run while our AGENTS.md hides CLAUDE.md" hides
+cp "$C" "$T/small"; seq 100000 >> "$C"
+inst --target opencode --rules; check "opencode: warns also with a large CLAUDE.md" hides; cp "$T/small" "$C"
+inst --target opencode --uninstall; inst --target opencode --rules --dry-run
+check "opencode: --dry-run warns before the change" 'hides && [ ! -e "$O/AGENTS.md" ]'
+echo '{"instructions": ["~/.claude/CLAUDE.md"]}' > "$O/opencode.jsonc"
+inst --target opencode --rules; check "opencode: no warning when the configuration already reads CLAUDE.md" '! hides'
+rm "$O/opencode.jsonc"; echo '# Mine' > "$O/AGENTS.md"
+inst --target opencode --rules; check "opencode: no warning when the person already had an AGENTS.md" '! hides'
+
 # --- the variables of each provider
 new_home vars
 CODEX_HOME="$T/ch" inst --target codex --rules
@@ -163,6 +184,12 @@ check "CODEX_HOME moves the rules and the hook, not the skills" '
 COPILOT_HOME="$T/cp" inst --target copilot --rules
 check "COPILOT_HOME moves the skills, the rules and the hook" '
   [ -f "$T/cp/copilot-instructions.md" ] && [ -L "$T/cp/skills/qa-core" ] && grep -qF "$T/cp/hooks/" "$T/out" && [ ! -e "$HOME/.copilot" ]'
+
+XDG_CONFIG_HOME="$T/xdg" inst --target opencode --rules
+check "XDG_CONFIG_HOME moves the skills and the rules of OpenCode" '
+  [ -f "$T/xdg/opencode/AGENTS.md" ] && [ -L "$T/xdg/opencode/skills/qa-core" ] && [ ! -e "$HOME/.config/opencode" ]'
+XDG_CONFIG_HOME="$T/no" OPENCODE_CONFIG_DIR="$T/oc" inst --target opencode --rules
+check "OPENCODE_CONFIG_DIR wins over XDG_CONFIG_HOME" '[ -f "$T/oc/AGENTS.md" ] && [ -L "$T/oc/skills/qa-core" ] && [ ! -e "$T/no" ]'
 
 # --- both on one HOME: one uninstall keeps the other
 new_home both; inst --target codex --rules; inst --target copilot --rules; inst --target codex --uninstall
