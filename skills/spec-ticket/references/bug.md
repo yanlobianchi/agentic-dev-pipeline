@@ -1,9 +1,12 @@
 # Spec template: bug
 
+`Earlier decisions` comes from the output of the search in Step 1 (`memory.py`).
+Not run yet → run it now, before you write. Never write `none` with no search.
+
 ```markdown
 # Spec — <KEY> — <title>
 Type: Bug · Ticket: <link> · Updated on: YYYY-MM-DD
-Earlier decisions: <paths that `memory.py` found (Step 1) and you opened | none>
+Earlier decisions: <paths that you opened from the output of `memory.py` | none>
 ## Symptom
 ## Reproduction         — minimal steps/data
 ## Root cause           — with evidence (file:line, log, trace, query)

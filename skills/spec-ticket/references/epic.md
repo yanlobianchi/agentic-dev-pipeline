@@ -15,10 +15,13 @@ delete the original text.
 
 ## Template
 
+`Earlier decisions` comes from the output of the search in Step 1 (`memory.py`).
+Not run yet → run it now, before you write. Never write `none` with no search.
+
 ```markdown
 Spec — <KEY> — <epic title>
 Type: Epic · Updated on: YYYY-MM-DD
-Earlier decisions: <paths that `memory.py` found (Step 1) and you opened | none>
+Earlier decisions: <paths that you opened from the output of `memory.py` | none>
 ## Goal                 — expected business result
 ## Out of scope
 ## Options considered   — 2-3 approaches, pros/cons, design pattern (if any), developer decision
