@@ -95,7 +95,7 @@ def leaks(text, names):
     """What must not be in a frame: an e-mail, a token, a home folder, and the names of this machine and of its user."""
     text += "\n" + re.sub(r"\s*\n\s*", "", text)   # the terminal cuts a long word in two lines
     found = re.findall(r"[\w.+-]+@[\w-]+\.\w+|(?:sk-|gh[a-z]_|github_pat_)\w+|/(?:home|Users|media|mnt)/\S+", text)
-    return found + [n for n in names if n and n.lower() in text.lower()]
+    return found + [n for n in names if n and re.search(rf"\b{re.escape(n)}\b", text, re.I)]
 
 
 def sh(*cmd, **kw):
@@ -113,12 +113,12 @@ def setup():
                                               "issues": {"acme/bakery#7": TICKET}}))
     for name, text in FILES.items(): (shop / name).write_text(text)
     # The real python3 first: the one of a version manager needs the real home folder
-    path = [WORK / "bin", os.path.dirname(os.path.realpath(sys.executable)), os.path.dirname(shutil.which("claude")), "/usr/local/bin:/usr/bin:/bin"]
+    path = [WORK / "bin", os.path.dirname(os.path.realpath(sys.executable)), os.path.dirname(shutil.which("claude")), os.path.dirname(shutil.which("tmux")), "/usr/local/bin:/usr/bin:/bin"]
     env = {"HOME": home, "PATH": ":".join(map(str, path)), "TERM": "xterm-256color", "COLORTERM": "truecolor", "LANG": "C.UTF-8",
            "GH_STATE": WORK / "gh.json", "GH_CALLS": WORK / "gh.calls", "PIPELINE_CONFIG": "/dev/null",
            "CLAUDE_CONFIG_DIR": config(), "CLAUDE_CODE_SKIP_PROMPT_HISTORY": 1, "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION": "false",
            "IS_DEMO": 1, "DISABLE_AUTOUPDATER": 1}
-    if key := os.environ.get("ANTHROPIC_API_KEY"): env["ANTHROPIC_API_KEY"] = key
+    env |= {k: os.environ[k] for k in ("ANTHROPIC_API_KEY", "TMUX_TMPDIR") if k in os.environ}
     env = {k: str(v) for k, v in env.items()}
     sh(str(WORK / "pipeline/install.sh"), env={**env, "CLAUDE_HOME": str(shop / ".claude")})
     git = lambda *a: sh("git", "-c", "user.name=dev", "-c", "user.email=dev@example.com", *a, cwd=shop, env=env)
@@ -155,11 +155,13 @@ def screen(hide=()):
 def clean(before):
     """Takes out of the real Claude Code folder what the run wrote, and puts back the backups that Claude Code deleted for its own."""
     backups = config() / "backups"
-    for f in backups.glob(".claude.json.backup.*"):
-        if f.name not in before and (str(WORK) in (text := f.read_text()) or '"projects"' not in text): f.unlink()
     for name, data in before.items():
         if not (f := backups / name).exists():
             f.touch(mode=0o600); f.write_bytes(data)
+    for f in backups.glob(".claude.json.backup.*"):
+        try: text = f.read_text()
+        except FileNotFoundError: continue   # another session deleted it
+        if f.name not in before and (str(WORK) in text or '"projects"' not in text): f.unlink(missing_ok=True)
 
 
 def record():
