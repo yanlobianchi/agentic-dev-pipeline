@@ -84,6 +84,7 @@ Each script answers one question with a fixed set of outputs:
 | `dev-ticket/scripts/tracker.sh` | one ticket interface for Jira (REST) and GitHub Issues (`gh`): read, take, comment, status, link a PR ([contract](skills/dev-ticket/references/tracker.md)) |
 | `dev-ticket/scripts/lessons.sh` | checks the lessons of a ticket and records them in `docs/lessons/` of the project: in the ticket's PR, or in a small PR after the merge ([contract](skills/dev-ticket/references/lessons.md)) |
 | `retro-ticket/scripts/retro.sh` | the lessons that no retro handled, and the checked PR of a retro in this repository |
+| `spec-ticket/scripts/memory.py <ref> <word>...` | the 3 decisions or lessons of the project that best match the words, with an extract |
 | `qa-core/scripts/jira.sh` | sourced helpers: comment, attach, transitions (Ready for QA → QA → target), queue |
 | `devcheck/scripts/githost.sh` | one PR interface for GitHub (`gh`) and Bitbucket (REST) |
 | `devcheck/scripts/scan-credentials.sh <base>` | credential candidates in the diff **and** the branch history |
@@ -95,7 +96,8 @@ Each script answers one question with a fixed set of outputs:
 
 ## Quick start
 
-Requirements: Claude Code, Codex CLI or Copilot CLI; `bash`, `git`, `jq`, `curl`; `gh` for GitHub,
+Requirements: Claude Code, Codex CLI or Copilot CLI; `bash`, `git`, `jq`, `curl`; Python 3 with SQLite FTS5
+for the search of decisions (without it, `git grep`); `gh` for GitHub,
 `kubectl`, `psql` and `playwright-cli`
 for QA. Recommended plugins: `superpowers`, `ponytail`; optional:
 `mattpocock-skills`.
