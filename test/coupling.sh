@@ -9,7 +9,7 @@ PATTERNS=(
   'AskUserQuestion|TodoWrite|Task(Create|Update)|SendMessage|Web(Fetch|Search)|ExitPlanMode|subagent_type|mcp__claude'
   '(CLAUDE|OPENCODE)_[A-Z]'
   '(^|[^[:alnum:]_./-])(claude -|opencode )|DRY_RUN=1 claude|--add-dir'
-  '(~|HOME\}?"?)/\.(claude|codex|copilot)|\.config/opencode'
+  '(~|HOME\}?"?)/\.(claude|codex|copilot)|\.config/opencode|opencode\.json|external_directory'
   '(Pre|Post)ToolUse|SessionStart'
   'Claude|Codex|Copilot|OpenCode'
 )

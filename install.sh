@@ -114,16 +114,20 @@ if [ ! -f "$CFG_DIR/pipeline.env" ]; then
 fi
 
 # OpenCode reads ~/.claude/CLAUDE.md only while its own AGENTS.md does not exist: true when our block creates that file (it is
-# the start of the file) and CLAUDE.md has more than our import, with no configuration file that names it.
+# the start of the file), CLAUDE.md has more than our import, and the "instructions" list does not have it.
+# OC_CONFIG: the file with the list that counts, because the list of opencode.jsonc replaces the one of opencode.json.
+# shortcut: a text search, so a commented line counts too. Parse the JSON if the warning is ever wrong for someone.
 hides_claude_md() {
-  { [ ! -e "$RULES_FILE" ] || [ "$(head -c ${#BEGIN} "$RULES_FILE" | tr '\0' '?')" = "$BEGIN" ]; } &&
+  OC_CONFIG=$OC_DIR/opencode.jsonc
+  if ! grep -qsF '"instructions"' "$OC_CONFIG" && grep -qsF '"instructions"' "$OC_DIR/opencode.json"; then OC_CONFIG=$OC_DIR/opencode.json; fi
+  { [ ! -e "$RULES_FILE" ] || [ "$(head -c ${#BEGIN} "$RULES_FILE" 2> /dev/null | tr '\0' '?')" = "$BEGIN" ]; } &&
     [ -n "$(grep -avxF "$IMPORT" "$HOME/.claude/CLAUDE.md" 2> /dev/null | tr -d '[:space:]\0')" ] &&
-    ! grep -qsF '.claude/CLAUDE.md' "$OC_DIR/opencode.json" "$OC_DIR/opencode.jsonc"
+    ! grep -qsF '.claude/CLAUDE.md' "$OC_CONFIG"
 }
 
 if [ "$rules" = 1 ]; then
   if [ "$target" = opencode ] && hides_claude_md; then
-    echo "warn   $RULES_FILE takes the place of ~/.claude/CLAUDE.md in OpenCode. To keep your rules, add this to $OC_DIR/opencode.jsonc: \"instructions\": [\"~/.claude/CLAUDE.md\"]"
+    echo "warn   $RULES_FILE takes the place of ~/.claude/CLAUDE.md in OpenCode. To keep your rules, add \"~/.claude/CLAUDE.md\" to the \"instructions\" list of $OC_CONFIG (create the list if it is missing)"
   fi
   if [ "$target" != claude ]; then rules_block add
   elif [ -f "$RULES_FILE" ] && grep -qxF "$IMPORT" "$RULES_FILE"; then :

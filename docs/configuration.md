@@ -48,8 +48,10 @@ on that target. All targets share `pipeline.env`.
 - **OpenCode, your own rules**: OpenCode reads `~/.claude/CLAUDE.md` only while
   `~/.config/opencode/AGENTS.md` does not exist. When `--rules` creates that
   file, `install.sh` prints a warning. To keep both texts, add
-  `"instructions": ["~/.claude/CLAUDE.md"]` to
-  `~/.config/opencode/opencode.jsonc`.
+  `"~/.claude/CLAUDE.md"` to the `"instructions"` list of the file that the
+  warning names. With no list yet, add the line
+  `"instructions": ["~/.claude/CLAUDE.md"]`. Do not make a second list: the one
+  of `opencode.jsonc` replaces the one of `opencode.json`.
 - **OpenCode, imports**: it does not open the `@path` lines of a rules file. The
   `claude` target gives it the skills, but not the rules: use
   `--target opencode --rules`.
@@ -207,7 +209,8 @@ blocks any browser tool call, or a Bash command that runs a browser
 | `copilot` | `~/.copilot/hooks/block-production-hosts.json` | It covers browsers run from the shell. The Copilot docs do not say the names of MCP tools, so the matcher `mcp__playwright__.*` is not confirmed. Test it before you trust it. |
 
 OpenCode has no command hooks, only plugins, so **the guard is not available**
-there. In a QA session, no tool stops a browser that opens a production host.
+there. In a QA session, this pipeline does not stop a browser that opens a
+production host.
 
 Remove the registration before you run `--uninstall`. Without the script,
 `python3` exits with 2, and the provider blocks every call that the matcher

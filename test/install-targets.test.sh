@@ -173,7 +173,12 @@ inst --target opencode --uninstall; inst --target opencode --rules --dry-run
 check "opencode: --dry-run warns before the change" 'hides && [ ! -e "$O/AGENTS.md" ]'
 echo '{"instructions": ["~/.claude/CLAUDE.md"]}' > "$O/opencode.jsonc"
 inst --target opencode --rules; check "opencode: no warning when the configuration already reads CLAUDE.md" '! hides'
-rm "$O/opencode.jsonc"; echo '# Mine' > "$O/AGENTS.md"
+# the list of opencode.jsonc replaces the one of opencode.json: the advice names the file with the list that counts
+echo '{"instructions": ["~/.claude/CLAUDE.md"]}' > "$O/opencode.json"; echo '{"instructions": ["~/mine.md"]}' > "$O/opencode.jsonc"
+inst --target opencode --rules; check "opencode: warns when opencode.jsonc replaces the list that has CLAUDE.md" 'hides && grep -q "list of $O/opencode.jsonc" "$T/out"'
+echo '{"instructions": ["~/mine.md"]}' > "$O/opencode.json"; echo '{}' > "$O/opencode.jsonc"
+inst --target opencode --rules; check "opencode: the advice names opencode.json when the list is there" 'hides && grep -q "list of $O/opencode.json " "$T/out"'
+rm "$O/opencode.jsonc" "$O/opencode.json"; echo '# Mine' > "$O/AGENTS.md"
 inst --target opencode --rules; check "opencode: no warning when the person already had an AGENTS.md" '! hides'
 
 # --- the variables of each provider

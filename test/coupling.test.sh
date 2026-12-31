@@ -62,6 +62,8 @@ Only in OpenCode
 Set OPENCODE_CONFIG_DIR
 Look in ~/.config/opencode/skills
 Run opencode run "hi"
+Edit opencode.json
+Allow it in external_directory
 S
 
 for p in AGENTS.md CLAUDE.md pipeline.env.example; do
