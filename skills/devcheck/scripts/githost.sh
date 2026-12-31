@@ -18,7 +18,7 @@ OWNER="${GIT_HOST_OWNER:-}"
 BB_API="${BITBUCKET_API_BASE:-https://api.bitbucket.org/2.0}"
 
 # the folder as it was called, with links: the agent can open a path in the folder of its skills
-# it names who acts: Codex took "read <file>" as an order for the developer
+# it names who acts: an agent took "read <file>" as an order for the developer
 SETUP="setup: agent, open $(cd "$(dirname "${BASH_SOURCE[0]}")/.." > /dev/null && pwd)/references/git-host-setup.md now, before you answer. Then tell the developer what to set. Never ask for a token."
 
 die() { echo "error: $*" >&2; exit 1; }
