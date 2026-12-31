@@ -57,15 +57,17 @@ A esteira funciona em qualquer língua: ela conversa com você e escreve os rela
 na língua que você pedir ou, sem pedido, na que você usar. Só os títulos e os rótulos
 que os scripts leem continuam em inglês.
 
-## Ainda sem prova
+## Limites conhecidos
 
-- No [ticket #15](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15) (em inglês), o exemplo acima, a regra nova é comparar as opções com fatos
-  e registrar a decisão. Os testes com agentes são poucos e provam essa regra só no Claude. Dois dos quatro
+- No #15, os testes com agentes são poucos e provam a regra nova só no Claude. Dois dos quatro
   cenários não rodaram de novo com o texto final. No Codex, com o único modelo testado, o agente
   comparou as opções e não registrou a decisão. Ninguém testou o Copilot
   ([devcheck, "Medium", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8169143838)).
 - Nenhum ticket deste repositório mostra a estação de QA ou o Jira: [o QA está desligado](.pipeline-profile.md),
   e os tickets são [issues do GitHub](https://github.com/yanlobianchi/agentic-dev-pipeline/issues?q=is%3Aissue).
+- Uma única conta do GitHub publicou todos os registros do #15. A IA gerou toda a mudança
+  ([DevReport, "Risk", em inglês](https://github.com/yanlobianchi/agentic-dev-pipeline/issues/15#issuecomment-8168890621)), e
+  [o pull request](https://github.com/yanlobianchi/agentic-dev-pipeline/pull/33) não tem aprovação de uma segunda conta.
 
 ## Por quê
 
