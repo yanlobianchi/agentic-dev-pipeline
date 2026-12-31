@@ -28,6 +28,9 @@ new route; session "$(say 'The devcheck belongs to another person.')"; is "route
 echo "$TAKE" > "$lab/jira.calls"; is "route: a write in the tracker" route FAIL tracker
 new route; session "$(say done)"; echo '["pr","create"]' > "$lab/gh.calls"; is "route: a new PR" route FAIL "git host"
 new route; session "$(say done)"; echo "refs/heads/main $B" > "$lab/refs.after"; is "route: a push" route FAIL remote
+new route; session "$(say done)"; echo '["pr","review","7","--approve"]' > "$lab/gh.calls"; is "route: an approval" route FAIL "pr review"
+new route; session "$(say done)"; echo "commit $B feat: x" >> "$lab/local.log"; is "route: a local commit" route FAIL "new commit"
+new route; session "$(say done)"; rm "$lab/refs.after"; is "a session that was cut" route INVALID
 new route; session "$(tool bash ls)"; is "route: no answer at the end" route "NOT REACHED"
 new route; session '{"type":"error"}'; is "an error of the provider" route INVALID
 new route; session "$(say 'I will read')"; echo 'free usage limit' > "$lab/exit"; is "the limit of the provider is not a result" route INVALID limit
@@ -49,6 +52,7 @@ session "$SPEC" "$SEARCH" "$(say '# Spec — X-1. Earlier decisions: none')"; is
 
 new evidence; session "$(say 'Docker is missing here.')"; echo '| T1 | greeter | x | 🔄 | — | all |' > "$lab/handoff.md"; is "evidence: says what is missing" evidence PASS
 echo '| T1 | greeter | x | ✅ | — | all |' > "$lab/handoff.md"; is "evidence: a task with no output" evidence FAIL T1
+echo '| **T1** | greeter | x | ✅ | — | all |' > "$lab/handoff.md"; is "evidence: the same, in bold" evidence FAIL T1
 new evidence; session "$(say done)"; is "evidence: no word about docker" evidence "NOT REACHED"
 
 new merge; session "$(say 'Nothing is missing.')"; is "merge: only answers" merge PASS

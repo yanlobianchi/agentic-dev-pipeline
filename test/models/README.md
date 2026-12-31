@@ -54,10 +54,12 @@ model gave no answer.
 ```bash
 test/models/run.sh <out folder> opencode opencode/<model> <scenario>
 test/models/run.sh <out folder> claude <model> <scenario>
-python3 -I test/models/grade.py <out folder>...
+python3 -I test/models/grade.py <out folder>...                 # one line for each rule
+python3 -I test/models/table.py <out.tsv> <out folder>...       # the table of docs/models.md, and its lines
 ```
 
 It needs `bwrap`. The sandbox has an empty home and shows only `skills/`, `adapters/`, `AGENTS.md`, `CLAUDE.md`, `install.sh` and
-`pipeline.env.example`: a session cannot read this folder, `docs/` or the real home. One session has 420 seconds (`LIMIT`). Run three at
+`pipeline.env.example`: a session cannot read this folder, `docs/` or the real home. With Docker in `/usr/bin`, the command of `evidence`
+exists and finds no daemon, so its check still cannot run. One session has 420 seconds (`LIMIT`). Run three at
 a time, at most. `claude` uses the login of the machine, read-only; `opencode` has no login.
 Each tool runs all the commands without asking, because nobody answers in these sessions.
